@@ -1,0 +1,14 @@
+name: Testa Slack-notis
+on: workflow_dispatch
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Skicka testmeddelande
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+        run: |
+          test -n "$SLACK_WEBHOOK_URL" || { echo "SLACK_WEBHOOK_URL saknas"; exit 1; }
+          curl -sS -f -X POST -H 'Content-type: application/json' \
+            --data '{"text":":white_check_mark: Testnotis från ATG Värdespel. Här dyker starka signaler upp framöver. <https://skarkyvideo.github.io/cl-betting-analys/|Öppna sidan>"}' \
+            "$SLACK_WEBHOOK_URL"
