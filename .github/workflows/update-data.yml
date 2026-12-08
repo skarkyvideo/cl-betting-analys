@@ -14,12 +14,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: python src/build_db.py
-      - name: Testa ClubElo
-        run: |
-          curl -sS -m 30 -o /dev/null -w "http %{http_code} %{time_total}s\n" http://api.clubelo.com/Barcelona || true
-          curl -sS -m 30 -o /dev/null -w "https %{http_code} %{time_total}s\n" https://api.clubelo.com/Barcelona || true
-          curl -sS -m 30 -o /dev/null -w "site %{http_code} %{time_total}s\n" http://clubelo.com/ || true
-      - run: python src/fetch_clubelo.py
+      - run: python src/fetch_leagues.py
       - name: Spara databasen
         run: |
           git config user.name "github-actions"

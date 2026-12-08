@@ -4,7 +4,7 @@ Analyserar Champions League-matcher, räknar ut chans i % för 1/X/2 och föresl
 bara spel där modellen ser värde jämfört med Bethards odds.
 
 ## Plan
-1. **Databas**: CL-resultat för de 5 senaste säsongerna (openfootball) + Elo-styrka för lagen (ClubElo). *Pågår*
+1. **Databas**: CL-resultat för de 5 senaste säsongerna (openfootball) + ligaresultat och odds för lagstyrka (football-data.co.uk). *Pågår*
 2. **Modell**: 1/X/2 i %, testad på gamla säsonger.
 3. **Odds och värdefilter**: visa bara spel där modellens % är tydligt högre än oddsens.
 4. **Webbsida**: kommande matcher med %, odds och rekommendation.
@@ -12,7 +12,7 @@ bara spel där modellen ser värde jämfört med Bethards odds.
 ## Kör
 ```
 python src/build_db.py      # CL-resultat -> data/cl.sqlite
-python src/fetch_clubelo.py # Elo-historik + kommande matcher
+python src/fetch_leagues.py # ligaresultat + odds (football-data.co.uk)
 ```
 Datan uppdateras även automatiskt varje dag av GitHub Actions (`.github/workflows/update-data.yml`).
 
