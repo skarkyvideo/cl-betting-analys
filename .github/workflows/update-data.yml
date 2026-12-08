@@ -30,3 +30,24 @@ jobs:
           git add data/cl.sqlite site/
           git diff --cached --quiet || git commit -m "Uppdatera data"
           git push
+
+  deploy:
+    # Publicerar site/ på GitHub Pages (kräver att Pages är på med källan "GitHub Actions")
+    needs: update
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v4
