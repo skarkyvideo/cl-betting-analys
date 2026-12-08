@@ -76,6 +76,8 @@ def run_elo(rows, p=DEFAULT, team_country=None, record=None):
     lag lyfter hela Portugal.
     Returnerar (styrka per lag, lista med CL-matcher och Elo-diff före avspark)."""
     team_country = team_country or {}
+    first = rows[0][0] if rows else "2011-07-01"
+    late_after = f"{int(first[:4])}-10-01"
     r, league_of = {}, {}
     off = {lg: 1500 + (v - 1500) * p["spread"] for lg, v in LEAGUE_INIT.items()}
     cl = []
@@ -103,7 +105,7 @@ def run_elo(rows, p=DEFAULT, team_country=None, record=None):
                     r[t] = 0.0
                 else:
                     league_of[t] = lg
-                    r[t] = -PROMOTED_PENALTY if d > "2021-10-01" else 0.0
+                    r[t] = -PROMOTED_PENALTY if d > late_after else 0.0
             elif lg not in EURO and league_of[t] != lg and league_of[t].startswith("C:"):
                 league_of[t] = lg   # laget hittades först i CL, nu vet vi ligan
         eh = eff(h)
@@ -248,7 +250,7 @@ class Model:
         self.params = params
         self.ratings, self.cl, (self.tempo, self.cl_base) = run_elo(load(con), params, countries(con))
         train = [((diff, tot), outcome(hg, ag)) for d, s, h, a, hg, ag, diff, tot in self.cl
-                 if s != "2021-22" and (train_seasons is None or s in train_seasons)]
+                 if s >= "2013-14" and (train_seasons is None or s in train_seasons)]
         self.s, self.rho = fit_poisson(train)
 
     def rating(self, team):

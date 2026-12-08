@@ -17,7 +17,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from build_db import DB  # noqa: E402
 
 BASE = "https://www.football-data.co.uk/"
-SEASONS = ["2122", "2223", "2324", "2425", "2526", "2627"]
+SEASONS = [f"{y % 100:02d}{(y + 1) % 100:02d}" for y in range(2011, 2027)]
 # Huvudligor (en fil per säsong)
 MAIN = ["E0", "SP1", "D1", "I1", "F1", "N1", "P1", "B1", "T1", "SC0", "G1"]
 # Övriga ligor (en fil med alla säsonger)
@@ -82,7 +82,7 @@ def main():
             d = to_iso(r["Date"])
         except Exception:
             continue
-        if d < "2021-07-01":
+        if d < "2011-07-01":
             continue
         home = (r.get("HomeTeam") or r.get("Home") or "").strip()
         away = (r.get("AwayTeam") or r.get("Away") or "").strip()

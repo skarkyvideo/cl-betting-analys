@@ -12,7 +12,8 @@ sys.path.insert(0, os.path.dirname(__file__))
 from parse_openfootball import parse  # noqa: E402
 from teams import COUNTRY_LEAGUE, auto_canon, canon  # noqa: E402
 
-SEASONS = ["2021-22", "2022-23", "2023-24", "2024-25", "2025-26", "2026-27"]
+FIRST_YEAR = 2011  # träningsdata från 2011/12; sidan och analysen fokuserar på de senaste säsongerna
+SEASONS = [f"{y}-{(y + 1) % 100:02d}" for y in range(FIRST_YEAR, 2027)]
 BASE = "https://raw.githubusercontent.com/openfootball/champions-league/master/{}/{}.txt"
 URL = BASE.replace("{}/{}", "{}/cl")
 EURO = {"el": "EL", "conf": "ECL"}  # Europa League, Conference League
@@ -36,6 +37,16 @@ CREATE TABLE IF NOT EXISTS euro_matches (
 """
 
 
+def teams_by_league(con):
+    by_league = {}
+    try:
+        for t, lg in con.execute("SELECT DISTINCT home, league FROM league_matches"):
+            by_league.setdefault(lg, []).append(t)
+    except sqlite3.OperationalError:
+        pass  # ligadatan är inte hämtad än
+    return by_league
+
+
 def fetch(season, comp="cl"):
     try:
         with urllib.request.urlopen(BASE.format(season, comp), timeout=30) as r:
@@ -55,6 +66,8 @@ def main():
     os.makedirs(os.path.dirname(DB), exist_ok=True)
     con = sqlite3.connect(DB)
     con.executescript(SCHEMA)
+    con.execute("DELETE FROM matches")
+    by_league = teams_by_league(con)
     for s in SEASONS:
         text = fetch(s)
         if not text:
@@ -63,7 +76,9 @@ def main():
         for m in rows:
             con.execute(
                 "INSERT OR REPLACE INTO matches VALUES (?,?,?,?,?,?,?,?,?,?,?)",
-                (m["season"], m["date"], m["stage"], canon(m["home"]), canon(m["away"]),
+                (m["season"], m["date"], m["stage"],
+                 auto_canon(m["home"], m["home_country"], by_league),
+                 auto_canon(m["away"], m["away_country"], by_league),
                  m["home_country"], m["away_country"], m["home_goals"], m["away_goals"],
                  result(m["home_goals"], m["away_goals"]), "openfootball"))
         print(f"  {s}: {len(rows)} matcher")
@@ -75,12 +90,7 @@ def main():
 def fetch_euro(con):
     """Europa League och Conference League: fler matcher mellan ligor, så modellen
     lär sig bättre hur starka ligorna är mot varandra."""
-    by_league = {}
-    try:
-        for t, lg in con.execute("SELECT DISTINCT home, league FROM league_matches"):
-            by_league.setdefault(lg, []).append(t)
-    except sqlite3.OperationalError:
-        pass  # ligadatan är inte hämtad än
+    by_league = teams_by_league(con)
     unmatched = set()
     con.execute("DELETE FROM euro_matches")
     for s in SEASONS:
