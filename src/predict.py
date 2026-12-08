@@ -433,8 +433,8 @@ Spela bara för pengar du har råd att förlora. Stöd och hjälp: stodlinjen.se
       let st = b > 0 ? Math.round(p * b) : MIN;
       if (st < MIN) {{ st = MIN; raised++; }}
       tot += st; win += st * o;
-      el.innerHTML = 'Insats <b>' + kr(st) + '</b> \u2192 vinst <b>' + kr(st * o) + '</b> om det går in' +
-        ' (+' + kr(st * (o - 1)) + ')' + (b > 0 ? '' : ' <span class="sub-i">· fyll i kassan för rätt insats</span>');
+      el.innerHTML = 'Insats <b>' + kr(st) + '</b> \u2192 du får tillbaka <b>' + kr(st * o) + '</b> om det går in' +
+        ' (vinst +' + kr(st * (o - 1)) + ')' + (b > 0 ? '' : ' <span class="sub-i">· fyll i kassan för rätt insats</span>');
     }}
     if (!els.length) {{
       sum.innerHTML = 'Just nu finns <b>inga spel med värde</b>, så det finns inget att satsa på. ' +

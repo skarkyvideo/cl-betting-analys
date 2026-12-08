@@ -48,7 +48,7 @@ th { font-size:13px; color:var(--mute); font-weight:600 } tr:last-child td { bor
 .note { font-size:14px; color:var(--mute); margin-top:24px }
 </style></head><body><main>
 <h1>Spel med värde på ATG</h1>
-<p class="lead">Champions League, Europa League och Conference League. Uppdaterad 2026-12-08 23:53.
+<p class="lead">Champions League, Europa League och Conference League. Uppdaterad 2026-12-08 23:54.
 Uppdateras varje morgon och ca 1 h före avspark på matchdagar.</p>
 <div class="bank"><label for="bank">Din spelkassa (kr):</label><input id="bank" type="number" min="0" step="100"
  inputmode="numeric" placeholder="t.ex. 1000"></div>
@@ -89,8 +89,8 @@ Spela bara för pengar du har råd att förlora. Stöd och hjälp: stodlinjen.se
       let st = b > 0 ? Math.round(p * b) : MIN;
       if (st < MIN) { st = MIN; raised++; }
       tot += st; win += st * o;
-      el.innerHTML = 'Insats <b>' + kr(st) + '</b> → vinst <b>' + kr(st * o) + '</b> om det går in' +
-        ' (+' + kr(st * (o - 1)) + ')' + (b > 0 ? '' : ' <span class="sub-i">· fyll i kassan för rätt insats</span>');
+      el.innerHTML = 'Insats <b>' + kr(st) + '</b> → du får tillbaka <b>' + kr(st * o) + '</b> om det går in' +
+        ' (vinst +' + kr(st * (o - 1)) + ')' + (b > 0 ? '' : ' <span class="sub-i">· fyll i kassan för rätt insats</span>');
     }
     if (!els.length) {
       sum.innerHTML = 'Just nu finns <b>inga spel med värde</b>, så det finns inget att satsa på. ' +
