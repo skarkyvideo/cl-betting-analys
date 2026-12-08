@@ -3,7 +3,12 @@ on:
   workflow_dispatch:
   schedule:
     - cron: "0 5 * * *"   # varje dag 06:00 svensk tid (vintertid)
-    - cron: "0 16 * * 2,3,4"   # extra oddskoll 17:00 tis-tor (CL-dagar)
+    # CL-dagar (tis-tor): ca 1 h före avsparkarna 18:45 och 21:00 (efter laguppställningarna),
+    # och efter kvällens matcher så att resultaten kommer in direkt.
+    # GitHub kan starta schemalagda körningar 5-30 min sent.
+    - cron: "45 16 * * 2,3,4"  # 17:45 svensk tid
+    - cron: "0 19 * * 2,3,4"   # 20:00 svensk tid
+    - cron: "30 22 * * 2,3,4"  # 23:30 svensk tid
 permissions:
   contents: write
 jobs:
@@ -47,7 +52,7 @@ jobs:
         with:
           ref: main
       - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v4
         with:
           path: site
       - id: deployment

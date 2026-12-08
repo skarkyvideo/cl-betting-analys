@@ -54,6 +54,17 @@ def load(con):
     rows += [(d, "CL", h, a, hg, ag, s) for d, h, a, hg, ag, s in con.execute(
         "SELECT date, home, away, home_goals, away_goals, season FROM matches "
         "WHERE home_goals IS NOT NULL")]
+    # Årets CL-resultat (från The Odds API) tills openfootball har säsongen
+    try:
+        seen = {(d, h, a) for d, _, h, a, *_ in rows}
+        for ko, h, a, hg, ag in con.execute(
+                "SELECT DISTINCT o.kickoff, o.home, o.away, r.home_goals, r.away_goals "
+                "FROM results r JOIN odds o USING (event_id) WHERE r.home_goals IS NOT NULL"):
+            d, h, a = ko[:10], canon(h), canon(a)
+            if (d, h, a) not in seen:
+                rows.append((d, "CL", h, a, hg, ag, "live"))
+    except sqlite3.OperationalError:
+        pass
     # Europa League / Conference League: används för att lära Elo, men testas inte på
     try:
         rows += [(d, comp, h, a, hg, ag, None) for d, comp, h, a, hg, ag in con.execute(
