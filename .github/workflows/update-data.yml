@@ -3,6 +3,7 @@ on:
   workflow_dispatch:
   schedule:
     - cron: "0 5 * * *"   # varje dag 06:00 svensk tid (vintertid)
+    - cron: "0 16 * * 2,3,4"   # extra oddskoll 17:00 tis-tor (CL-dagar)
 permissions:
   contents: write
 jobs:
@@ -18,10 +19,14 @@ jobs:
       - run: python src/fetch_odds.py
         env:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
-      - name: Spara databasen
+      - run: python src/fetch_scores.py
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+      - run: python src/predict.py
+      - name: Spara databasen och sidan
         run: |
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
-          git add data/cl.sqlite
+          git add data/cl.sqlite site/
           git diff --cached --quiet || git commit -m "Uppdatera data"
           git push

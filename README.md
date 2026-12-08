@@ -21,8 +21,8 @@ bara spel där modellen ser värde jämfört med Bethards odds.
      fortfarande något sämre än Pinnacle, och modellens värdespel gav förlust.
    - Modellen värderar lag som dominerar svagare ligor (Porto, Sporting, Brugge, PSV)
      högre än marknaden gör. Det är där den oftast "hittar värde", så de spelen är riskabla.
-3. **Odds och värdefilter**: visa bara spel där modellens % är tydligt högre än oddsens.
-4. **Webbsida**: kommande matcher med %, odds och rekommendation.
+3. **Värdefilter**: ett spel föreslås när ATG betalar minst 2 % mer än Pinnacles rättvisa odds (`src/predict.py`). Modellens % visas bredvid. Varje förslag loggas och rättas mot resultatet. *Klart*
+4. **Webbsida**: `site/index.html` byggs om vid varje datakörning. *Klart*
 
 ## Kör
 ```
