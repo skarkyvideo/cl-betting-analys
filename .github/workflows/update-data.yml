@@ -15,8 +15,6 @@ jobs:
           python-version: "3.12"
       - run: python src/fetch_leagues.py
       - run: python src/build_db.py
-      - run: python src/fetch_xg.py
-        continue-on-error: true
       - run: python src/fetch_odds.py
         env:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}

@@ -13,6 +13,10 @@ bara spel där modellen ser värde jämfört med Bethards odds.
      och en Poisson-modell ger 1/X/2.
    - Test på 378 CL-matcher 2024/25–2025/26 som modellen inte sett (`src/backtest.py`),
      log loss (lägre = bättre): v1 0,926 → v2 0,913 → v3 0,895. Bara historiska snitt: 1,013.
+   - Träningsdata från 2011/12 (≈81 000 ligamatcher, 1 900 CL- och 1 400 EL/ECL-matcher).
+     Inställningarna väljs nu på 11 säsonger i stället för 2, vilket ger stabilare
+     parametrar. Testresultatet blev ungefär detsamma (0,897).
+   - xG från Understat testades men sajten blockerar automatisk hämtning, så det används inte.
    - Mot marknaden (`src/value_backtest.py`, ~5 000 ligamatcher med odds): modellen är
      fortfarande något sämre än Pinnacle, och modellens värdespel gav förlust.
    - Modellen värderar lag som dominerar svagare ligor (Porto, Sporting, Brugge, PSV)

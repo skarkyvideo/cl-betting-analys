@@ -1,6 +1,6 @@
 """Testar modellen på gamla CL-säsonger.
 
-Modellens parametrar anpassas på 2022/23–2023/24 (2021/22 är uppvärmning) och
+Modellens parametrar anpassas på 2013/14–2023/24 (2011–2013 är uppvärmning) och
 modellen bedöms på 2024/25–2025/26, som den inte har sett.
 Vid varje match används bara information från före avspark.
 Kör: python src/backtest.py
@@ -15,7 +15,7 @@ from build_db import DB  # noqa: E402
 from model import (DEFAULT, countries, fit_logit, fit_poisson, load, log_loss,  # noqa: E402
                    outcome, poisson_probs, run_elo)
 
-TUNE = {"2022-23", "2023-24"}
+TUNE = {f"{y}-{(y + 1) % 100:02d}" for y in range(2013, 2024)}
 TEST = {"2024-25", "2025-26"}
 
 
