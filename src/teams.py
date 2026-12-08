@@ -1,0 +1,52 @@
+"""Gemensamma lagnamn. Kanoniskt namn = namnet ClubElo använder,
+så att resultat och Elo-ranking kan kopplas ihop.
+Namn som inte finns här används som de är och rapporteras av check_names()."""
+
+ALIASES = {
+    "FC Red Bull Salzburg": "Salzburg", "RB Salzburg": "Salzburg",
+    "SK Sturm Graz": "Sturm Graz",
+    "Qarabağ Ağdam FK": "Karabakh Agdam",
+    "Club Brugge KV": "Brugge", "Royal Antwerp FC": "Antwerp",
+    "Royale Union Saint-Gilloise": "Union SG",
+    "Dinamo Zagreb": "Dinamo Zagreb", "GNK Dinamo Zagreb": "Dinamo Zagreb",
+    "Paphos FC": "Paphos",
+    "AC Sparta Praha": "Sparta Praha", "SK Slavia Praha": "Slavia Praha",
+    "Viktoria Plzeň": "Plzen",
+    "FC København": "FC Kobenhavn",
+    "Arsenal FC": "Arsenal", "Aston Villa FC": "Aston Villa", "Chelsea FC": "Chelsea",
+    "Liverpool FC": "Liverpool", "Manchester City": "Man City", "Manchester City FC": "Man City",
+    "Manchester United": "Man United", "Manchester United FC": "Man United",
+    "Newcastle United FC": "Newcastle", "Tottenham Hotspur": "Tottenham",
+    "Tottenham Hotspur FC": "Tottenham",
+    "Athletic Club": "Bilbao", "Atlético Madrid": "Atletico",
+    "Club Atlético de Madrid": "Atletico", "FC Barcelona": "Barcelona",
+    "Girona FC": "Girona", "Real Madrid CF": "Real Madrid",
+    "Real Sociedad de Fútbol": "Sociedad", "Sevilla FC": "Sevilla", "Villarreal CF": "Villarreal",
+    "Lille OSC": "Lille", "Olympique Marseille": "Marseille", "Olympique de Marseille": "Marseille",
+    "Paris Saint-Germain": "Paris SG", "Paris Saint-Germain FC": "Paris SG",
+    "Racing Club de Lens": "Lens", "Stade Brestois 29": "Brest",
+    "1. FC Union Berlin": "Union Berlin", "Bayer 04 Leverkusen": "Leverkusen",
+    "Bayer Leverkusen": "Leverkusen", "Bayern München": "Bayern",
+    "FC Bayern München": "Bayern", "Borussia Dortmund": "Dortmund",
+    "Eintracht Frankfurt": "Frankfurt", "VfB Stuttgart": "Stuttgart", "VfL Wolfsburg": "Wolfsburg",
+    "PAE Olympiakos SFP": "Olympiakos", "Maccabi Haifa": "Maccabi Haifa",
+    "AC Milan": "Milan", "Atalanta BC": "Atalanta", "Bologna FC 1909": "Bologna",
+    "FC Internazionale Milano": "Inter", "Juventus FC": "Juventus",
+    "SS Lazio": "Lazio", "SSC Napoli": "Napoli",
+    "FK Kairat": "Kairat", "AS Monaco FC": "Monaco", "FC Sheriff": "Sheriff Tiraspol",
+    "AFC Ajax": "Ajax", "Feyenoord Rotterdam": "Feyenoord",
+    "FK Bodø/Glimt": "Bodoe/Glimt",
+    "FC Porto": "Porto", "SL Benfica": "Benfica", "Sport Lisboa e Benfica": "Benfica",
+    "Sporting CP": "Sporting", "Sporting Clube de Portugal": "Sporting",
+    "Sporting Clube de Braga": "Braga",
+    "Zenit St. Petersburg": "Zenit", "Celtic FC": "Celtic", "Rangers FC": "Rangers",
+    "FK Crvena Zvezda": "Crvena Zvezda", "BSC Young Boys": "Young Boys",
+    "ŠK Slovan Bratislava": "Slovan Bratislava", "Malmö FF": "Malmoe",
+    "Beşiktaş": "Besiktas", "Galatasaray SK": "Galatasaray",
+    "Dinamo Kiev": "Dynamo Kyiv", "FK Shakhtar Donetsk": "Shakhtar",
+    "Shakhtar Donetsk": "Shakhtar",
+}
+
+
+def canon(name):
+    return ALIASES.get(name, name)
