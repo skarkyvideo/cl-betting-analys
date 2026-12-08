@@ -24,7 +24,8 @@ LEAGUE_INIT = {
 CL_ONLY_INIT = 1450        # lag vars liga saknas i datan (t.ex. Tjeckien, Ukraina)
 PROMOTED_PENALTY = 75      # lag som dyker upp senare har oftast gått upp en division
 
-DEFAULT = dict(k=12.0, k_cl=45.0, k_league=0.0, home=75.0, home_cl=80.0, spread=1.4)  # valda med src/backtest.py
+DEFAULT = dict(k=12.0, k_cl=45.0, k_league=0.0, home=75.0, home_cl=80.0, spread=1.4,
+               lr_mkt=0.2, k_sot=10.0, lr_home=1.0)  # valda med src/backtest.py
 
 
 def countries(con):
@@ -35,9 +36,9 @@ def countries(con):
 def load(con):
     """Alla matcher i datumordning: (datum, liga/'CL', hemma, borta, hm, bm, säsong)."""
     rows = []
-    for d, lg, h, a, hg, ag, ph, pd, pa in con.execute(
-            "SELECT date, league, home, away, home_goals, away_goals, pin_h, pin_d, pin_a "
-            "FROM league_matches"):
+    for d, lg, h, a, hg, ag, ph, pd, pa, hs, as_ in con.execute(
+            "SELECT date, league, home, away, home_goals, away_goals, pin_h, pin_d, pin_a, "
+            "home_sot, away_sot FROM league_matches"):
         mkt = None
         if ph and pd and pa:
             inv = (1 / ph, 1 / pd, 1 / pa)
@@ -45,7 +46,8 @@ def load(con):
             # Marknadens styrkeskillnad (inkl. hemmafördel) i Elo-enheter,
             # genom att vända på den ordnade logiten (beta ~ 2.4).
             mkt = 400 * (math.log(fh / (1 - fh)) - math.log(fa / (1 - fa))) / (2 * 2.4)
-        rows.append((d, lg, h, a, hg, ag, mkt))
+        sot = hs / (hs + as_) if hs is not None and as_ is not None and hs + as_ > 0 else None
+        rows.append((d, lg, h, a, hg, ag, (mkt, sot)))
     rows += [(d, "CL", h, a, hg, ag, s) for d, h, a, hg, ag, s in con.execute(
         "SELECT date, home, away, home_goals, away_goals, season FROM matches "
         "WHERE home_goals IS NOT NULL")]
@@ -68,6 +70,7 @@ def run_elo(rows, p=DEFAULT, team_country=None, record=None):
     r, league_of = {}, {}
     off = {lg: 1500 + (v - 1500) * p["spread"] for lg, v in LEAGUE_INIT.items()}
     cl = []
+    home = {}  # hemmafördel per liga, justeras löpande (den har minskat de senaste åren)
     for d, lg, h, a, hg, ag, season in rows:  # för ligamatcher är 'season' marknadens förväntan
         for t in (h, a):
             if t not in league_of:
@@ -82,7 +85,7 @@ def run_elo(rows, p=DEFAULT, team_country=None, record=None):
                 league_of[t] = lg   # laget hittades först i CL, nu vet vi ligan
         eh = r[h] + off[league_of[h]]
         ea = r[a] + off[league_of[a]]
-        home_adv = p["home_cl"] if lg == "CL" else p["home"]
+        home_adv = p["home_cl"] if lg == "CL" else home.setdefault(lg, p["home"])
         diff = eh + home_adv - ea
         if lg == "CL":
             cl.append((d, season, h, a, hg, ag, diff))
@@ -91,10 +94,19 @@ def run_elo(rows, p=DEFAULT, team_country=None, record=None):
         exp = 1 / (1 + 10 ** (-diff / 400))
         score = 1.0 if hg > ag else 0.0 if hg < ag else 0.5
         m = gd_mult(hg - ag) * (score - exp)
-        if lg != "CL" and season is not None and p.get("lr_mkt", 0) > 0:
+        if lg != "CL":
+            mk0 = season[0]
+            # Lär hemmafördelen av marknaden om odds finns, annars av resultatet
+            home[lg] += p.get("lr_home", 0) * ((mk0 - diff) / 400 if mk0 is not None else (score - exp))
+        mkt, sot = season if lg != "CL" else (None, None)
+        if sot is not None and p.get("k_sot", 0) > 0:
+            # Andel skott på mål: ett mindre slumpartat mått på vem som var bäst.
+            r[h] += p["k_sot"] * (sot - exp)
+            r[a] -= p["k_sot"] * (sot - exp)
+        if mkt is not None and p.get("lr_mkt", 0) > 0:
             # Ligamatch med Pinnacle-odds: dra lagens styrka mot vad marknaden
             # trodde före matchen (oddsen bär info om skador, form, laguppställning).
-            err = season - diff
+            err = mkt - diff
             r[h] += p["lr_mkt"] * err / 2
             r[a] -= p["lr_mkt"] * err / 2
         if lg == "CL":
