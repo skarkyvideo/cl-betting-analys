@@ -62,6 +62,10 @@ def main():
       pin_h REAL, pin_d REAL, pin_a REAL,          -- Pinnacle (skarpaste oddsen)
       PRIMARY KEY (date, home, away));
     """)
+    cols = {r[1] for r in con.execute("PRAGMA table_info(league_matches)")}
+    for c in ("home_sot", "away_sot"):  # skott på mål (finns för huvudligorna)
+        if c not in cols:
+            con.execute(f"ALTER TABLE league_matches ADD COLUMN {c} INTEGER")
     rows = []
     for lg in MAIN:
         for s in SEASONS:
@@ -85,10 +89,12 @@ def main():
         hg, ag = f(r, "FTHG", "HG"), f(r, "FTAG", "AG")
         if not home or hg is None:
             continue
-        con.execute("INSERT OR REPLACE INTO league_matches VALUES (?,?,?,?,?,?,?,?,?,?,?,?)", (
+        hst, ast = f(r, "HST"), f(r, "AST")
+        con.execute("INSERT OR REPLACE INTO league_matches VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)", (
             lg, d, home, away, int(hg), int(ag),
             f(r, "AvgH", "BbAvH"), f(r, "AvgD", "BbAvD"), f(r, "AvgA", "BbAvA"),
-            f(r, "PSH", "PH"), f(r, "PSD", "PD"), f(r, "PSA", "PA")))
+            f(r, "PSH", "PH", "PSCH"), f(r, "PSD", "PD", "PSCD"), f(r, "PSA", "PA", "PSCA"),
+            int(hst) if hst is not None else None, int(ast) if ast is not None else None))
         n += 1
     con.commit()
     print(f"{n} ligamatcher sparade")

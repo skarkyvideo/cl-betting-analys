@@ -34,8 +34,18 @@ def countries(con):
 
 def load(con):
     """Alla matcher i datumordning: (datum, liga/'CL', hemma, borta, hm, bm, säsong)."""
-    rows = [(d, lg, h, a, hg, ag, None) for d, lg, h, a, hg, ag in con.execute(
-        "SELECT date, league, home, away, home_goals, away_goals FROM league_matches")]
+    rows = []
+    for d, lg, h, a, hg, ag, ph, pd, pa in con.execute(
+            "SELECT date, league, home, away, home_goals, away_goals, pin_h, pin_d, pin_a "
+            "FROM league_matches"):
+        mkt = None
+        if ph and pd and pa:
+            inv = (1 / ph, 1 / pd, 1 / pa)
+            fh, fa = inv[0] / sum(inv), inv[2] / sum(inv)
+            # Marknadens styrkeskillnad (inkl. hemmafördel) i Elo-enheter,
+            # genom att vända på den ordnade logiten (beta ~ 2.4).
+            mkt = 400 * (math.log(fh / (1 - fh)) - math.log(fa / (1 - fa))) / (2 * 2.4)
+        rows.append((d, lg, h, a, hg, ag, mkt))
     rows += [(d, "CL", h, a, hg, ag, s) for d, h, a, hg, ag, s in con.execute(
         "SELECT date, home, away, home_goals, away_goals, season FROM matches "
         "WHERE home_goals IS NOT NULL")]
@@ -58,7 +68,7 @@ def run_elo(rows, p=DEFAULT, team_country=None, record=None):
     r, league_of = {}, {}
     off = {lg: 1500 + (v - 1500) * p["spread"] for lg, v in LEAGUE_INIT.items()}
     cl = []
-    for d, lg, h, a, hg, ag, season in rows:
+    for d, lg, h, a, hg, ag, season in rows:  # för ligamatcher är 'season' marknadens förväntan
         for t in (h, a):
             if t not in league_of:
                 if lg == "CL":
@@ -81,6 +91,12 @@ def run_elo(rows, p=DEFAULT, team_country=None, record=None):
         exp = 1 / (1 + 10 ** (-diff / 400))
         score = 1.0 if hg > ag else 0.0 if hg < ag else 0.5
         m = gd_mult(hg - ag) * (score - exp)
+        if lg != "CL" and season is not None and p.get("lr_mkt", 0) > 0:
+            # Ligamatch med Pinnacle-odds: dra lagens styrka mot vad marknaden
+            # trodde före matchen (oddsen bär info om skador, form, laguppställning).
+            err = season - diff
+            r[h] += p["lr_mkt"] * err / 2
+            r[a] -= p["lr_mkt"] * err / 2
         if lg == "CL":
             r[h] += p["k_cl"] * m
             r[a] -= p["k_cl"] * m

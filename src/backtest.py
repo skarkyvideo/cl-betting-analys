@@ -33,8 +33,8 @@ def evaluate(smp, beta, cut):
 def main():
     con = sqlite3.connect(DB)
     rows, ctry = load(con), countries(con)
-    grid = dict(k=[10, 15], k_cl=[45, 60, 80], k_league=[0, 4],
-                home=[75], home_cl=[60, 80, 100], spread=[1.4, 1.8, 2.2])
+    grid = dict(k=[12, 20, 30], k_cl=[30, 45], k_league=[0], w_mkt=[0, 0.5, 0.8, 1.0],
+                home=[75], home_cl=[80], spread=[1.0, 1.4, 1.8])
     best = None
     keys = list(grid)
     for vals in itertools.product(*grid.values()):
