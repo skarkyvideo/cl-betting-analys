@@ -26,10 +26,6 @@ CREATE TABLE IF NOT EXISTS matches (
   source TEXT,
   PRIMARY KEY (date, home, away)
 );
-CREATE TABLE IF NOT EXISTS elo (
-  club TEXT, country TEXT, elo REAL, valid_from TEXT, valid_to TEXT,
-  PRIMARY KEY (club, valid_from)
-);
 """
 
 
