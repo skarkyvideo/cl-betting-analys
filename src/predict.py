@@ -139,12 +139,14 @@ TEMPLATE = """<!DOCTYPE html>
 <html lang="sv"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CL-värdespel</title>
+<meta name="claude:search" content="Tabell över kommande Champions League-matcher med ATG-odds, sannolikheter från Pinnacle och en egen modell, och förslag på värdespel. Visar också en historik över tidigare förslag med vinst och förlust. Liknar en oddsjämförelse eller tipsguide.">
 <style>
-:root {{ --bg:#f7f7f5; --card:#fff; --ink:#1d1d1f; --mute:#6b6b70; --line:#e4e4e0;
+:root {{ color-scheme:light dark; --bg:#f7f7f5; --card:#fff; --ink:#1d1d1f; --mute:#6b6b70; --line:#e4e4e0;
         --good:#1a7f4b; --goodbg:#e6f4ec; --bad:#b3261e; }}
-@media (prefers-color-scheme: dark) {{ :root {{ --bg:#141416; --card:#1d1d20; --ink:#ececec;
+@media (prefers-color-scheme: dark) {{ :root:not([data-theme=light]) {{ --bg:#141416; --card:#1d1d20; --ink:#ececec;
         --mute:#9a9aa0; --line:#2c2c30; --good:#5fd394; --goodbg:#16301f; --bad:#ff8a80; }} }}
-* {{ box-sizing:border-box }}
+:root[data-theme=dark] {{ --bg:#141416; --card:#1d1d20; --ink:#ececec; --mute:#9a9aa0; --line:#2c2c30; --good:#5fd394; --goodbg:#16301f; --bad:#ff8a80; }}
+* {{ box-sizing:border-box; min-width:0 }}
 body {{ margin:0; font:15px/1.45 -apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--ink) }}
 main {{ max-width:960px; margin:0 auto; padding:24px 16px 48px }}
 h1 {{ font-size:22px; margin:0 0 4px }} h2 {{ font-size:17px; margin:32px 0 8px }}
