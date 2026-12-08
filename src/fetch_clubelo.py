@@ -21,10 +21,16 @@ API = "http://api.clubelo.com/"
 SINCE = "2021-01-01"
 
 
-def get_csv(path):
+def get_csv(path, tries=4):
     url = API + urllib.parse.quote(path)
-    with urllib.request.urlopen(url, timeout=30) as r:
-        return list(csv.DictReader(io.StringIO(r.read().decode("utf-8"))))
+    for i in range(tries):
+        try:
+            with urllib.request.urlopen(url, timeout=60) as r:
+                return list(csv.DictReader(io.StringIO(r.read().decode("utf-8"))))
+        except Exception as e:
+            print(f"  {url}: försök {i + 1} misslyckades ({e})")
+            time.sleep(5 * (i + 1))
+    raise RuntimeError(f"Kunde inte hämta {url}")
 
 
 def main():
