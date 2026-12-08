@@ -45,6 +45,10 @@ ALIASES = {
     "Beşiktaş": "Besiktas", "Galatasaray SK": "Galatasaray",
     "Dinamo Kiev": "Dynamo Kyiv", "FK Shakhtar Donetsk": "Shakhtar",
     "Shakhtar Donetsk": "Shakhtar",
+    # Namn från The Odds API
+    "AEK Athens": "AEK", "AS Roma": "Roma", "Bodø/Glimt": "Bodo/Glimt",
+    "Inter Milan": "Inter", "Paris Saint Germain": "Paris SG", "RC Lens": "Lens",
+    "Real Betis": "Betis", "Sporting Lisbon": "Sp Lisbon",
 }
 
 
