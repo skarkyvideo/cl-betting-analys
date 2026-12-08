@@ -27,7 +27,7 @@ PROMOTED_PENALTY = 75      # lag som dyker upp senare har oftast gått upp en di
 
 EURO = {"CL", "EL", "ECL"}
 
-DEFAULT = dict(k=12.0, k_cl=45.0, k_league=0.0, home=75.0, home_cl=80.0, spread=1.4,
+DEFAULT = dict(k=12.0, k_cl=45.0, k_league=3.0, home=75.0, home_cl=80.0, spread=1.4,
                lr_mkt=0.2, k_sot=10.0, lr_home=1.0, k_el_mult=1.0, lr_tempo=0.03, compress=0.0)  # valda med src/backtest.py
 
 
