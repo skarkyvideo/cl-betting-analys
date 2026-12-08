@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-08T21:42:03.815833+00:00",
+ "generated": "2026-12-08T21:43:11.423758+00:00",
  "matches": [
   {
    "id": "9aeb221243f84003c1857479e76c7c09",
@@ -45,6 +45,34 @@
        "model_edge": -0.5462456580542701,
        "signal": null,
        "stake": 0
+      }
+     ]
+    },
+    {
+     "market": "totals",
+     "point": 5.5,
+     "rows": [
+      {
+       "sel": "Over",
+       "label": "Över 5,5 mål",
+       "odds": 1.94,
+       "fair_p": 0.4019412239459429,
+       "model_p": null,
+       "edge": -0.22023402554487082,
+       "model_edge": null,
+       "signal": null,
+       "stake": 0
+      },
+      {
+       "sel": "Under",
+       "label": "Under 5,5 mål",
+       "odds": 1.79,
+       "fair_p": 0.5980587760540571,
+       "model_p": null,
+       "edge": 0.0705252091367623,
+       "model_edge": null,
+       "signal": "svag",
+       "stake": 0.01115905207860163
       }
      ]
     }
@@ -96,6 +124,34 @@
        "stake": 0.012190523774353118
       }
      ]
+    },
+    {
+     "market": "totals",
+     "point": 1.5,
+     "rows": [
+      {
+       "sel": "Over",
+       "label": "Över 1,5 mål",
+       "odds": 2.3,
+       "fair_p": 0.6191720647879648,
+       "model_p": 0.8413081248767645,
+       "edge": 0.42409574901231895,
+       "model_edge": 0.9350086872165584,
+       "signal": "svag",
+       "stake": 0.015
+      },
+      {
+       "sel": "Under",
+       "label": "Under 1,5 mål",
+       "odds": 1.57,
+       "fair_p": 0.3808279352120352,
+       "model_p": 0.15869187512323546,
+       "edge": -0.40210014171710473,
+       "model_edge": -0.7508537560565203,
+       "signal": null,
+       "stake": 0
+      }
+     ]
     }
    ]
   },
@@ -143,6 +199,34 @@
        "model_edge": 9.28867613526396,
        "signal": "stark",
        "stake": 0.016074383353589877
+      }
+     ]
+    },
+    {
+     "market": "totals",
+     "point": 3.5,
+     "rows": [
+      {
+       "sel": "Over",
+       "label": "Över 3,5 mål",
+       "odds": 2.3,
+       "fair_p": 0.2779046428802595,
+       "model_p": 0.5987369433263333,
+       "edge": -0.3608193213754032,
+       "model_edge": 0.37709496965056655,
+       "signal": null,
+       "stake": 0
+      },
+      {
+       "sel": "Under",
+       "label": "Under 3,5 mål",
+       "odds": 1.57,
+       "fair_p": 0.7220953571197405,
+       "model_p": 0.4012630566736667,
+       "edge": 0.13368971067799262,
+       "model_edge": -0.37001700102234325,
+       "signal": "svag",
+       "stake": 0.015
       }
      ]
     }
@@ -243,6 +327,34 @@
        "stake": 0.0076021005088020045
       }
      ]
+    },
+    {
+     "market": "totals",
+     "point": 0.5,
+     "rows": [
+      {
+       "sel": "Over",
+       "label": "Över 0,5 mål",
+       "odds": 2.23,
+       "fair_p": 0.6415309411433193,
+       "model_p": 0.9701301356185643,
+       "edge": 0.43061399874960204,
+       "model_edge": 1.1633902024293983,
+       "signal": "svag",
+       "stake": 0.015
+      },
+      {
+       "sel": "Under",
+       "label": "Under 0,5 mål",
+       "odds": 1.61,
+       "fair_p": 0.3584690588566807,
+       "model_p": 0.029869864381435685,
+       "edge": -0.42286481524074404,
+       "model_edge": -0.9519095183458886,
+       "signal": null,
+       "stake": 0
+      }
+     ]
     }
    ]
   },
@@ -290,6 +402,34 @@
        "model_edge": 7.286698779112102,
        "signal": "stark",
        "stake": 0.03
+      }
+     ]
+    },
+    {
+     "market": "totals",
+     "point": 3.5,
+     "rows": [
+      {
+       "sel": "Over",
+       "label": "Över 3,5 mål",
+       "odds": 2.18,
+       "fair_p": 0.3369118208108641,
+       "model_p": 0.3961125098777471,
+       "edge": -0.2655322306323161,
+       "model_edge": -0.1364747284665112,
+       "signal": null,
+       "stake": 0
+      },
+      {
+       "sel": "Under",
+       "label": "Under 3,5 mål",
+       "odds": 1.64,
+       "fair_p": 0.6630881791891359,
+       "model_p": 0.6038874901222528,
+       "edge": 0.08746461387018267,
+       "model_edge": -0.00962451619950544,
+       "signal": "svag",
+       "stake": 0.015
       }
      ]
     }
@@ -341,6 +481,34 @@
        "stake": 0.024019210276515962
       }
      ]
+    },
+    {
+     "market": "totals",
+     "point": 2.5,
+     "rows": [
+      {
+       "sel": "Over",
+       "label": "Över 2,5 mål",
+       "odds": 2.4,
+       "fair_p": 0.5977987959312204,
+       "model_p": 0.653904873315455,
+       "edge": 0.434717110234929,
+       "model_edge": 0.569371695957092,
+       "signal": "svag",
+       "stake": 0.015
+      },
+      {
+       "sel": "Under",
+       "label": "Under 2,5 mål",
+       "odds": 1.53,
+       "fair_p": 0.40220120406877957,
+       "model_p": 0.346095126684545,
+       "edge": -0.3846321577747672,
+       "model_edge": -0.47047445617264616,
+       "signal": null,
+       "stake": 0
+      }
+     ]
     }
    ]
   },
@@ -386,6 +554,34 @@
        "model_p": 0.3626291440745943,
        "edge": -0.06028447977491724,
        "model_edge": -0.09342713981351425,
+       "signal": null,
+       "stake": 0
+      }
+     ]
+    },
+    {
+     "market": "totals",
+     "point": 3.5,
+     "rows": [
+      {
+       "sel": "Over",
+       "label": "Över 3,5 mål",
+       "odds": 2.23,
+       "fair_p": 0.413219011915984,
+       "model_p": 0.31201006235457746,
+       "edge": -0.0785216034273557,
+       "model_edge": -0.3042175609492923,
+       "signal": null,
+       "stake": 0
+      },
+      {
+       "sel": "Under",
+       "label": "Under 3,5 mål",
+       "odds": 1.68,
+       "fair_p": 0.586780988084016,
+       "model_p": 0.6879899376454226,
+       "edge": -0.014207940018853171,
+       "model_edge": 0.15582309524430982,
        "signal": null,
        "stake": 0
       }
@@ -439,6 +635,34 @@
        "stake": 0
       }
      ]
+    },
+    {
+     "market": "totals",
+     "point": 2.5,
+     "rows": [
+      {
+       "sel": "Over",
+       "label": "Över 2,5 mål",
+       "odds": 1.63,
+       "fair_p": 0.5776777089549718,
+       "model_p": 0.6043330193827947,
+       "edge": -0.058385334403395994,
+       "model_edge": -0.014937178406044693,
+       "signal": null,
+       "stake": 0
+      },
+      {
+       "sel": "Under",
+       "label": "Under 2,5 mål",
+       "odds": 2.32,
+       "fair_p": 0.42232229104502816,
+       "model_p": 0.3956669806172053,
+       "edge": -0.020212284775534717,
+       "model_edge": -0.08205260496808375,
+       "signal": null,
+       "stake": 0
+      }
+     ]
     }
    ]
   },
@@ -488,6 +712,34 @@
        "stake": 0
       }
      ]
+    },
+    {
+     "market": "totals",
+     "point": 3.5,
+     "rows": [
+      {
+       "sel": "Over",
+       "label": "Över 3,5 mål",
+       "odds": 2.35,
+       "fair_p": 0.37721901347068276,
+       "model_p": 0.32523459980515734,
+       "edge": -0.11353531834389552,
+       "model_edge": -0.23569869045788017,
+       "signal": null,
+       "stake": 0
+      },
+      {
+       "sel": "Under",
+       "label": "Under 3,5 mål",
+       "odds": 1.61,
+       "fair_p": 0.6227809865293172,
+       "model_p": 0.6747654001948427,
+       "edge": 0.002677388312200879,
+       "model_edge": 0.08637229431369664,
+       "signal": null,
+       "stake": 0
+      }
+     ]
     }
    ]
   },
@@ -533,6 +785,34 @@
        "model_p": 0.42177456229389465,
        "edge": -0.020749414519906417,
        "model_edge": -0.14801538416633275,
+       "signal": null,
+       "stake": 0
+      }
+     ]
+    },
+    {
+     "market": "totals",
+     "point": 3.5,
+     "rows": [
+      {
+       "sel": "Over",
+       "label": "Över 3,5 mål",
+       "odds": 2.08,
+       "fair_p": 0.43035756910482736,
+       "model_p": 0.5944882948287314,
+       "edge": -0.10485625626195905,
+       "model_edge": 0.23653565324376147,
+       "signal": null,
+       "stake": 0
+      },
+      {
+       "sel": "Under",
+       "label": "Under 3,5 mål",
+       "odds": 1.77,
+       "fair_p": 0.5696424308951726,
+       "model_p": 0.40551170517126855,
+       "edge": 0.00826710268445563,
+       "model_edge": -0.2822442818468547,
        "signal": null,
        "stake": 0
       }
@@ -663,6 +943,34 @@
        "stake": 0
       }
      ]
+    },
+    {
+     "market": "totals",
+     "point": 3.5,
+     "rows": [
+      {
+       "sel": "Over",
+       "label": "Över 3,5 mål",
+       "odds": 2.06,
+       "fair_p": 0.44203587717638526,
+       "model_p": 0.471679304880147,
+       "edge": -0.08940609301664637,
+       "model_edge": -0.028340631946897177,
+       "signal": null,
+       "stake": 0
+      },
+      {
+       "sel": "Under",
+       "label": "Under 3,5 mål",
+       "odds": 1.79,
+       "fair_p": 0.5579641228236147,
+       "model_p": 0.528320695119853,
+       "edge": -0.0012442201457295576,
+       "model_edge": -0.05430595573546304,
+       "signal": null,
+       "stake": 0
+      }
+     ]
     }
    ]
   },
@@ -708,6 +1016,34 @@
        "model_p": 0.432255383287958,
        "edge": -0.04086158755484637,
        "model_edge": 0.007155043060942168,
+       "signal": null,
+       "stake": 0
+      }
+     ]
+    },
+    {
+     "market": "totals",
+     "point": 3.5,
+     "rows": [
+      {
+       "sel": "Over",
+       "label": "Över 3,5 mål",
+       "odds": 2.18,
+       "fair_p": 0.44907924635448726,
+       "model_p": 0.48417917036118147,
+       "edge": -0.021007242947217675,
+       "model_edge": 0.055510591387375685,
+       "signal": null,
+       "stake": 0
+      },
+      {
+       "sel": "Under",
+       "label": "Under 3,5 mål",
+       "odds": 1.7,
+       "fair_p": 0.5509207536455127,
+       "model_p": 0.5158208296388185,
+       "edge": -0.06343471880262841,
+       "model_edge": -0.12310458961400861,
        "signal": null,
        "stake": 0
       }
@@ -761,6 +1097,34 @@
        "stake": 0
       }
      ]
+    },
+    {
+     "market": "totals",
+     "point": 3.5,
+     "rows": [
+      {
+       "sel": "Over",
+       "label": "Över 3,5 mål",
+       "odds": 2.28,
+       "fair_p": 0.42450997602373386,
+       "model_p": 0.3019113177555054,
+       "edge": -0.032117254665886885,
+       "model_edge": -0.31164219551744776,
+       "signal": null,
+       "stake": 0
+      },
+      {
+       "sel": "Under",
+       "label": "Under 3,5 mål",
+       "odds": 1.64,
+       "fair_p": 0.5754900239762661,
+       "model_p": 0.6980886822444946,
+       "edge": -0.05619636067892364,
+       "model_edge": 0.14486543888097114,
+       "signal": null,
+       "stake": 0
+      }
+     ]
     }
    ]
   },
@@ -806,6 +1170,34 @@
        "model_p": 0.22185790573865105,
        "edge": 0.010297260540120368,
        "model_edge": 0.4420763873012319,
+       "signal": null,
+       "stake": 0
+      }
+     ]
+    },
+    {
+     "market": "totals",
+     "point": 3.5,
+     "rows": [
+      {
+       "sel": "Over",
+       "label": "Över 3,5 mål",
+       "odds": 2.18,
+       "fair_p": 0.40051812704910983,
+       "model_p": 0.3497322022504828,
+       "edge": -0.12687048303294046,
+       "model_edge": -0.23758379909394745,
+       "signal": null,
+       "stake": 0
+      },
+      {
+       "sel": "Under",
+       "label": "Under 3,5 mål",
+       "odds": 1.7,
+       "fair_p": 0.5994818729508902,
+       "model_p": 0.6502677977495173,
+       "edge": 0.019119184016513247,
+       "model_edge": 0.10545525617417928,
        "signal": null,
        "stake": 0
       }

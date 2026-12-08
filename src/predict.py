@@ -11,6 +11,7 @@ Pinnacles slutodds är det ett bra tecken, även när spelet förlorar.
 Kör: python src/predict.py  -> site/index.html
 """
 import html
+import math
 import json
 import os
 import sqlite3
@@ -52,6 +53,39 @@ def sel_label(m, market, sel, point):
     if market == "totals":
         return f"{'Över' if sel == 'Over' else 'Under'} {sv(point).rstrip('0').rstrip(',')} mål"
     return "Båda lagen gör mål" if sel == "Yes" else "Inte båda lagen gör mål"
+
+
+def _pois_cdf(lam, k):
+    t = term = math.exp(-lam)
+    for i in range(1, k + 1):
+        term *= lam / i
+        t += term
+    return t
+
+
+def _over_prob(lam, line):
+    """Chans att ett över-spel vinner på en (ev. asiatisk) mållinje, givet förväntat antal mål."""
+    q = round(line * 4) / 4
+    if q % 0.5 == 0.25:  # kvartslinje = hälften på varje närliggande linje
+        return (_over_prob(lam, q - 0.25) + _over_prob(lam, q + 0.25)) / 2
+    if q == int(q):  # hel linje: lika = pengarna tillbaka
+        k = int(q)
+        p_eq = _pois_cdf(lam, k) - (_pois_cdf(lam, k - 1) if k > 0 else 0)
+        return (1 - _pois_cdf(lam, k)) / max(1 - p_eq, 1e-9)
+    return 1 - _pois_cdf(lam, int(q))
+
+
+def totals_fair_at(line_p, over_p, line_t):
+    """Räknar om Pinnacles chans på deras mållinje till ATG:s linje."""
+    lo, hi = 0.1, 9.0
+    for _ in range(60):
+        mid = (lo + hi) / 2
+        if _over_prob(mid, line_p) < over_p:
+            lo = mid
+        else:
+            hi = mid
+    o = _over_prob((lo + hi) / 2, line_t)
+    return [o, 1 - o]
 
 
 def stake(edge, odds):
@@ -114,11 +148,25 @@ def build(con, now=None):
             continue
         started = ko <= now
         markets = []
-        for (mk, pt), books in sorted(prices.get(ev["id"], {}).items()):
+        evp = prices.get(ev["id"], {})
+        sharp_tot = [(pt, b[SHARP]) for (mk, pt), b in evp.items()
+                     if mk == "totals" and "Over" in b.get(SHARP, {}) and "Under" in b.get(SHARP, {})]
+        for (mk, pt), books in sorted(evp.items()):
             sels = ["1", "X", "2"] if mk == "h2h" else ["Over", "Under"] if mk == "totals" else ["Yes", "No"]
-            if not all(s_ in books.get(BOOK, {}) and s_ in books.get(SHARP, {}) for s_ in sels):
+            if not all(s_ in books.get(BOOK, {}) for s_ in sels):
                 continue
-            fp = fair([books[SHARP][s_] for s_ in sels])
+            derived = False
+            if all(s_ in books.get(SHARP, {}) for s_ in sels):
+                fp = fair([books[SHARP][s_] for s_ in sels])
+            elif mk == "totals" and sharp_tot:
+                # Pinnacle har en annan mållinje: räkna om deras chans till ATG:s linje
+                spt, sb = min(sharp_tot, key=lambda x: abs(x[0] - pt))
+                if abs(spt - pt) > 1.0:
+                    continue
+                fp = totals_fair_at(spt, fair([sb["Over"], sb["Under"]])[0], pt)
+                derived = True
+            else:
+                continue
             rows = []
             for i, s_ in enumerate(sels):
                 o = books[BOOK][s_]
@@ -128,6 +176,8 @@ def build(con, now=None):
                 sig = None
                 if edge >= MIN_EDGE:
                     sig = "stark" if edge >= STRONG_EDGE and medge is not None and medge > 0 else "svag"
+                if derived and sig:
+                    sig = "svag"  # omräknad chans är lite osäkrare: aldrig stark signal
                 rows.append({"sel": s_, "label": sel_label(ev, mk, s_, pt), "odds": o, "fair_p": fp[i],
                              "model_p": mp, "edge": edge, "model_edge": medge, "signal": sig,
                              "stake": stake(edge, o) * (1 if sig == "stark" else 0.5) if sig else 0})
