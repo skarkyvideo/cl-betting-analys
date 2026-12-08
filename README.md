@@ -21,7 +21,14 @@ bara spel där modellen ser värde jämfört med Bethards odds.
      fortfarande något sämre än Pinnacle, och modellens värdespel gav förlust.
    - Modellen värderar lag som dominerar svagare ligor (Porto, Sporting, Brugge, PSV)
      högre än marknaden gör. Det är där den oftast "hittar värde", så de spelen är riskabla.
-3. **Värdefilter**: ett spel föreslås när ATG betalar minst 2 % mer än Pinnacles rättvisa odds (`src/predict.py`). Modellens % visas bredvid. Varje förslag loggas och rättas mot resultatet. *Klart*
+3. **Värdefilter**: ett spel föreslås när ATG betalar minst 2 % mer än Pinnacles rättvisa odds (`src/predict.py`). Modellens % visas bredvid. *Klart*
+   - Turneringar: Champions League, Europa League, Conference League.
+   - Spelformer: 1X2, över/under mål, båda lagen gör mål (bara CL, kostar 1 kredit per match).
+   - Stark signal: minst 5 % och modellen håller med. Svag: minst 2 %.
+   - Insats: kvarts-Kelly, halverad vid svag signal, max 3 % av spelkassan.
+   - Varje förslag loggas med första oddset och slutoddset före avspark, och rättas mot resultatet.
+   - Slack-notis vid ny stark signal (hemlighet `SLACK_WEBHOOK_URL`).
+   - Odds hämtas bara för turneringar med matcher inom 30 h (listan med matcher är gratis).
 4. **Webbsida**: `site/index.html` byggs om vid varje datakörning och publiceras på https://skarkyvideo.github.io/cl-betting-analys/ (GitHub Pages). *Klart*
 
 ## Kör

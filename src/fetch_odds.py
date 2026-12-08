@@ -1,21 +1,85 @@
-"""Hämtar kommande CL-matcher och 1X2-odds från The Odds API.
+"""Hämtar kommande matcher och odds (ATG + Pinnacle) från The Odds API för
+Champions League, Europa League och Conference League.
 
-Kräver miljövariabeln ODDS_API_KEY (GitHub-hemlighet). Gratisnivån ger 500
-krediter/månad; ett anrop med två regioner kostar 2, så en gång per dag räcker gott.
-Spelbolaget vi lägger spel hos är ATG; Pinnacle används som marknadens referens.
+Spar på gratiskrediterna (500/månad):
+- Listan med matcher (/events) är gratis. Odds hämtas bara för turneringar som har
+  en match inom WINDOW_H timmar.
+- Vi frågar bara efter två bolag (atg_se, pinnacle), vilket räknas som en region:
+  1 kredit per spelform och turnering.
+- "Båda lagen gör mål" finns bara per match och kostar 1 kredit per match, så den
+  hämtas bara för CL-matcher som startar inom BTTS_H timmar.
+Kräver ODDS_API_KEY.
 """
 import json
 import os
 import sqlite3
 import sys
+import urllib.error
 import urllib.request
+from datetime import datetime, timedelta, timezone
 
 sys.path.insert(0, os.path.dirname(__file__))
 from build_db import DB  # noqa: E402
 from teams import canon  # noqa: E402
 
-URL = ("https://api.the-odds-api.com/v4/sports/soccer_uefa_champs_league/odds"
-       "?regions=se,eu&markets=h2h&oddsFormat=decimal&apiKey={}")
+API = "https://api.the-odds-api.com/v4/sports/"
+SPORTS = {"CL": "soccer_uefa_champs_league", "EL": "soccer_uefa_europa_league",
+          "ECL": "soccer_uefa_europa_conference_league"}
+BOOKS = "atg_se,pinnacle"
+WINDOW_H = 30
+BTTS_H = 2.5
+BTTS_COMPS = {"CL"}
+
+
+def get(url):
+    with urllib.request.urlopen(url, timeout=60) as r:
+        return json.load(r), r.headers.get("x-requests-remaining"), r.headers.get("x-requests-last")
+
+
+def setup(con):
+    con.executescript("""
+    CREATE TABLE IF NOT EXISTS odds (
+      event_id TEXT, kickoff TEXT, home TEXT, away TEXT, bookmaker TEXT,
+      odds_h REAL, odds_d REAL, odds_a REAL, fetched TEXT,
+      PRIMARY KEY (event_id, bookmaker));
+    CREATE TABLE IF NOT EXISTS events (
+      event_id TEXT PRIMARY KEY, comp TEXT, kickoff TEXT, home TEXT, away TEXT,
+      api_home TEXT, api_away TEXT);
+    CREATE TABLE IF NOT EXISTS prices (
+      event_id TEXT, bookmaker TEXT, market TEXT, selection TEXT, point REAL,
+      price REAL, fetched TEXT,
+      PRIMARY KEY (event_id, bookmaker, market, selection, point));
+    """)
+    # Matcher som hämtades innan tabellerna fanns (bara CL, bara 1X2)
+    con.execute("INSERT OR IGNORE INTO events SELECT DISTINCT event_id, 'CL', kickoff, home, away, "
+                "home, away FROM odds")
+    for eid, bk, oh, od, oa, f in con.execute(
+            "SELECT event_id, bookmaker, odds_h, odds_d, odds_a, fetched FROM odds").fetchall():
+        for sel, price in (("1", oh), ("X", od), ("2", oa)):
+            con.execute("INSERT OR IGNORE INTO prices VALUES (?,?,?,?,?,?,?)",
+                        (eid, bk, "h2h", sel, 0, price, f))
+
+
+def store(con, comp, events, now):
+    for e in events:
+        con.execute("INSERT OR REPLACE INTO events VALUES (?,?,?,?,?,?,?)", (
+            e["id"], comp, e["commence_time"], canon(e["home_team"]), canon(e["away_team"]),
+            e["home_team"], e["away_team"]))
+        for b in e.get("bookmakers", []):
+            for m in b["markets"]:
+                for o in m["outcomes"]:
+                    name = o["name"]
+                    if m["key"] == "h2h":
+                        name = "1" if name == e["home_team"] else "2" if name == e["away_team"] else "X"
+                    con.execute("INSERT OR REPLACE INTO prices VALUES (?,?,?,?,?,?,?)", (
+                        e["id"], b["key"], m["key"], name, o.get("point", 0) or 0, o["price"],
+                        now.isoformat()))
+                if m["key"] == "h2h":  # behåll den gamla tabellen för 1X2 (modellen läser den)
+                    p = {o["name"]: o["price"] for o in m["outcomes"]}
+                    con.execute("INSERT OR REPLACE INTO odds VALUES (?,?,?,?,?,?,?,?,?)", (
+                        e["id"], e["commence_time"], canon(e["home_team"]), canon(e["away_team"]),
+                        b["key"], p.get(e["home_team"]), p.get("Draw"), p.get(e["away_team"]),
+                        b["last_update"]))
 
 
 def main():
@@ -23,32 +87,40 @@ def main():
     if not key:
         print("ODDS_API_KEY saknas, hoppar över odds")
         return
-    with urllib.request.urlopen(URL.format(key), timeout=60) as r:
-        events = json.load(r)
-        print("Krediter kvar:", r.headers.get("x-requests-remaining"))
+    now = datetime.now(timezone.utc)
     con = sqlite3.connect(DB)
-    con.executescript("""
-    CREATE TABLE IF NOT EXISTS odds (
-      event_id TEXT, kickoff TEXT, home TEXT, away TEXT, bookmaker TEXT,
-      odds_h REAL, odds_d REAL, odds_a REAL, fetched TEXT,
-      PRIMARY KEY (event_id, bookmaker));
-    """)
-    books = {}
-    for e in events:
-        home, away = canon(e["home_team"]), canon(e["away_team"])
-        for b in e.get("bookmakers", []):
-            m = next((m for m in b["markets"] if m["key"] == "h2h"), None)
-            if not m:
-                continue
-            p = {o["name"]: o["price"] for o in m["outcomes"]}
-            con.execute("INSERT OR REPLACE INTO odds VALUES (?,?,?,?,?,?,?,?,?)", (
-                e["id"], e["commence_time"], home, away, b["key"],
-                p.get(e["home_team"]), p.get("Draw"), p.get(e["away_team"]), b["last_update"]))
-            books[b["key"]] = books.get(b["key"], 0) + 1
+    setup(con)
+    left = None
+    for comp, sport in SPORTS.items():
+        events, left, _ = get(f"{API}{sport}/events?apiKey={key}")
+        soon = [e for e in events if now - timedelta(minutes=5) <=
+                datetime.fromisoformat(e["commence_time"].replace("Z", "+00:00")) <= now + timedelta(hours=WINDOW_H)]
+        print(f"{comp}: {len(events)} kommande matcher, {len(soon)} inom {WINDOW_H} h")
+        if not soon:
+            continue
+        try:
+            data, left, cost = get(f"{API}{sport}/odds?bookmakers={BOOKS}&markets=h2h,totals"
+                                   f"&oddsFormat=decimal&apiKey={key}")
+        except urllib.error.HTTPError as err:
+            print(f"  h2h+totals gick inte ({err.code}), hämtar bara 1X2")
+            data, left, cost = get(f"{API}{sport}/odds?bookmakers={BOOKS}&markets=h2h"
+                                   f"&oddsFormat=decimal&apiKey={key}")
+        store(con, comp, data, now)
+        print(f"  odds för {len(data)} matcher (kostade {cost})")
+        if comp in BTTS_COMPS:
+            for e in soon:
+                ko = datetime.fromisoformat(e["commence_time"].replace("Z", "+00:00"))
+                if ko > now + timedelta(hours=BTTS_H):
+                    continue
+                try:
+                    ev, left, cost = get(f"{API}{sport}/events/{e['id']}/odds?bookmakers={BOOKS}"
+                                         f"&markets=btts&oddsFormat=decimal&apiKey={key}")
+                    store(con, comp, [ev], now)
+                    print(f"  btts {e['home_team']}-{e['away_team']} (kostade {cost})")
+                except urllib.error.HTTPError as err:
+                    print(f"  btts {e['home_team']}: {err.code}")
     con.commit()
-    print(f"{len(events)} kommande CL-matcher")
-    print("Bolag (antal matcher):", dict(sorted(books.items(), key=lambda x: -x[1])))
-    print("Lag i API:t:", sorted({canon(e['home_team']) for e in events} | {canon(e['away_team']) for e in events}))
+    print("Krediter kvar:", left)
 
 
 if __name__ == "__main__":

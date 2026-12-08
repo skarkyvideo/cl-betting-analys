@@ -1,11 +1,13 @@
-"""Steg 3: värdefilter + logg, och data till webbsidan.
+"""Värdefilter, insatsförslag, logg/facit, Slack-notis och webbsidan.
 
 Värde = ATG betalar mer än Pinnacles "rättvisa" sannolikhet motsvarar.
 Pinnacle har marknadens skarpaste odds; när ATG:s odds ligger över dem är spelet
 värt mer än det kostar (i snitt, över många spel). Modellens % visas bredvid.
 
-Varje förslag sparas (senaste odds före avspark) och rättas när resultatet finns,
-så att vi över tid ser om förslagen faktiskt går plus.
+Spelformer: 1X2, över/under mål och båda lagen gör mål (när ATG och Pinnacle har dem).
+Varje förslag sparas med oddset när det först dök upp och rättas när resultatet finns.
+Vi sparar också sista oddset före avspark ("slutoddset"): slår ATG-oddset vi fick
+Pinnacles slutodds är det ett bra tecken, även när spelet förlorar.
 Kör: python src/predict.py  -> site/index.html
 """
 import html
@@ -13,173 +15,286 @@ import json
 import os
 import sqlite3
 import sys
+import urllib.request
 from datetime import datetime, timedelta, timezone
 
 sys.path.insert(0, os.path.dirname(__file__))
 from build_db import DB, ROOT  # noqa: E402
 from model import Model  # noqa: E402
-from teams import canon  # noqa: E402
 
 BOOK = "atg_se"
 SHARP = "pinnacle"
-MIN_EDGE = 0.02      # ATG ska betala minst 2 % mer än rättvist pris
-OUT = ["1", "X", "2"]
+MIN_EDGE = 0.02       # ATG ska betala minst 2 % mer än rättvist pris
+STRONG_EDGE = 0.05    # stark signal: minst 5 % och modellen håller med
+KELLY = 0.25          # försiktig bråkdels-Kelly
+MAX_STAKE = 0.03      # aldrig mer än 3 % av spelkassan på ett spel
+COMP_NAME = {"CL": "Champions League", "EL": "Europa League", "ECL": "Conference League"}
 SITE = os.path.join(ROOT, "site", "index.html")
-
-
-def fair(odds):
-    inv = [1 / o for o in odds]
-    return [x / sum(inv) for x in inv]
-
-
-def build(con, now=None):
-    now = now or datetime.now(timezone.utc)
-    con.executescript("""
-    CREATE TABLE IF NOT EXISTS suggestions (
-      event_id TEXT, kickoff TEXT, home TEXT, away TEXT, outcome TEXT,
-      atg_odds REAL, fair_p REAL, model_p REAL, edge REAL, model_edge REAL, updated TEXT,
-      PRIMARY KEY (event_id, outcome));
-    CREATE TABLE IF NOT EXISTS results (
-      event_id TEXT PRIMARY KEY, home_goals INTEGER, away_goals INTEGER);
-    """)
-    model = Model(con)
-    events = {}
-    for eid, ko, h, a, bk, oh, od, oa in con.execute(
-            "SELECT event_id, kickoff, home, away, bookmaker, odds_h, odds_d, odds_a FROM odds "
-            "WHERE bookmaker IN (?, ?)", (BOOK, SHARP)):
-        e = events.setdefault(eid, {"id": eid, "kickoff": ko, "home": canon(h), "away": canon(a)})
-        if oh and od and oa:
-            e[bk] = [oh, od, oa]
-    matches = []
-    for e in sorted(events.values(), key=lambda x: x["kickoff"]):
-        ko = datetime.fromisoformat(e["kickoff"].replace("Z", "+00:00"))
-        if ko < now - timedelta(hours=3) or ko > now + timedelta(days=10):
-            continue
-        if BOOK not in e or SHARP not in e:
-            continue
-        fp = fair(e[SHARP])
-        mp = model.predict(e["home"], e["away"])
-        atg = e[BOOK]
-        picks = []
-        for i in range(3 if ko > now else 0):  # efter avspark är oddsen live-odds: inga förslag
-            edge = fp[i] * atg[i] - 1
-            medge = mp[i] * atg[i] - 1 if mp else None
-            if edge >= MIN_EDGE:
-                picks.append({"outcome": OUT[i], "odds": atg[i], "fair_p": fp[i],
-                              "model_p": mp[i] if mp else None, "edge": edge, "model_edge": medge})
-                if True:  # loggas med senaste oddsen före avspark
-                    con.execute("INSERT OR REPLACE INTO suggestions VALUES (?,?,?,?,?,?,?,?,?,?,?)", (
-                        e["id"], e["kickoff"], e["home"], e["away"], OUT[i], atg[i], fp[i],
-                        mp[i] if mp else None, edge, medge, now.isoformat()))
-            else:
-                # Värdet försvann innan avspark: ta bort förslaget
-                con.execute("DELETE FROM suggestions WHERE event_id=? AND outcome=?", (e["id"], OUT[i]))
-        matches.append({"kickoff": e["kickoff"], "home": e["home"], "away": e["away"],
-                        "started": ko <= now, "atg": atg, "fair": fp, "model": mp, "picks": picks})
-    con.commit()
-
-    history = []
-    for eid, ko, h, a, o, odds, fp, mp, edge, hg, ag in con.execute(
-            "SELECT s.event_id, kickoff, home, away, outcome, atg_odds, fair_p, model_p, edge, "
-            "r.home_goals, r.away_goals FROM suggestions s JOIN results r USING (event_id) "
-            "ORDER BY kickoff DESC"):
-        res = "1" if hg > ag else "2" if hg < ag else "X"
-        history.append({"kickoff": ko, "home": h, "away": a, "outcome": o, "odds": odds,
-                        "score": f"{hg}-{ag}", "won": res == o,
-                        "profit": (odds - 1) if res == o else -1.0})
-    return {"generated": now.isoformat(), "matches": matches, "history": history,
-            "min_edge": MIN_EDGE}
-
-
-def pct(x):
-    return "–" if x is None else f"{round(x * 100)}%"
+TZ = timezone(timedelta(hours=1))
 
 
 def sv(x):
     return f"{x:.2f}".replace(".", ",")
 
 
-def name_of(m, o):
-    return {"1": m["home"], "X": "oavgjort", "2": m["away"]}[o]
+def pct(x):
+    return "–" if x is None else f"{round(x * 100)}%"
 
 
-def signal(best):
-    """Stark: ATG betalar minst 5 % för mycket och modellen håller med. Svag: annars."""
-    if not best:
+def fair(prices):
+    inv = [1 / p for p in prices]
+    return [x / sum(inv) for x in inv]
+
+
+def sel_label(m, market, sel, point):
+    if market == "h2h":
+        return {"1": m["home"], "X": "Oavgjort", "2": m["away"]}[sel]
+    if market == "totals":
+        return f"{'Över' if sel == 'Over' else 'Under'} {sv(point).rstrip('0').rstrip(',')} mål"
+    return "Båda lagen gör mål" if sel == "Yes" else "Inte båda lagen gör mål"
+
+
+def stake(edge, odds):
+    return max(0.0, min(MAX_STAKE, KELLY * edge / (odds - 1)))
+
+
+def setup(con):
+    con.executescript("""
+    CREATE TABLE IF NOT EXISTS picks (
+      event_id TEXT, comp TEXT, kickoff TEXT, home TEXT, away TEXT,
+      market TEXT, selection TEXT, point REAL,
+      odds REAL, fair_p REAL, model_p REAL, edge REAL, signal TEXT, stake REAL, first_seen TEXT,
+      close_odds REAL, close_fair_p REAL, last_seen TEXT, notified INTEGER DEFAULT 0,
+      PRIMARY KEY (event_id, market, selection, point));
+    CREATE TABLE IF NOT EXISTS results (
+      event_id TEXT PRIMARY KEY, home_goals INTEGER, away_goals INTEGER);
+    """)
+    # Flytta över förslag från första versionen (bara 1X2)
+    try:
+        con.execute("""INSERT OR IGNORE INTO picks (event_id, comp, kickoff, home, away, market,
+            selection, point, odds, fair_p, model_p, edge, signal, stake, first_seen, close_odds,
+            close_fair_p, last_seen, notified)
+            SELECT event_id, 'CL', kickoff, home, away, 'h2h', outcome, 0, atg_odds, fair_p, model_p,
+            edge, 'svag', 0, updated, atg_odds, fair_p, updated, 1 FROM suggestions""")
+    except sqlite3.OperationalError:
+        pass
+
+
+def model_p(model, ev, market, sel, point):
+    if market == "h2h":
+        p = model.predict(ev["home"], ev["away"])
+        return p and p["1X2".index(sel)]
+    mp = model.market_probs(ev["home"], ev["away"])
+    if not mp:
         return None
-    agree = best["model_edge"] is not None and best["model_edge"] > 0
-    return "stark" if best["edge"] >= 0.05 and agree else "svag"
+    if market == "btts":
+        return mp["btts"] if sel == "Yes" else 1 - mp["btts"]
+    over = mp.get(("over", point))
+    if over is None:
+        return None
+    return over if sel == "Over" else 1 - over
+
+
+def build(con, now=None):
+    now = now or datetime.now(timezone.utc)
+    setup(con)
+    model = Model(con)
+    events = {r[0]: {"id": r[0], "comp": r[1], "kickoff": r[2], "home": r[3], "away": r[4]}
+              for r in con.execute("SELECT event_id, comp, kickoff, home, away FROM events")}
+    prices = {}
+    for eid, bk, mk, sel, pt, price in con.execute(
+            "SELECT event_id, bookmaker, market, selection, point, price FROM prices WHERE bookmaker IN (?,?)",
+            (BOOK, SHARP)):
+        prices.setdefault(eid, {}).setdefault((mk, pt), {}).setdefault(bk, {})[sel] = price
+
+    matches = []
+    for ev in sorted(events.values(), key=lambda x: x["kickoff"]):
+        ko = datetime.fromisoformat(ev["kickoff"].replace("Z", "+00:00"))
+        if ko < now - timedelta(hours=3) or ko > now + timedelta(days=8):
+            continue
+        started = ko <= now
+        markets = []
+        for (mk, pt), books in sorted(prices.get(ev["id"], {}).items()):
+            sels = ["1", "X", "2"] if mk == "h2h" else ["Over", "Under"] if mk == "totals" else ["Yes", "No"]
+            if not all(s_ in books.get(BOOK, {}) and s_ in books.get(SHARP, {}) for s_ in sels):
+                continue
+            fp = fair([books[SHARP][s_] for s_ in sels])
+            rows = []
+            for i, s_ in enumerate(sels):
+                o = books[BOOK][s_]
+                mp = model_p(model, ev, mk, s_, pt)
+                edge = fp[i] * o - 1
+                medge = mp * o - 1 if mp is not None else None
+                sig = None
+                if edge >= MIN_EDGE:
+                    sig = "stark" if edge >= STRONG_EDGE and medge is not None and medge > 0 else "svag"
+                rows.append({"sel": s_, "label": sel_label(ev, mk, s_, pt), "odds": o, "fair_p": fp[i],
+                             "model_p": mp, "edge": edge, "model_edge": medge, "signal": sig,
+                             "stake": stake(edge, o) * (1 if sig == "stark" else 0.5) if sig else 0})
+                if not started:
+                    # slutodds: senaste före avspark, för alla loggade förslag
+                    con.execute("UPDATE picks SET close_odds=?, close_fair_p=?, last_seen=? WHERE event_id=? "
+                                "AND market=? AND selection=? AND point=?",
+                                (o, fp[i], now.isoformat(), ev["id"], mk, s_, pt))
+                    if sig:
+                        con.execute("""INSERT OR IGNORE INTO picks (event_id, comp, kickoff, home, away, market,
+                            selection, point, odds, fair_p, model_p, edge, signal, stake, first_seen,
+                            close_odds, close_fair_p, last_seen) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
+                                    (ev["id"], ev["comp"], ev["kickoff"], ev["home"], ev["away"], mk, s_, pt,
+                                     o, fp[i], mp, edge, sig, rows[-1]["stake"], now.isoformat(),
+                                     o, fp[i], now.isoformat()))
+                        # uppgradera till stark om den blivit det
+                        if sig == "stark":
+                            con.execute("UPDATE picks SET signal='stark' WHERE event_id=? AND market=? "
+                                        "AND selection=? AND point=?", (ev["id"], mk, s_, pt))
+            markets.append({"market": mk, "point": pt, "rows": rows})
+        if markets:
+            matches.append(dict(ev, started=started, markets=markets))
+    con.commit()
+
+    history = []
+    for r in con.execute(
+            "SELECT p.kickoff, p.comp, p.home, p.away, p.market, p.selection, p.point, p.odds, p.signal, "
+            "p.stake, p.close_fair_p, r.home_goals, r.away_goals FROM picks p JOIN results r USING (event_id) "
+            "WHERE r.home_goals IS NOT NULL ORDER BY p.kickoff DESC"):
+        ko, comp, h, a, mk, s_, pt, o, sig, st, cfp, hg, ag = r
+        if mk == "h2h":
+            won = s_ == ("1" if hg > ag else "2" if hg < ag else "X")
+        elif mk == "totals":
+            won = (hg + ag > pt) if s_ == "Over" else (hg + ag < pt)
+        else:
+            won = (hg > 0 and ag > 0) == (s_ == "Yes")
+        clv = o * cfp - 1 if cfp else None
+        history.append({"kickoff": ko, "comp": comp, "home": h, "away": a,
+                        "label": sel_label({"home": h, "away": a}, mk, s_, pt), "odds": o, "signal": sig,
+                        "score": f"{hg}-{ag}", "won": won, "profit": (o - 1) if won else -1.0, "clv": clv})
+    return {"generated": now.isoformat(), "matches": matches, "history": history}
+
+
+def notify(con, data):
+    """Skickar nya starka signaler till Slack (en gång per spel)."""
+    url = os.environ.get("SLACK_WEBHOOK_URL")
+    if not url:
+        return
+    rows = con.execute(
+        "SELECT event_id, market, selection, point, comp, kickoff, home, away, odds, edge, stake FROM picks "
+        "WHERE signal='stark' AND notified=0 AND kickoff > ?",
+        (datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),)).fetchall()
+    for eid, mk, s_, pt, comp, ko, h, a, o, edge, st in rows:
+        t = datetime.fromisoformat(ko.replace("Z", "+00:00")).astimezone(TZ)
+        label = sel_label({"home": h, "away": a}, mk, s_, pt)
+        text = (f":soccer: *Stark signal* ({COMP_NAME.get(comp, comp)}, {t:%a %d/%m %H:%M})\n"
+                f"*{h} – {a}*: spela *{label}* @ {sv(o)} på ATG\n"
+                f"ATG betalar {edge * 100:.0f} % mer än chansen är värd. "
+                f"Förslag: {st * 100:.1f} % av spelkassan.\n"
+                f"<https://skarkyvideo.github.io/cl-betting-analys/|Öppna sidan>")
+        req = urllib.request.Request(url, data=json.dumps({"text": text}).encode(),
+                                     headers={"Content-Type": "application/json"})
+        try:
+            urllib.request.urlopen(req, timeout=20)
+            con.execute("UPDATE picks SET notified=1 WHERE event_id=? AND market=? AND selection=? AND point=?",
+                        (eid, mk, s_, pt))
+            print("Slack:", h, "-", a, label)
+        except Exception as e:
+            print("Slack-fel:", e)
+    con.commit()
 
 
 def explain(m, best):
-    fav = max(range(3), key=lambda i: m["fair"][i])
-    fav_txt = (f"{html.escape(name_of(m, OUT[fav]))} vinner troligast ({pct(m['fair'][fav])})."
-               if OUT[fav] != "X" else f"Oavgjort är troligast ({pct(m['fair'][fav])}).")
+    h2h = next((mk for mk in m["markets"] if mk["market"] == "h2h"), None)
+    fav_txt = ""
+    if h2h:
+        f = max(h2h["rows"], key=lambda r: r["fair_p"])
+        fav_txt = (f"{html.escape(f['label'])} vinner troligast ({pct(f['fair_p'])}). " if f["sel"] != "X"
+                   else f"Oavgjort är troligast ({pct(f['fair_p'])}). ")
     if m["started"]:
         return fav_txt
     if not best:
-        return fav_txt + " ATG:s odds är inte högre än chansen på något utfall, så inget spel."
-    pick = html.escape(name_of(m, best["outcome"]))
-    pick_txt = "oavgjort" if best["outcome"] == "X" else f"vinst för {pick}"
+        return fav_txt + "ATG betalar inte mer än chansen är värd på något spel, så inget spel."
     need = 1 / best["fair_p"]
-    txt = ""
-    if OUT[fav] == best["outcome"]:
-        txt = (f"{fav_txt} Dessutom betalar ATG bra på det: {sv(best['odds'])} i odds, "
-               f"fast {sv(need)} hade räckt för chansen.")
-    else:
-        txt = (f"{fav_txt} Men ATG betalar för lite på det. På {pick_txt} betalar ATG "
-               f"{sv(best['odds'])}, fast chansen ({pct(best['fair_p'])}) bara är värd {sv(need)}. "
-               f"Därför är det spelet som har värde, även om det oftast inte går in.")
-    mp = best["model_p"]
-    if mp is not None:
-        txt += (f" Vår egen modell ger {pct(mp)}, och " +
-                ("håller med." if best["model_edge"] and best["model_edge"] > 0 else "är mer tveksam."))
+    lab = html.escape(best["label"])
+    txt = fav_txt
+    if best["market"] == "h2h" and h2h and best["fair_p"] < max(r["fair_p"] for r in h2h["rows"]):
+        txt += "Men ATG betalar för lite på favoriten. "
+    txt += (f"På <b>{lab}</b> betalar ATG {sv(best['odds'])}, fast chansen ({pct(best['fair_p'])}) "
+            f"bara är värd {sv(need)}. ")
+    if best["fair_p"] < 0.5:
+        txt += "Spelet går oftast inte in, men över många sådana spel ska det gå plus. "
+    if best["model_p"] is not None:
+        txt += f"Vår egen modell ger {pct(best['model_p'])} och " + (
+            "håller med." if best["model_edge"] and best["model_edge"] > 0 else "är mer tveksam.")
     return txt
 
 
 def render(data):
-    gen = datetime.fromisoformat(data["generated"]).astimezone(timezone(timedelta(hours=1)))
-    cards = []
-    for m in data["matches"]:
-        ko = datetime.fromisoformat(m["kickoff"].replace("Z", "+00:00")).astimezone(timezone(timedelta(hours=1)))
-        best = max(m["picks"], key=lambda p: p["edge"]) if m["picks"] else None
-        sig = None if m["started"] else signal(best)
-        if m["started"]:
-            badge = '<span class="tag muted">Har startat</span>'
-        elif sig:
-            badge = (f'<span class="tag {sig}">{"Stark" if sig == "stark" else "Svag"} signal: '
-                     f'spela {html.escape(name_of(m, best["outcome"]))} @ {sv(best["odds"])}</span>')
-        else:
-            badge = '<span class="tag muted">Inget spel</span>'
-        cells = []
-        for i, o in enumerate(OUT):
-            hl = " hl" if sig and best["outcome"] == o else ""
-            cells.append(f'<div class="o{hl}"><span class="lbl">{o} · {html.escape(name_of(m, o))}</span>'
-                         f'<b>{sv(m["atg"][i])}</b><span class="sub">chans {pct(m["fair"][i])}</span></div>')
-        cards.append(f'<article class="match"><div class="head"><div><div class="when">{ko:%a %d/%m %H:%M}</div>'
-                     f'<div class="teams">{html.escape(m["home"])} – {html.escape(m["away"])}</div></div>{badge}</div>'
-                     f'<div class="odds">{"".join(cells)}</div><p class="why">{explain(m, best)}</p></article>')
+    gen = datetime.fromisoformat(data["generated"]).astimezone(TZ)
+    sections = []
+    for comp in ("CL", "EL", "ECL"):
+        cards = []
+        for m in (x for x in data["matches"] if x["comp"] == comp):
+            ko = datetime.fromisoformat(m["kickoff"].replace("Z", "+00:00")).astimezone(TZ)
+            allrows = [dict(r, market=mk["market"]) for mk in m["markets"] for r in mk["rows"]]
+            sig_rows = [] if m["started"] else sorted((r for r in allrows if r["signal"]),
+                                                      key=lambda r: (r["signal"] != "stark", -r["edge"]))
+            best = sig_rows[0] if sig_rows else None
+            if m["started"]:
+                badge = '<span class="tag muted">Har startat</span>'
+            elif best:
+                badge = (f'<span class="tag {best["signal"]}">{"Stark" if best["signal"] == "stark" else "Svag"} '
+                         f'signal</span>')
+            else:
+                badge = '<span class="tag muted">Inget spel</span>'
+            h2h = next((mk for mk in m["markets"] if mk["market"] == "h2h"), None)
+            boxes = ""
+            if h2h:
+                boxes = '<div class="odds">' + "".join(
+                    f'<div class="o{" hl" if r["signal"] and not m["started"] else ""}">'
+                    f'<span class="lbl">{r["sel"]} · {html.escape(r["label"])}</span><b>{sv(r["odds"])}</b>'
+                    f'<span class="sub">chans {pct(r["fair_p"])}</span></div>' for r in h2h["rows"]) + "</div>"
+            plays = "".join(
+                f'<li><span class="dot {r["signal"]}"></span><b>{html.escape(r["label"])}</b> @ {sv(r["odds"])}'
+                f' <span class="sub-i">chans {pct(r["fair_p"])} · {"stark" if r["signal"] == "stark" else "svag"}'
+                f' signal · insats <span class="stake" data-p="{r["stake"]:.4f}">{sv(r["stake"] * 100)[:-1]} %</span>'
+                f'</span></li>' for r in sig_rows)
+            plays = f'<ul class="plays">{plays}</ul>' if plays else ""
+            cards.append(f'<article class="match"><div class="head"><div><div class="when">{ko:%a %d/%m %H:%M}</div>'
+                         f'<div class="teams">{html.escape(m["home"])} – {html.escape(m["away"])}</div></div>{badge}</div>'
+                         f'{boxes}{plays}<p class="why">{explain(m, best)}</p></article>')
+        if cards:
+            n_sig = sum(1 for m in data["matches"] if m["comp"] == comp and not m["started"]
+                        and any(r["signal"] for mk in m["markets"] for r in mk["rows"]))
+            sections.append(f'<h2>{COMP_NAME[comp]}</h2><p class="lead">{len(cards)} matcher, '
+                            f'{n_sig} med spel som har värde.</p>' + "".join(cards))
     hist = data["history"]
     n = len(hist)
     profit = sum(h["profit"] for h in hist)
+    clvs = [h["clv"] for h in hist if h["clv"] is not None]
     hrows = "".join(
         f'<tr><td>{h["kickoff"][:10]}</td><td>{html.escape(h["home"])} – {html.escape(h["away"])}</td>'
-        f'<td>{h["outcome"]} @ {sv(h["odds"])}</td><td>{h["score"]}</td>'
+        f'<td>{html.escape(h["label"])} @ {sv(h["odds"])}</td><td>{h["score"]}</td>'
+        f'<td>{"–" if h["clv"] is None else ("✓ ja" if h["clv"] > 0 else "✗ nej")}</td>'
         f'<td class="num {"pos" if h["won"] else "neg"}">{h["profit"]:+.2f} kr</td></tr>' for h in hist)
-    summary = (f"{n} spel rättade, {sum(h['won'] for h in hist)} vinster. Med 1 kr per spel: "
-               f"{profit:+.2f} kr ({profit / n * 100:+.1f} %)." if n
-               else "Inga rättade spel än. Historiken fylls på efter varje speldag.")
+    if n:
+        summary = (f"{n} spel rättade, {sum(h['won'] for h in hist)} vinster. Med 1 kr per spel: "
+                   f"<b>{profit:+.2f} kr ({profit / n * 100:+.1f} %)</b>.")
+        if clvs:
+            summary += (f" ATG-oddset vi fick var bättre än slutoddset i <b>{sum(c > 0 for c in clvs)} av "
+                        f"{len(clvs)}</b> spel. Det är det bästa tecknet på att förslagen håller, "
+                        f"eftersom vinst och förlust svänger mycket på få spel.")
+    else:
+        summary = "Inga rättade spel än. Historiken fylls på efter varje speldag."
     return TEMPLATE.format(
         generated=f"{gen:%Y-%m-%d %H:%M}",
-        rows="".join(cards) or '<p class="empty">Inga CL-matcher de närmaste 10 dagarna.</p>',
-        summary=summary, hrows=hrows, edge=round(data["min_edge"] * 100))
+        sections="".join(sections) or '<p class="empty">Inga matcher de närmaste dagarna.</p>',
+        summary=summary, hrows=hrows, edge=round(MIN_EDGE * 100), strong=round(STRONG_EDGE * 100),
+        maxst=round(MAX_STAKE * 100))
 
 
 TEMPLATE = """<!DOCTYPE html>
 <html lang="sv"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CL-värdespel</title>
-<meta name="claude:search" content="Kommande Champions League-matcher med ATG-odds, chans i procent och förslag på värdespel med en enkel förklaring per match. Visar också en historik över tidigare förslag med vinst och förlust. Liknar en oddsjämförelse eller tipsguide.">
+<title>Värdespel på ATG</title>
+<meta name="claude:search" content="Kommande Champions League-, Europa League- och Conference League-matcher med ATG-odds, chans i procent och förslag på värdespel i 1X2, över/under och båda lagen gör mål, med insatsförslag och en enkel förklaring per match. Visar också en historik över tidigare förslag med vinst, förlust och slutodds. Liknar en oddsjämförelse eller tipsguide.">
 <style>
 :root {{ color-scheme:light dark; --bg:#f7f7f5; --card:#fff; --ink:#1d1d1f; --mute:#64646a; --line:#e4e4e0;
         --good:#1a7f4b; --goodbg:#e3f3ea; --weak:#8a5a00; --weakbg:#fbf0d9; --bad:#b3261e; }}
@@ -190,10 +305,13 @@ TEMPLATE = """<!DOCTYPE html>
 * {{ box-sizing:border-box; min-width:0 }}
 body {{ margin:0; font:16px/1.5 -apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--ink) }}
 main {{ max-width:860px; margin:0 auto; padding:24px 16px 48px }}
-h1 {{ font-size:24px; margin:0 0 4px }} h2 {{ font-size:18px; margin:32px 0 8px }}
-.lead {{ color:var(--mute); margin:0 0 16px }}
-details.how {{ background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px 16px; margin:0 0 20px }}
-details.how summary {{ font-weight:600; cursor:pointer }}
+h1 {{ font-size:24px; margin:0 0 4px }} h2 {{ font-size:19px; margin:32px 0 4px }}
+.lead {{ color:var(--mute); margin:0 0 14px }}
+.bank {{ display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin:0 0 16px }}
+.bank input {{ font:16px inherit; width:140px; padding:8px 10px; border:1px solid var(--line); border-radius:8px;
+        background:var(--card); color:var(--ink); min-height:44px }}
+details.how {{ background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px 16px; margin:0 0 8px }}
+details.how summary {{ font-weight:600; cursor:pointer; min-height:28px }}
 details.how li {{ margin:6px 0 }}
 .match {{ background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px; margin:0 0 12px }}
 .head {{ display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; align-items:flex-start }}
@@ -202,7 +320,10 @@ details.how li {{ margin:6px 0 }}
 .o {{ border:1px solid var(--line); border-radius:10px; padding:8px 10px }}
 .o b {{ display:block; font-size:18px }} .o.hl {{ background:var(--goodbg); border-color:var(--good) }}
 .lbl {{ display:block; font-size:12px; color:var(--mute); white-space:nowrap; overflow:hidden; text-overflow:ellipsis }}
-.sub {{ display:block; font-size:13px; color:var(--mute) }}
+.sub {{ display:block; font-size:13px; color:var(--mute) }} .sub-i {{ font-size:13px; color:var(--mute) }}
+.plays {{ list-style:none; padding:0; margin:8px 0 }} .plays li {{ margin:4px 0 }}
+.dot {{ display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:8px; background:var(--weak) }}
+.dot.stark {{ background:var(--good) }}
 .why {{ margin:0; font-size:15px }}
 .tag {{ display:inline-block; padding:4px 10px; border-radius:999px; font-weight:600; font-size:14px }}
 .tag.stark {{ background:var(--goodbg); color:var(--good) }} .tag.svag {{ background:var(--weakbg); color:var(--weak) }}
@@ -215,36 +336,61 @@ th {{ font-size:13px; color:var(--mute); font-weight:600 }} tr:last-child td {{ 
 .pos {{ color:var(--good) }} .neg {{ color:var(--bad) }} .empty {{ color:var(--mute) }}
 .note {{ font-size:14px; color:var(--mute); margin-top:24px }}
 </style></head><body><main>
-<h1>Champions League: spel med värde på ATG</h1>
-<p class="lead">Uppdaterad {generated}. Uppdateras varje morgon och ca 1 h före avspark på matchdagar.</p>
-<details class="how" open><summary>Så funkar det</summary><ul>
-<li><b>Chans</b> är hur ofta utfallet borde inträffa, enligt Pinnacle: det spelbolag som brukar sätta de mest träffsäkra oddsen.</li>
+<h1>Spel med värde på ATG</h1>
+<p class="lead">Champions League, Europa League och Conference League. Uppdaterad {generated}.
+Uppdateras varje morgon och ca 1 h före avspark på matchdagar.</p>
+<div class="bank"><label for="bank">Din spelkassa (kr):</label><input id="bank" type="number" min="0" step="100"
+ inputmode="numeric" placeholder="t.ex. 1000"><span class="sub">Insatserna räknas om till kronor.</span></div>
+<details class="how"><summary>Så funkar det</summary><ul>
+<li><b>Chans</b> är hur ofta något borde hända, enligt Pinnacle: det spelbolag som brukar sätta de mest träffsäkra oddsen.</li>
 <li><b>Värde</b> finns när ATG betalar mer än chansen är värd. Exempel: om något händer 1 gång av 3 (33 %) är oddset 3,00 rättvist. Betalar ATG 3,30 är det ett bra spel.</li>
 <li>Därför kan sidan föreslå ett lag som <b>inte</b> är favorit. Det spelet förlorar ofta, men över många spel ska det gå plus.</li>
-<li><b>Stark signal</b>: ATG betalar minst 5 % för mycket och vår egen modell håller med. <b>Svag signal</b>: minst {edge} % för mycket, eller så tvekar modellen. <b>Inget spel</b>: ATG betalar inte tillräckligt på något utfall.</li>
-<li>Historiken längst ner visar hur förslagen har gått på riktigt.</li>
+<li>Vi kollar <b>1X2</b>, <b>över/under mål</b> och <b>båda lagen gör mål</b> (det sista bara i Champions League), när både ATG och Pinnacle har spelet.</li>
+<li><b>Stark signal</b>: ATG betalar minst {strong} % för mycket och vår egen modell håller med. <b>Svag signal</b>: minst {edge} % för mycket, eller så tvekar modellen.</li>
+<li><b>Insats</b> är en försiktig andel av spelkassan: större ju större värdet är, hälften så stor vid svag signal och aldrig mer än {maxst} %. Fyll i din kassa ovan så visas det i kronor.</li>
+<li><b>Slutodds</b>: i historiken ser du om oddset vi fick var bättre än Pinnacles sista odds före avspark. Händer det oftast håller förslagen, även när ett enskilt spel förlorar.</li>
 </ul></details>
-{rows}
+{sections}
 <h2>Historik</h2>
 <p class="lead">{summary}</p>
 <div class="card"><table>
-<thead><tr><th>Datum</th><th>Match</th><th>Spel</th><th>Resultat</th><th class="num">+/-</th></tr></thead>
+<thead><tr><th>Datum</th><th>Match</th><th>Spel</th><th>Resultat</th><th>Slog slutodds</th><th class="num">+/- (1 kr)</th></tr></thead>
 <tbody>{hrows}</tbody></table></div>
 <p class="note">Förslagen bygger på sannolikheter, inte garantier. Även bra spel förlorar ofta.
 Spela bara för pengar du har råd att förlora. Stöd och hjälp: stodlinjen.se.</p>
-</main></body></html>
+</main>
+<script>
+{{
+  const inp = document.getElementById('bank');
+  let saved = null;
+  try {{ saved = localStorage.getItem('bank'); }} catch (e) {{}}
+  if (saved) inp.value = saved;
+  const draw = () => {{
+    const b = parseFloat(inp.value);
+    for (const el of document.querySelectorAll('.stake')) {{
+      const p = parseFloat(el.dataset.p);
+      el.textContent = (p * 100).toFixed(1).replace('.', ',') + ' %' +
+        (b > 0 ? ' (' + Math.round(p * b) + ' kr)' : '');
+    }}
+  }};
+  inp.addEventListener('input', () => {{ try {{ localStorage.setItem('bank', inp.value); }} catch (e) {{}} draw(); }});
+  draw();
+}}
+</script>
+</body></html>
 """
 
 
 def main():
     con = sqlite3.connect(DB)
     data = build(con)
+    notify(con, data)
     os.makedirs(os.path.dirname(SITE), exist_ok=True)
     with open(SITE, "w", encoding="utf-8") as f:
         f.write(render(data))
     with open(os.path.join(ROOT, "site", "data.json"), "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=1)
-    picks = sum(1 for m in data["matches"] for _ in m["picks"])
+    picks = sum(1 for m in data["matches"] if not m["started"] for mk in m["markets"] for r in mk["rows"] if r["signal"])
     print(f"{len(data['matches'])} matcher, {picks} värdespel -> {SITE}")
 
 

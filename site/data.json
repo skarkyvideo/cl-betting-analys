@@ -1,368 +1,790 @@
 {
- "generated": "2026-12-08T21:16:50.853141+00:00",
+ "generated": "2026-12-08T21:37:52.260421+00:00",
  "matches": [
   {
-   "kickoff": "2026-12-08T20:00:00Z",
-   "home": "AEK",
-   "away": "Galatasaray",
-   "started": true,
-   "atg": [
-    9.0,
-    3.6,
-    1.45
-   ],
-   "fair": [
-    0.09492336646994363,
-    0.23118805312996002,
-    0.6738885804000964
-   ],
-   "model": [
-    0.41598967035314166,
-    0.21807940872288253,
-    0.3659309209239757
-   ],
-   "picks": []
-  },
-  {
-   "kickoff": "2026-12-08T20:00:00Z",
-   "home": "Aston Villa",
-   "away": "Paris SG",
-   "started": true,
-   "atg": [
-    1.65,
-    3.35,
-    5.8
-   ],
-   "fair": [
-    0.5586032103632779,
-    0.27766826246127846,
-    0.16372852717544353
-   ],
-   "model": [
-    0.298499686031699,
-    0.21312947306738317,
-    0.4883708409009178
-   ],
-   "picks": []
-  },
-  {
+   "id": "2f13c5da1a2d2a94e4ceb59feca66992",
+   "comp": "CL",
    "kickoff": "2026-12-08T20:00:00Z",
    "home": "Barcelona",
    "away": "Man City",
    "started": true,
-   "atg": [
-    1.33,
-    4.4,
-    10.5
-   ],
-   "fair": [
-    0.693662999950075,
-    0.21451880585363495,
-    0.09181819419629011
-   ],
-   "model": [
-    0.5078422877950338,
-    0.18954959057955556,
-    0.3026081216254106
-   ],
-   "picks": []
-  },
-  {
-   "kickoff": "2026-12-08T20:00:00Z",
-   "home": "Bayern Munich",
-   "away": "Slavia Praha",
-   "started": true,
-   "atg": [
-    1.97,
-    3.2,
-    3.8
-   ],
-   "fair": [
-    0.4549200435287825,
-    0.3037645019089953,
-    0.24131545456222214
-   ],
-   "model": [
-    0.8817136705100925,
-    0.07994856151868038,
-    0.03833776797122708
-   ],
-   "picks": []
-  },
-  {
-   "kickoff": "2026-12-08T20:01:00Z",
-   "home": "Roma",
-   "away": "Sp Lisbon",
-   "started": true,
-   "atg": [
-    1.93,
-    2.6,
-    5.75
-   ],
-   "fair": [
-    0.4755007801295488,
-    0.3561803596476021,
-    0.16831886022284911
-   ],
-   "model": [
-    0.5232696030068972,
-    0.20775695053696794,
-    0.26897344645613497
-   ],
-   "picks": []
-  },
-  {
-   "kickoff": "2026-12-08T20:01:00Z",
-   "home": "Napoli",
-   "away": "Club Brugge",
-   "started": true,
-   "atg": [
-    2.16,
-    2.75,
-    4.0
-   ],
-   "fair": [
-    0.4077552477893436,
-    0.3480108891388903,
-    0.2442338630717662
-   ],
-   "model": [
-    0.5083917462098466,
-    0.21538496115308328,
-    0.2762232926370701
-   ],
-   "picks": []
-  },
-  {
-   "kickoff": "2026-12-08T20:01:00Z",
-   "home": "Man United",
-   "away": "RB Leipzig",
-   "started": true,
-   "atg": [
-    1.6,
-    3.35,
-    6.5
-   ],
-   "fair": [
-    0.5934054309993099,
-    0.25870536501332314,
-    0.14788920398736694
-   ],
-   "model": [
-    0.529995895613664,
-    0.20662004836892062,
-    0.2633840560174154
-   ],
-   "picks": []
-  },
-  {
-   "kickoff": "2026-12-09T17:45:00Z",
-   "home": "Betis",
-   "away": "Como",
-   "started": false,
-   "atg": [
-    2.63,
-    4.0,
-    2.5
-   ],
-   "fair": [
-    0.3773488003394107,
-    0.24676499157055612,
-    0.3758862080900331
-   ],
-   "model": [
-    0.397544589825356,
-    0.23982626610004967,
-    0.3626291440745943
-   ],
-   "picks": []
-  },
-  {
-   "kickoff": "2026-12-09T17:45:00Z",
-   "home": "Slovan Bratislava",
-   "away": "Shakhtar",
-   "started": false,
-   "atg": [
-    5.3,
-    4.2,
-    1.68
-   ],
-   "fair": [
-    0.18496276723516694,
-    0.22988229642085034,
-    0.5851549363439827
-   ],
-   "model": [
-    0.2441148510097618,
-    0.21202717137784166,
-    0.5438579776123965
-   ],
-   "picks": []
-  },
-  {
-   "kickoff": "2026-12-09T20:00:00Z",
-   "home": "Arsenal",
-   "away": "Real Madrid",
-   "started": false,
-   "atg": [
-    2.18,
-    3.95,
-    3.2
-   ],
-   "fair": [
-    0.45117037026517504,
-    0.23892026996801144,
-    0.3099093597668135
-   ],
-   "model": [
-    0.5933001030661795,
-    0.21050337998755297,
-    0.1961965169462675
-   ],
-   "picks": []
-  },
-  {
-   "kickoff": "2026-12-09T20:00:00Z",
-   "home": "PSV Eindhoven",
-   "away": "Ath Madrid",
-   "started": false,
-   "atg": [
-    3.4,
-    4.25,
-    2.02
-   ],
-   "fair": [
-    0.2810304449648712,
-    0.23419203747072598,
-    0.48477751756440274
-   ],
-   "model": [
-    0.38224732700918274,
-    0.19597811069692267,
-    0.42177456229389465
-   ],
-   "picks": []
-  },
-  {
-   "kickoff": "2026-12-09T20:00:00Z",
-   "home": "Lens",
-   "away": "Bodo/Glimt",
-   "started": false,
-   "atg": [
-    2.38,
-    4.0,
-    2.85
-   ],
-   "fair": [
-    0.3946792071062491,
-    0.2470511067382628,
-    0.35826968615548815
-   ],
-   "model": [
-    0.4480684485892701,
-    0.2179775449134564,
-    0.33395400649727347
-   ],
-   "picks": [
+   "markets": [
     {
-     "outcome": "2",
-     "odds": 2.85,
-     "fair_p": 0.35826968615548815,
-     "model_p": 0.33395400649727347,
-     "edge": 0.021068605543141272,
-     "model_edge": -0.048231081482770555
+     "market": "h2h",
+     "point": 0.0,
+     "rows": [
+      {
+       "sel": "1",
+       "label": "Barcelona",
+       "odds": 1.33,
+       "fair_p": 0.693662999950075,
+       "model_p": 0.5078422877950338,
+       "edge": -0.07742821006640022,
+       "model_edge": -0.32456975723260495,
+       "signal": null,
+       "stake": 0
+      },
+      {
+       "sel": "X",
+       "label": "Oavgjort",
+       "odds": 4.4,
+       "fair_p": 0.21451880585363495,
+       "model_p": 0.18954959057955556,
+       "edge": -0.056117254244006154,
+       "model_edge": -0.16598180144995545,
+       "signal": null,
+       "stake": 0
+      },
+      {
+       "sel": "2",
+       "label": "Man City",
+       "odds": 10.5,
+       "fair_p": 0.09181819419629011,
+       "model_p": 0.3026081216254106,
+       "edge": -0.03590896093895379,
+       "model_edge": 2.1773852770668114,
+       "signal": null,
+       "stake": 0
+      }
+     ]
     }
    ]
   },
   {
+   "id": "87632464088d5ba058a6778feb2dc1a7",
+   "comp": "CL",
+   "kickoff": "2026-12-08T20:00:00Z",
+   "home": "Bayern Munich",
+   "away": "Slavia Praha",
+   "started": true,
+   "markets": [
+    {
+     "market": "h2h",
+     "point": 0.0,
+     "rows": [
+      {
+       "sel": "1",
+       "label": "Bayern Munich",
+       "odds": 1.97,
+       "fair_p": 0.4549200435287825,
+       "model_p": 0.8817136705100925,
+       "edge": -0.10380751424829848,
+       "model_edge": 0.7369759309048822,
+       "signal": null,
+       "stake": 0
+      },
+      {
+       "sel": "X",
+       "label": "Oavgjort",
+       "odds": 3.2,
+       "fair_p": 0.3037645019089953,
+       "model_p": 0.07994856151868038,
+       "edge": -0.02795359389121499,
+       "model_edge": -0.7441646031402227,
+       "signal": null,
+       "stake": 0
+      },
+      {
+       "sel": "2",
+       "label": "Slavia Praha",
+       "odds": 3.8,
+       "fair_p": 0.24131545456222214,
+       "model_p": 0.03833776797122708,
+       "edge": -0.08300127266355595,
+       "model_edge": -0.8543164817093372,
+       "signal": null,
+       "stake": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "9aeb221243f84003c1857479e76c7c09",
+   "comp": "CL",
+   "kickoff": "2026-12-08T20:00:00Z",
+   "home": "AEK",
+   "away": "Galatasaray",
+   "started": true,
+   "markets": [
+    {
+     "market": "h2h",
+     "point": 0.0,
+     "rows": [
+      {
+       "sel": "1",
+       "label": "AEK",
+       "odds": 9.0,
+       "fair_p": 0.09492336646994363,
+       "model_p": 0.41598967035314166,
+       "edge": -0.14568970177050733,
+       "model_edge": 2.743907033178275,
+       "signal": null,
+       "stake": 0
+      },
+      {
+       "sel": "X",
+       "label": "Oavgjort",
+       "odds": 3.6,
+       "fair_p": 0.23118805312996002,
+       "model_p": 0.21807940872288253,
+       "edge": -0.16772300873214396,
+       "model_edge": -0.21491412859762282,
+       "signal": null,
+       "stake": 0
+      },
+      {
+       "sel": "2",
+       "label": "Galatasaray",
+       "odds": 1.45,
+       "fair_p": 0.6738885804000964,
+       "model_p": 0.3659309209239757,
+       "edge": -0.02286155841986026,
+       "model_edge": -0.46940016466023526,
+       "signal": null,
+       "stake": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c37eddcccf96c6e365db48d92361243e",
+   "comp": "CL",
+   "kickoff": "2026-12-08T20:00:00Z",
+   "home": "Aston Villa",
+   "away": "Paris SG",
+   "started": true,
+   "markets": [
+    {
+     "market": "h2h",
+     "point": 0.0,
+     "rows": [
+      {
+       "sel": "1",
+       "label": "Aston Villa",
+       "odds": 1.65,
+       "fair_p": 0.5586032103632779,
+       "model_p": 0.298499686031699,
+       "edge": -0.07830470290059155,
+       "model_edge": -0.5074755180476966,
+       "signal": null,
+       "stake": 0
+      },
+      {
+       "sel": "X",
+       "label": "Oavgjort",
+       "odds": 3.35,
+       "fair_p": 0.27766826246127846,
+       "model_p": 0.21312947306738317,
+       "edge": -0.06981132075471719,
+       "model_edge": -0.2860162652242664,
+       "signal": null,
+       "stake": 0
+      },
+      {
+       "sel": "2",
+       "label": "Paris SG",
+       "odds": 5.8,
+       "fair_p": 0.16372852717544353,
+       "model_p": 0.4883708409009178,
+       "edge": -0.050374542382427556,
+       "model_edge": 1.8325508772253234,
+       "signal": null,
+       "stake": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "afc6d69dfe736e86d3cab235f91c2c27",
+   "comp": "CL",
+   "kickoff": "2026-12-08T20:01:00Z",
+   "home": "Man United",
+   "away": "RB Leipzig",
+   "started": true,
+   "markets": [
+    {
+     "market": "h2h",
+     "point": 0.0,
+     "rows": [
+      {
+       "sel": "1",
+       "label": "Man United",
+       "odds": 1.6,
+       "fair_p": 0.5934054309993099,
+       "model_p": 0.529995895613664,
+       "edge": -0.050551310401104166,
+       "model_edge": -0.15200656701813753,
+       "signal": null,
+       "stake": 0
+      },
+      {
+       "sel": "X",
+       "label": "Oavgjort",
+       "odds": 3.35,
+       "fair_p": 0.25870536501332314,
+       "model_p": 0.20662004836892062,
+       "edge": -0.13333702720536744,
+       "model_edge": -0.3078228379641159,
+       "signal": null,
+       "stake": 0
+      },
+      {
+       "sel": "2",
+       "label": "RB Leipzig",
+       "odds": 6.5,
+       "fair_p": 0.14788920398736694,
+       "model_p": 0.2633840560174154,
+       "edge": -0.03872017408211492,
+       "model_edge": 0.7119963641131999,
+       "signal": null,
+       "stake": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "be2b45def43d95fa2344420b4290e22c",
+   "comp": "CL",
+   "kickoff": "2026-12-08T20:01:00Z",
+   "home": "Napoli",
+   "away": "Club Brugge",
+   "started": true,
+   "markets": [
+    {
+     "market": "h2h",
+     "point": 0.0,
+     "rows": [
+      {
+       "sel": "1",
+       "label": "Napoli",
+       "odds": 2.16,
+       "fair_p": 0.4077552477893436,
+       "model_p": 0.5083917462098466,
+       "edge": -0.11924866477501783,
+       "model_edge": 0.09812617181326866,
+       "signal": null,
+       "stake": 0
+      },
+      {
+       "sel": "X",
+       "label": "Oavgjort",
+       "odds": 2.75,
+       "fair_p": 0.3480108891388903,
+       "model_p": 0.21538496115308328,
+       "edge": -0.04297005486805172,
+       "model_edge": -0.407691356829021,
+       "signal": null,
+       "stake": 0
+      },
+      {
+       "sel": "2",
+       "label": "Club Brugge",
+       "odds": 4.0,
+       "fair_p": 0.2442338630717662,
+       "model_p": 0.2762232926370701,
+       "edge": -0.0230645477129352,
+       "model_edge": 0.10489317054828029,
+       "signal": null,
+       "stake": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c9c3058395e023c35505d79c505f7c23",
+   "comp": "CL",
+   "kickoff": "2026-12-08T20:01:00Z",
+   "home": "Roma",
+   "away": "Sp Lisbon",
+   "started": true,
+   "markets": [
+    {
+     "market": "h2h",
+     "point": 0.0,
+     "rows": [
+      {
+       "sel": "1",
+       "label": "Roma",
+       "odds": 1.93,
+       "fair_p": 0.4755007801295488,
+       "model_p": 0.5232696030068972,
+       "edge": -0.08228349434997095,
+       "model_edge": 0.009910333803311522,
+       "signal": null,
+       "stake": 0
+      },
+      {
+       "sel": "X",
+       "label": "Oavgjort",
+       "odds": 2.6,
+       "fair_p": 0.3561803596476021,
+       "model_p": 0.20775695053696794,
+       "edge": -0.07393106491623458,
+       "model_edge": -0.45983192860388333,
+       "signal": null,
+       "stake": 0
+      },
+      {
+       "sel": "2",
+       "label": "Sp Lisbon",
+       "odds": 5.75,
+       "fair_p": 0.16831886022284911,
+       "model_p": 0.26897344645613497,
+       "edge": -0.03216655371861754,
+       "model_edge": 0.546597317122776,
+       "signal": null,
+       "stake": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "02ef18ded1d7ed2c53c83802f1b260a4",
+   "comp": "CL",
+   "kickoff": "2026-12-09T17:45:00Z",
+   "home": "Slovan Bratislava",
+   "away": "Shakhtar",
+   "started": false,
+   "markets": [
+    {
+     "market": "h2h",
+     "point": 0.0,
+     "rows": [
+      {
+       "sel": "1",
+       "label": "Slovan Bratislava",
+       "odds": 5.3,
+       "fair_p": 0.18496276723516694,
+       "model_p": 0.2441148510097618,
+       "edge": -0.019697333653615257,
+       "model_edge": 0.2938087103517375,
+       "signal": null,
+       "stake": 0
+      },
+      {
+       "sel": "X",
+       "label": "Oavgjort",
+       "odds": 4.2,
+       "fair_p": 0.22988229642085034,
+       "model_p": 0.21202717137784166,
+       "edge": -0.03449435503242848,
+       "model_edge": -0.10948588021306493,
+       "signal": null,
+       "stake": 0
+      },
+      {
+       "sel": "2",
+       "label": "Shakhtar",
+       "odds": 1.68,
+       "fair_p": 0.5851549363439827,
+       "model_p": 0.5438579776123965,
+       "edge": -0.016939706942109,
+       "model_edge": -0.08631859761117389,
+       "signal": null,
+       "stake": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "8742d72bd33f03a724809542a766f7d4",
+   "comp": "CL",
+   "kickoff": "2026-12-09T17:45:00Z",
+   "home": "Betis",
+   "away": "Como",
+   "started": false,
+   "markets": [
+    {
+     "market": "h2h",
+     "point": 0.0,
+     "rows": [
+      {
+       "sel": "1",
+       "label": "Betis",
+       "odds": 2.63,
+       "fair_p": 0.3773488003394107,
+       "model_p": 0.397544589825356,
+       "edge": -0.007572655107349835,
+       "model_edge": 0.04554227124068633,
+       "signal": null,
+       "stake": 0
+      },
+      {
+       "sel": "X",
+       "label": "Oavgjort",
+       "odds": 4.0,
+       "fair_p": 0.24676499157055612,
+       "model_p": 0.23982626610004967,
+       "edge": -0.012940033717775523,
+       "model_edge": -0.04069493559980131,
+       "signal": null,
+       "stake": 0
+      },
+      {
+       "sel": "2",
+       "label": "Como",
+       "odds": 2.5,
+       "fair_p": 0.3758862080900331,
+       "model_p": 0.3626291440745943,
+       "edge": -0.06028447977491724,
+       "model_edge": -0.09342713981351425,
+       "signal": null,
+       "stake": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "035ff956c73ea2a9700fef5aaa880268",
+   "comp": "CL",
    "kickoff": "2026-12-09T20:00:00Z",
    "home": "Dortmund",
    "away": "Inter",
    "started": false,
-   "atg": [
-    2.6,
-    3.85,
-    2.65
-   ],
-   "fair": [
-    0.38830780724691827,
-    0.2521479267837131,
-    0.3595442659693687
-   ],
-   "model": [
-    0.401826371136202,
-    0.21231410070433557,
-    0.3858595281594623
-   ],
-   "picks": []
+   "markets": [
+    {
+     "market": "h2h",
+     "point": 0.0,
+     "rows": [
+      {
+       "sel": "1",
+       "label": "Dortmund",
+       "odds": 2.6,
+       "fair_p": 0.38830780724691827,
+       "model_p": 0.401826371136202,
+       "edge": 0.009600298841987431,
+       "model_edge": 0.04474856495412527,
+       "signal": null,
+       "stake": 0
+      },
+      {
+       "sel": "X",
+       "label": "Oavgjort",
+       "odds": 3.85,
+       "fair_p": 0.2521479267837131,
+       "model_p": 0.21231410070433557,
+       "edge": -0.029230481882704495,
+       "model_edge": -0.18259071228830803,
+       "signal": null,
+       "stake": 0
+      },
+      {
+       "sel": "2",
+       "label": "Inter",
+       "odds": 2.65,
+       "fair_p": 0.3595442659693687,
+       "model_p": 0.3858595281594623,
+       "edge": -0.04720769518117296,
+       "model_edge": 0.02252774962257509,
+       "signal": null,
+       "stake": 0
+      }
+     ]
+    }
+   ]
   },
   {
+   "id": "1acb765b628f5ee04071df556d5fe842",
+   "comp": "CL",
    "kickoff": "2026-12-09T20:00:00Z",
    "home": "LASK",
    "away": "Fenerbahce",
    "started": false,
-   "atg": [
-    2.95,
-    3.95,
-    2.33
-   ],
-   "fair": [
-    0.3373221646057705,
-    0.25103044807871294,
-    0.4116473873155166
-   ],
-   "model": [
-    0.3580100292409589,
-    0.20973458747108312,
-    0.432255383287958
-   ],
-   "picks": []
+   "markets": [
+    {
+     "market": "h2h",
+     "point": 0.0,
+     "rows": [
+      {
+       "sel": "1",
+       "label": "LASK",
+       "odds": 2.95,
+       "fair_p": 0.3373221646057705,
+       "model_p": 0.3580100292409589,
+       "edge": -0.004899614412976927,
+       "model_edge": 0.05612958626082887,
+       "signal": null,
+       "stake": 0
+      },
+      {
+       "sel": "X",
+       "label": "Oavgjort",
+       "odds": 3.95,
+       "fair_p": 0.25103044807871294,
+       "model_p": 0.20973458747108312,
+       "edge": -0.008429730089083876,
+       "model_edge": -0.17154837948922164,
+       "signal": null,
+       "stake": 0
+      },
+      {
+       "sel": "2",
+       "label": "Fenerbahce",
+       "odds": 2.33,
+       "fair_p": 0.4116473873155166,
+       "model_p": 0.432255383287958,
+       "edge": -0.04086158755484637,
+       "model_edge": 0.007155043060942168,
+       "signal": null,
+       "stake": 0
+      }
+     ]
+    }
+   ]
   },
   {
+   "id": "2de9daab886f1298c62e23c7439b5a81",
+   "comp": "CL",
    "kickoff": "2026-12-09T20:00:00Z",
    "home": "Stuttgart",
    "away": "Lille",
    "started": false,
-   "atg": [
-    1.93,
-    4.2,
-    3.75
-   ],
-   "fair": [
-    0.4994613717067203,
-    0.23865888204705354,
-    0.26187974624622623
-   ],
-   "model": [
-    0.4364158105785019,
-    0.24010764153591854,
-    0.32347654788557967
-   ],
-   "picks": []
+   "markets": [
+    {
+     "market": "h2h",
+     "point": 0.0,
+     "rows": [
+      {
+       "sel": "1",
+       "label": "Stuttgart",
+       "odds": 1.93,
+       "fair_p": 0.4994613717067203,
+       "model_p": 0.4364158105785019,
+       "edge": -0.03603955260602987,
+       "model_edge": -0.1577174855834914,
+       "signal": null,
+       "stake": 0
+      },
+      {
+       "sel": "X",
+       "label": "Oavgjort",
+       "odds": 4.2,
+       "fair_p": 0.23865888204705354,
+       "model_p": 0.24010764153591854,
+       "edge": 0.0023673045976249085,
+       "model_edge": 0.008452094450857928,
+       "signal": null,
+       "stake": 0
+      },
+      {
+       "sel": "2",
+       "label": "Lille",
+       "odds": 3.75,
+       "fair_p": 0.26187974624622623,
+       "model_p": 0.32347654788557967,
+       "edge": -0.017950951576651608,
+       "model_edge": 0.2130370545709237,
+       "signal": null,
+       "stake": 0
+      }
+     ]
+    }
+   ]
   },
   {
+   "id": "30e99708798a975dc6d3c7ae8f72062f",
+   "comp": "CL",
+   "kickoff": "2026-12-09T20:00:00Z",
+   "home": "PSV Eindhoven",
+   "away": "Ath Madrid",
+   "started": false,
+   "markets": [
+    {
+     "market": "h2h",
+     "point": 0.0,
+     "rows": [
+      {
+       "sel": "1",
+       "label": "PSV Eindhoven",
+       "odds": 3.4,
+       "fair_p": 0.2810304449648712,
+       "model_p": 0.38224732700918274,
+       "edge": -0.04449648711943799,
+       "model_edge": 0.2996409118312213,
+       "signal": null,
+       "stake": 0
+      },
+      {
+       "sel": "X",
+       "label": "Oavgjort",
+       "odds": 4.25,
+       "fair_p": 0.23419203747072598,
+       "model_p": 0.19597811069692267,
+       "edge": -0.004683840749414636,
+       "model_edge": -0.1670930295380787,
+       "signal": null,
+       "stake": 0
+      },
+      {
+       "sel": "2",
+       "label": "Ath Madrid",
+       "odds": 2.02,
+       "fair_p": 0.48477751756440274,
+       "model_p": 0.42177456229389465,
+       "edge": -0.020749414519906417,
+       "model_edge": -0.14801538416633275,
+       "signal": null,
+       "stake": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "90941f0ac4b961cf3e119d5dce65ccfa",
+   "comp": "CL",
+   "kickoff": "2026-12-09T20:00:00Z",
+   "home": "Arsenal",
+   "away": "Real Madrid",
+   "started": false,
+   "markets": [
+    {
+     "market": "h2h",
+     "point": 0.0,
+     "rows": [
+      {
+       "sel": "1",
+       "label": "Arsenal",
+       "odds": 2.18,
+       "fair_p": 0.45117037026517504,
+       "model_p": 0.5933001030661795,
+       "edge": -0.01644859282191835,
+       "model_edge": 0.29339422468427157,
+       "signal": null,
+       "stake": 0
+      },
+      {
+       "sel": "X",
+       "label": "Oavgjort",
+       "odds": 3.95,
+       "fair_p": 0.23892026996801144,
+       "model_p": 0.21050337998755297,
+       "edge": -0.05626493362635476,
+       "model_edge": -0.1685116490491657,
+       "signal": null,
+       "stake": 0
+      },
+      {
+       "sel": "2",
+       "label": "Real Madrid",
+       "odds": 3.2,
+       "fair_p": 0.3099093597668135,
+       "model_p": 0.1961965169462675,
+       "edge": -0.008290048746196765,
+       "model_edge": -0.372171145771944,
+       "signal": null,
+       "stake": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "a0b196dc9126e2ff5b24e07f0b7cbad1",
+   "comp": "CL",
+   "kickoff": "2026-12-09T20:00:00Z",
+   "home": "Lens",
+   "away": "Bodo/Glimt",
+   "started": false,
+   "markets": [
+    {
+     "market": "h2h",
+     "point": 0.0,
+     "rows": [
+      {
+       "sel": "1",
+       "label": "Lens",
+       "odds": 2.38,
+       "fair_p": 0.3946792071062491,
+       "model_p": 0.4480684485892701,
+       "edge": -0.06066348708712721,
+       "model_edge": 0.06640290764246282,
+       "signal": null,
+       "stake": 0
+      },
+      {
+       "sel": "X",
+       "label": "Oavgjort",
+       "odds": 4.0,
+       "fair_p": 0.2470511067382628,
+       "model_p": 0.2179775449134564,
+       "edge": -0.011795573046948782,
+       "model_edge": -0.12808982034617444,
+       "signal": null,
+       "stake": 0
+      },
+      {
+       "sel": "2",
+       "label": "Bodo/Glimt",
+       "odds": 2.85,
+       "fair_p": 0.35826968615548815,
+       "model_p": 0.33395400649727347,
+       "edge": 0.021068605543141272,
+       "model_edge": -0.048231081482770555,
+       "signal": "svag",
+       "stake": 0.0014235544285906264
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "d4ac366d8f949adc772695474ea5487e",
+   "comp": "CL",
    "kickoff": "2026-12-09T20:00:00Z",
    "home": "Liverpool",
    "away": "Porto",
    "started": false,
-   "atg": [
-    1.5,
-    4.9,
-    6.5
-   ],
-   "fair": [
-    0.6434816397901689,
-    0.2010880124344278,
-    0.15543034777540313
-   ],
-   "model": [
-    0.565404777809845,
-    0.21273731645150387,
-    0.22185790573865105
-   ],
-   "picks": []
+   "markets": [
+    {
+     "market": "h2h",
+     "point": 0.0,
+     "rows": [
+      {
+       "sel": "1",
+       "label": "Liverpool",
+       "odds": 1.5,
+       "fair_p": 0.6434816397901689,
+       "model_p": 0.565404777809845,
+       "edge": -0.03477754031474656,
+       "model_edge": -0.1518928332852325,
+       "signal": null,
+       "stake": 0
+      },
+      {
+       "sel": "X",
+       "label": "Oavgjort",
+       "odds": 4.9,
+       "fair_p": 0.2010880124344278,
+       "model_p": 0.21273731645150387,
+       "edge": -0.014668739071303616,
+       "model_edge": 0.0424128506123691,
+       "signal": null,
+       "stake": 0
+      },
+      {
+       "sel": "2",
+       "label": "Porto",
+       "odds": 6.5,
+       "fair_p": 0.15543034777540313,
+       "model_p": 0.22185790573865105,
+       "edge": 0.010297260540120368,
+       "model_edge": 0.4420763873012319,
+       "signal": null,
+       "stake": 0
+      }
+     ]
+    }
+   ]
   }
  ],
- "history": [],
- "min_edge": 0.02
+ "history": []
 }

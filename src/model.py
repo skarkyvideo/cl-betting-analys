@@ -54,15 +54,15 @@ def load(con):
     rows += [(d, "CL", h, a, hg, ag, s) for d, h, a, hg, ag, s in con.execute(
         "SELECT date, home, away, home_goals, away_goals, season FROM matches "
         "WHERE home_goals IS NOT NULL")]
-    # Årets CL-resultat (från The Odds API) tills openfootball har säsongen
+    # Årets resultat i CL/EL/ECL (från The Odds API) tills openfootball har säsongen
     try:
         seen = {(d, h, a) for d, _, h, a, *_ in rows}
-        for ko, h, a, hg, ag in con.execute(
-                "SELECT DISTINCT o.kickoff, o.home, o.away, r.home_goals, r.away_goals "
-                "FROM results r JOIN odds o USING (event_id) WHERE r.home_goals IS NOT NULL"):
+        for ko, comp, h, a, hg, ag in con.execute(
+                "SELECT e.kickoff, e.comp, e.home, e.away, r.home_goals, r.away_goals "
+                "FROM results r JOIN events e USING (event_id) WHERE r.home_goals IS NOT NULL"):
             d, h, a = ko[:10], canon(h), canon(a)
             if (d, h, a) not in seen:
-                rows.append((d, "CL", h, a, hg, ag, "live"))
+                rows.append((d, comp, h, a, hg, ag, "live" if comp == "CL" else None))
     except sqlite3.OperationalError:
         pass
     # Europa League / Conference League: används för att lära Elo, men testas inte på
@@ -182,6 +182,21 @@ def probs(diff, beta, cut):
     return ph, 1 - ph - pa, pa
 
 
+def score_matrix(lh, la, rho, n=11):
+    """Sannolikhet för varje resultat i-j (Poisson med Dixon-Coles-justering)."""
+    ph, pa = [math.exp(-lh)], [math.exp(-la)]
+    for k in range(1, n):
+        ph.append(ph[-1] * lh / k)
+        pa.append(pa[-1] * la / k)
+    m = [[ph[i] * pa[j] for j in range(n)] for i in range(n)]
+    m[0][0] *= 1 - lh * la * rho
+    m[0][1] *= 1 + lh * rho
+    m[1][0] *= 1 + la * rho
+    m[1][1] *= 1 - rho
+    t = sum(map(sum, m))
+    return [[x / t for x in row] for row in m]
+
+
 def poisson_probs(diff, total, s, rho):
     """1/X/2 från förväntade mål. Elo-diff -> målskillnad (s mål per 400 Elo),
     lagens målnivå -> totalt antal mål. rho > 0 ger fler 0-0/1-1 (Dixon-Coles)."""
@@ -266,6 +281,28 @@ class Model:
 
     def rating(self, team):
         return self.ratings.get(canon(team))
+
+    def goals(self, home, away, neutral=False):
+        """Förväntade mål (hemma, borta) för en match."""
+        rh, ra = self.rating(home), self.rating(away)
+        if rh is None or ra is None:
+            return None
+        diff = rh - ra + (0 if neutral else self.params["home_cl"])
+        total = max(self.cl_base + self.tempo.get(canon(home), 0) + self.tempo.get(canon(away), 0), 1.0)
+        sup = self.s * diff / 400
+        return max((total + sup) / 2, 0.05), max((total - sup) / 2, 0.05)
+
+    def market_probs(self, home, away):
+        """Modellens chans för över/under-gränser och båda lagen gör mål."""
+        g = self.goals(home, away)
+        if not g:
+            return None
+        m = score_matrix(g[0], g[1], self.rho)
+        n = len(m)
+        out = {"btts": sum(m[i][j] for i in range(1, n) for j in range(1, n))}
+        for line in (0.5, 1.5, 2.5, 3.5, 4.5):
+            out[("over", line)] = sum(m[i][j] for i in range(n) for j in range(n) if i + j > line)
+        return out
 
     def predict(self, home, away, neutral=False):
         rh, ra = self.rating(home), self.rating(away)
