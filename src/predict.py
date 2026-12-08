@@ -29,6 +29,7 @@ MIN_EDGE = 0.02       # ATG ska betala minst 2 % mer än rättvist pris
 STRONG_EDGE = 0.05    # stark signal: minst 5 % och modellen håller med
 KELLY = 0.25          # försiktig bråkdels-Kelly
 MAX_STAKE = 0.03      # aldrig mer än 3 % av spelkassan på ett spel
+MIN_STAKE_KR = 10     # minsta insats i kronor (räknas i webbläsaren)
 COMP_NAME = {"CL": "Champions League", "EL": "Europa League", "ECL": "Conference League"}
 SITE = os.path.join(ROOT, "site", "index.html")
 TZ = timezone(timedelta(hours=1))
@@ -236,7 +237,8 @@ def notify(con, data):
         text = (f":soccer: *Stark signal* ({COMP_NAME.get(comp, comp)}, {t:%a %d/%m %H:%M})\n"
                 f"*{h} – {a}*: spela *{label}* @ {sv(o)} på ATG\n"
                 f"ATG betalar {edge * 100:.0f} % mer än chansen är värd. "
-                f"Förslag: {st * 100:.1f} % av spelkassan.\n"
+                f"Förslag: {st * 100:.1f} % av spelkassan (minst {MIN_STAKE_KR} kr). "
+                f"10 kr ger {sv(10 * o)} kr om det går in.\n"
                 f"<https://skarkyvideo.github.io/cl-betting-analys/|Öppna sidan>")
         req = urllib.request.Request(url, data=json.dumps({"text": text}).encode(),
                                      headers={"Content-Type": "application/json"})
@@ -304,8 +306,8 @@ def render(data):
             plays = "".join(
                 f'<li><span class="dot {r["signal"]}"></span><b>{html.escape(r["label"])}</b> @ {sv(r["odds"])}'
                 f' <span class="sub-i">chans {pct(r["fair_p"])} · {"stark" if r["signal"] == "stark" else "svag"}'
-                f' signal · insats <span class="stake" data-p="{r["stake"]:.4f}">{sv(r["stake"] * 100)[:-1]} %</span>'
-                f'</span></li>' for r in sig_rows)
+                f' signal</span><br><span class="stake" data-p="{r["stake"]:.4f}" data-o="{r["odds"]:.2f}">'
+                f'Insats {sv(r["stake"] * 100)[:-1]} % av kassan</span></li>' for r in sig_rows)
             plays = f'<ul class="plays">{plays}</ul>' if plays else ""
             cards.append(f'<article class="match"><div class="head"><div><div class="when">{ko:%a %d/%m %H:%M}</div>'
                          f'<div class="teams">{html.escape(m["home"])} – {html.escape(m["away"])}</div></div>{badge}</div>'
@@ -337,7 +339,7 @@ def render(data):
         generated=f"{gen:%Y-%m-%d %H:%M}",
         sections="".join(sections) or '<p class="empty">Inga matcher de närmaste dagarna.</p>',
         summary=summary, hrows=hrows, edge=round(MIN_EDGE * 100), strong=round(STRONG_EDGE * 100),
-        maxst=round(MAX_STAKE * 100))
+        maxst=round(MAX_STAKE * 100), minkr=MIN_STAKE_KR)
 
 
 TEMPLATE = """<!DOCTYPE html>
@@ -401,7 +403,7 @@ Uppdateras varje morgon och ca 1 h före avspark på matchdagar.</p>
 <li>Därför kan sidan föreslå ett lag som <b>inte</b> är favorit. Det spelet förlorar ofta, men över många spel ska det gå plus.</li>
 <li>Vi kollar <b>1X2</b>, <b>över/under mål</b> och <b>båda lagen gör mål</b> (det sista bara i Champions League), när både ATG och Pinnacle har spelet.</li>
 <li><b>Stark signal</b>: ATG betalar minst {strong} % för mycket och vår egen modell håller med. <b>Svag signal</b>: minst {edge} % för mycket, eller så tvekar modellen.</li>
-<li><b>Insats</b> är en försiktig andel av spelkassan: större ju större värdet är, hälften så stor vid svag signal och aldrig mer än {maxst} %. Fyll i din kassa ovan så visas det i kronor.</li>
+<li><b>Insats</b> är en försiktig andel av spelkassan: större ju större värdet är, hälften så stor vid svag signal och aldrig mer än {maxst} %. Lägsta insats är {minkr} kr. Fyll i din kassa ovan så visas insats och möjlig vinst i kronor.</li>
 <li><b>Slutodds</b>: i historiken ser du om oddset vi fick var bättre än Pinnacles sista odds före avspark. Händer det oftast håller förslagen, även när ett enskilt spel förlorar.</li>
 </ul></details>
 {sections}
@@ -420,26 +422,33 @@ Spela bara för pengar du har råd att förlora. Stöd och hjälp: stodlinjen.se
   try {{ saved = localStorage.getItem('bank'); }} catch (e) {{}}
   if (saved) inp.value = saved;
   const sum = document.getElementById('banksum');
-  const kr = (x) => x < 1 ? 'under 1 kr' : Math.round(x).toLocaleString('sv-SE') + ' kr';
+  const MIN = {minkr};
+  const kr = (x) => Math.round(x).toLocaleString('sv-SE') + ' kr';
   const draw = () => {{
     const b = parseFloat(String(inp.value).replace(',', '.'));
     const els = [...document.querySelectorAll('.stake')];
-    let tot = 0;
+    let tot = 0, win = 0, raised = 0;
     for (const el of els) {{
-      const p = parseFloat(el.dataset.p);
-      tot += p;
-      el.textContent = (p * 100).toFixed(1).replace('.', ',') + ' %' + (b > 0 ? ' = ' + kr(p * b) : '');
+      const p = parseFloat(el.dataset.p), o = parseFloat(el.dataset.o);
+      let st = b > 0 ? Math.round(p * b) : MIN;
+      if (st < MIN) {{ st = MIN; raised++; }}
+      tot += st; win += st * o;
+      el.innerHTML = 'Insats <b>' + kr(st) + '</b> \u2192 vinst <b>' + kr(st * o) + '</b> om det går in' +
+        ' (+' + kr(st * (o - 1)) + ')' + (b > 0 ? '' : ' <span class="sub-i">· fyll i kassan för rätt insats</span>');
     }}
     if (!els.length) {{
       sum.innerHTML = 'Just nu finns <b>inga spel med värde</b>, så det finns inget att satsa på. ' +
-        'När ett spel dyker upp visas insatsen här och vid matchen.';
-    }} else if (!(b > 0)) {{
-      sum.innerHTML = '<b>' + els.length + (els.length === 1 ? ' spel' : ' spel') + '</b> föreslås just nu, totalt ' +
-        (tot * 100).toFixed(1).replace('.', ',') + ' % av kassan. Fyll i din kassa så visas det i kronor.';
-    }} else {{
-      sum.innerHTML = 'Med en kassa på ' + kr(b) + ': <b>' + els.length + ' spel, totalt ' + kr(tot * b) +
-        '</b>. Insatsen per spel står vid varje match nedan. Små belopp betyder att värdet är litet.';
+        'När ett spel dyker upp visas insats och möjlig vinst här och vid matchen.';
+      return;
     }}
+    let t = (b > 0 ? 'Med en kassa på ' + kr(b) + ': ' : '') + '<b>' + els.length + ' spel, total insats ' + kr(tot) +
+      '</b>. Om ' + (els.length === 1 ? 'spelet går' : 'alla går') + ' in får du tillbaka ' + kr(win) + '.';
+    if (raised) t += ' Lägsta insats är ' + MIN + ' kr, så ' + (raised === 1 ? 'ett spel har' : raised + ' spel har') +
+      ' höjts till ' + MIN + ' kr fast värdet egentligen motiverar mindre.';
+    if (b > 0 && MIN > b * 0.03) t += ' <b>Obs:</b> med en så liten kassa är ' + MIN + ' kr en stor del per spel (över 3 %). ' +
+      'Det ökar risken att kassan tar slut.';
+    if (!(b > 0)) t += ' Fyll i din kassa ovan för insatser anpassade efter den.';
+    sum.innerHTML = t;
   }};
   inp.addEventListener('input', () => {{ try {{ localStorage.setItem('bank', inp.value); }} catch (e) {{}} draw(); }});
   draw();
