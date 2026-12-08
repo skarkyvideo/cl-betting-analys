@@ -95,43 +95,83 @@ def pct(x):
     return "–" if x is None else f"{round(x * 100)}%"
 
 
+def sv(x):
+    return f"{x:.2f}".replace(".", ",")
+
+
+def name_of(m, o):
+    return {"1": m["home"], "X": "oavgjort", "2": m["away"]}[o]
+
+
+def signal(best):
+    """Stark: ATG betalar minst 5 % för mycket och modellen håller med. Svag: annars."""
+    if not best:
+        return None
+    agree = best["model_edge"] is not None and best["model_edge"] > 0
+    return "stark" if best["edge"] >= 0.05 and agree else "svag"
+
+
+def explain(m, best):
+    fav = max(range(3), key=lambda i: m["fair"][i])
+    fav_txt = (f"{html.escape(name_of(m, OUT[fav]))} vinner troligast ({pct(m['fair'][fav])})."
+               if OUT[fav] != "X" else f"Oavgjort är troligast ({pct(m['fair'][fav])}).")
+    if m["started"]:
+        return fav_txt
+    if not best:
+        return fav_txt + " ATG:s odds är inte högre än chansen på något utfall, så inget spel."
+    pick = html.escape(name_of(m, best["outcome"]))
+    pick_txt = "oavgjort" if best["outcome"] == "X" else f"vinst för {pick}"
+    need = 1 / best["fair_p"]
+    txt = ""
+    if OUT[fav] == best["outcome"]:
+        txt = (f"{fav_txt} Dessutom betalar ATG bra på det: {sv(best['odds'])} i odds, "
+               f"fast {sv(need)} hade räckt för chansen.")
+    else:
+        txt = (f"{fav_txt} Men ATG betalar för lite på det. På {pick_txt} betalar ATG "
+               f"{sv(best['odds'])}, fast chansen ({pct(best['fair_p'])}) bara är värd {sv(need)}. "
+               f"Därför är det spelet som har värde, även om det oftast inte går in.")
+    mp = best["model_p"]
+    if mp is not None:
+        txt += (f" Vår egen modell ger {pct(mp)}, och " +
+                ("håller med." if best["model_edge"] and best["model_edge"] > 0 else "är mer tveksam."))
+    return txt
+
+
 def render(data):
     gen = datetime.fromisoformat(data["generated"]).astimezone(timezone(timedelta(hours=1)))
-    rows = []
+    cards = []
     for m in data["matches"]:
         ko = datetime.fromisoformat(m["kickoff"].replace("Z", "+00:00")).astimezone(timezone(timedelta(hours=1)))
         best = max(m["picks"], key=lambda p: p["edge"]) if m["picks"] else None
+        sig = None if m["started"] else signal(best)
         if m["started"]:
-            rec = '<span class="tag muted">Har startat</span>'
-        elif best:
-            agree = best["model_edge"] is not None and best["model_edge"] > 0
-            rec = (f'<span class="tag good">Spela {best["outcome"]} @ {best["odds"]:.2f}</span>'
-                   f'<span class="sub">+{best["edge"] * 100:.1f} % mot Pinnacle'
-                   f'{" · modellen håller med" if agree else " · modellen tvekar"}</span>')
+            badge = '<span class="tag muted">Har startat</span>'
+        elif sig:
+            badge = (f'<span class="tag {sig}">{"Stark" if sig == "stark" else "Svag"} signal: '
+                     f'spela {html.escape(name_of(m, best["outcome"]))} @ {sv(best["odds"])}</span>')
         else:
-            rec = '<span class="tag muted">Spela inte</span>'
+            badge = '<span class="tag muted">Inget spel</span>'
         cells = []
         for i, o in enumerate(OUT):
-            hl = " hl" if best and best["outcome"] == o and not m["started"] else ""
-            mp = m["model"][i] if m["model"] else None
-            cells.append(f'<td class="num{hl}"><b>{m["atg"][i]:.2f}</b>'
-                         f'<span class="sub">{pct(m["fair"][i])} · modell {pct(mp)}</span></td>')
-        rows.append(f'<tr><td class="when">{ko:%a %d/%m %H:%M}</td>'
-                    f'<td class="teams">{html.escape(m["home"])}<br>{html.escape(m["away"])}</td>'
-                    f'{"".join(cells)}<td class="rec">{rec}</td></tr>')
+            hl = " hl" if sig and best["outcome"] == o else ""
+            cells.append(f'<div class="o{hl}"><span class="lbl">{o} · {html.escape(name_of(m, o))}</span>'
+                         f'<b>{sv(m["atg"][i])}</b><span class="sub">chans {pct(m["fair"][i])}</span></div>')
+        cards.append(f'<article class="match"><div class="head"><div><div class="when">{ko:%a %d/%m %H:%M}</div>'
+                     f'<div class="teams">{html.escape(m["home"])} – {html.escape(m["away"])}</div></div>{badge}</div>'
+                     f'<div class="odds">{"".join(cells)}</div><p class="why">{explain(m, best)}</p></article>')
     hist = data["history"]
     n = len(hist)
     profit = sum(h["profit"] for h in hist)
     hrows = "".join(
         f'<tr><td>{h["kickoff"][:10]}</td><td>{html.escape(h["home"])} – {html.escape(h["away"])}</td>'
-        f'<td>{h["outcome"]} @ {h["odds"]:.2f}</td><td>{h["score"]}</td>'
-        f'<td class="{"pos" if h["won"] else "neg"}">{h["profit"]:+.2f}</td></tr>' for h in hist)
-    summary = (f"{n} förslag rättade · {sum(h['won'] for h in hist)} vinster · "
-               f"resultat {profit:+.2f} enheter ({profit / n * 100:+.1f} %)" if n
-               else "Inga rättade förslag än. Historiken fylls på efter varje speldag.")
+        f'<td>{h["outcome"]} @ {sv(h["odds"])}</td><td>{h["score"]}</td>'
+        f'<td class="num {"pos" if h["won"] else "neg"}">{h["profit"]:+.2f} kr</td></tr>' for h in hist)
+    summary = (f"{n} spel rättade, {sum(h['won'] for h in hist)} vinster. Med 1 kr per spel: "
+               f"{profit:+.2f} kr ({profit / n * 100:+.1f} %)." if n
+               else "Inga rättade spel än. Historiken fylls på efter varje speldag.")
     return TEMPLATE.format(
         generated=f"{gen:%Y-%m-%d %H:%M}",
-        rows="".join(rows) or '<tr><td colspan="6" class="empty">Inga CL-matcher de närmaste 10 dagarna.</td></tr>',
+        rows="".join(cards) or '<p class="empty">Inga CL-matcher de närmaste 10 dagarna.</p>',
         summary=summary, hrows=hrows, edge=round(data["min_edge"] * 100))
 
 
@@ -139,42 +179,56 @@ TEMPLATE = """<!DOCTYPE html>
 <html lang="sv"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CL-värdespel</title>
-<meta name="claude:search" content="Tabell över kommande Champions League-matcher med ATG-odds, sannolikheter från Pinnacle och en egen modell, och förslag på värdespel. Visar också en historik över tidigare förslag med vinst och förlust. Liknar en oddsjämförelse eller tipsguide.">
+<meta name="claude:search" content="Kommande Champions League-matcher med ATG-odds, chans i procent och förslag på värdespel med en enkel förklaring per match. Visar också en historik över tidigare förslag med vinst och förlust. Liknar en oddsjämförelse eller tipsguide.">
 <style>
-:root {{ color-scheme:light dark; --bg:#f7f7f5; --card:#fff; --ink:#1d1d1f; --mute:#6b6b70; --line:#e4e4e0;
-        --good:#1a7f4b; --goodbg:#e6f4ec; --bad:#b3261e; }}
+:root {{ color-scheme:light dark; --bg:#f7f7f5; --card:#fff; --ink:#1d1d1f; --mute:#64646a; --line:#e4e4e0;
+        --good:#1a7f4b; --goodbg:#e3f3ea; --weak:#8a5a00; --weakbg:#fbf0d9; --bad:#b3261e; }}
 @media (prefers-color-scheme: dark) {{ :root:not([data-theme=light]) {{ --bg:#141416; --card:#1d1d20; --ink:#ececec;
-        --mute:#9a9aa0; --line:#2c2c30; --good:#5fd394; --goodbg:#16301f; --bad:#ff8a80; }} }}
-:root[data-theme=dark] {{ --bg:#141416; --card:#1d1d20; --ink:#ececec; --mute:#9a9aa0; --line:#2c2c30; --good:#5fd394; --goodbg:#16301f; --bad:#ff8a80; }}
+        --mute:#a0a0a6; --line:#2c2c30; --good:#5fd394; --goodbg:#16301f; --weak:#f2c46b; --weakbg:#33290f; --bad:#ff8a80; }} }}
+:root[data-theme=dark] {{ --bg:#141416; --card:#1d1d20; --ink:#ececec; --mute:#a0a0a6; --line:#2c2c30;
+        --good:#5fd394; --goodbg:#16301f; --weak:#f2c46b; --weakbg:#33290f; --bad:#ff8a80; }}
 * {{ box-sizing:border-box; min-width:0 }}
-body {{ margin:0; font:15px/1.45 -apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--ink) }}
-main {{ max-width:960px; margin:0 auto; padding:24px 16px 48px }}
-h1 {{ font-size:22px; margin:0 0 4px }} h2 {{ font-size:17px; margin:32px 0 8px }}
+body {{ margin:0; font:16px/1.5 -apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--ink) }}
+main {{ max-width:860px; margin:0 auto; padding:24px 16px 48px }}
+h1 {{ font-size:24px; margin:0 0 4px }} h2 {{ font-size:18px; margin:32px 0 8px }}
 .lead {{ color:var(--mute); margin:0 0 16px }}
+details.how {{ background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px 16px; margin:0 0 20px }}
+details.how summary {{ font-weight:600; cursor:pointer }}
+details.how li {{ margin:6px 0 }}
+.match {{ background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px; margin:0 0 12px }}
+.head {{ display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; align-items:flex-start }}
+.when {{ font-size:13px; color:var(--mute) }} .teams {{ font-weight:700; font-size:17px }}
+.odds {{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin:12px 0 8px }}
+.o {{ border:1px solid var(--line); border-radius:10px; padding:8px 10px }}
+.o b {{ display:block; font-size:18px }} .o.hl {{ background:var(--goodbg); border-color:var(--good) }}
+.lbl {{ display:block; font-size:12px; color:var(--mute); white-space:nowrap; overflow:hidden; text-overflow:ellipsis }}
+.sub {{ display:block; font-size:13px; color:var(--mute) }}
+.why {{ margin:0; font-size:15px }}
+.tag {{ display:inline-block; padding:4px 10px; border-radius:999px; font-weight:600; font-size:14px }}
+.tag.stark {{ background:var(--goodbg); color:var(--good) }} .tag.svag {{ background:var(--weakbg); color:var(--weak) }}
+.tag.muted {{ color:var(--mute); border:1px solid var(--line) }}
 .card {{ background:var(--card); border:1px solid var(--line); border-radius:12px; overflow-x:auto }}
 table {{ width:100%; border-collapse:collapse }}
-th,td {{ padding:10px 12px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top }}
-th {{ font-size:12px; text-transform:uppercase; letter-spacing:.04em; color:var(--mute); font-weight:600 }}
-tr:last-child td {{ border-bottom:0 }}
-.num {{ text-align:right; white-space:nowrap }} th.num {{ text-align:right }}
-.sub {{ display:block; font-size:12px; color:var(--mute) }}
-.hl {{ background:var(--goodbg) }} .hl b {{ color:var(--good) }}
-.when {{ white-space:nowrap; color:var(--mute) }} .teams {{ font-weight:600 }}
-.tag {{ display:inline-block; padding:2px 8px; border-radius:999px; font-weight:600; font-size:13px }}
-.tag.good {{ background:var(--goodbg); color:var(--good) }} .tag.muted {{ color:var(--mute) }}
-.pos {{ color:var(--good) }} .neg {{ color:var(--bad) }} .empty {{ color:var(--mute); text-align:center }}
-.note {{ font-size:13px; color:var(--mute); margin-top:24px }}
+th,td {{ padding:10px 12px; border-bottom:1px solid var(--line); text-align:left }}
+th {{ font-size:13px; color:var(--mute); font-weight:600 }} tr:last-child td {{ border-bottom:0 }}
+.num {{ text-align:right; white-space:nowrap }}
+.pos {{ color:var(--good) }} .neg {{ color:var(--bad) }} .empty {{ color:var(--mute) }}
+.note {{ font-size:14px; color:var(--mute); margin-top:24px }}
 </style></head><body><main>
-<h1>Champions League – värdespel på ATG</h1>
-<p class="lead">Uppdaterad {generated}. Ett spel föreslås när ATG betalar minst {edge} % mer än
-Pinnacles rättvisa odds. Under varje odds: Pinnacles % · modellens %.</p>
-<div class="card"><table>
-<thead><tr><th>Avspark</th><th>Match</th><th class="num">1</th><th class="num">X</th><th class="num">2</th><th>Förslag</th></tr></thead>
-<tbody>{rows}</tbody></table></div>
+<h1>Champions League: spel med värde på ATG</h1>
+<p class="lead">Uppdaterad {generated}. Uppdateras varje morgon och ca 1 h före avspark på matchdagar.</p>
+<details class="how" open><summary>Så funkar det</summary><ul>
+<li><b>Chans</b> är hur ofta utfallet borde inträffa, enligt Pinnacle: det spelbolag som brukar sätta de mest träffsäkra oddsen.</li>
+<li><b>Värde</b> finns när ATG betalar mer än chansen är värd. Exempel: om något händer 1 gång av 3 (33 %) är oddset 3,00 rättvist. Betalar ATG 3,30 är det ett bra spel.</li>
+<li>Därför kan sidan föreslå ett lag som <b>inte</b> är favorit. Det spelet förlorar ofta, men över många spel ska det gå plus.</li>
+<li><b>Stark signal</b>: ATG betalar minst 5 % för mycket och vår egen modell håller med. <b>Svag signal</b>: minst {edge} % för mycket, eller så tvekar modellen. <b>Inget spel</b>: ATG betalar inte tillräckligt på något utfall.</li>
+<li>Historiken längst ner visar hur förslagen har gått på riktigt.</li>
+</ul></details>
+{rows}
 <h2>Historik</h2>
 <p class="lead">{summary}</p>
 <div class="card"><table>
-<thead><tr><th>Datum</th><th>Match</th><th>Spel</th><th>Resultat</th><th>+/- (1 kr)</th></tr></thead>
+<thead><tr><th>Datum</th><th>Match</th><th>Spel</th><th>Resultat</th><th class="num">+/-</th></tr></thead>
 <tbody>{hrows}</tbody></table></div>
 <p class="note">Förslagen bygger på sannolikheter, inte garantier. Även bra spel förlorar ofta.
 Spela bara för pengar du har råd att förlora. Stöd och hjälp: stodlinjen.se.</p>
