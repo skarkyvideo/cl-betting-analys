@@ -54,3 +54,65 @@ ALIASES = {
 
 def canon(name):
     return ALIASES.get(name, name)
+
+
+# ---- Automatisk koppling för Europa League / Conference League-lag ----
+import difflib  # noqa: E402
+import unicodedata  # noqa: E402
+
+COUNTRY_LEAGUE = {
+    "ENG": "E0", "ESP": "SP1", "GER": "D1", "ITA": "I1", "FRA": "F1", "NED": "N1",
+    "POR": "P1", "BEL": "B1", "TUR": "T1", "SCO": "SC0", "GRE": "G1", "AUT": "AUT",
+    "DEN": "DNK", "NOR": "NOR", "SUI": "SWZ", "SWE": "SWE", "POL": "POL", "ROU": "ROU",
+    "RUS": "RUS",
+}
+_STOP = {"fc", "cf", "sc", "sk", "ac", "as", "afc", "bk", "if", "ff", "fk", "sv", "vfl", "vfb",
+         "rc", "sd", "ud", "cd", "rcd", "ssc", "ss", "us", "ogc", "kaa", "krc", "kv", "rsc",
+         "club", "de", "real", "1.", "1909", "1899", "1846", "04", "29", "05", "1907"}
+_MANUAL = {  # där fuzzy-matchningen inte räcker
+    "Fenerbahçe SK": "Fenerbahce", "İstanbul Başakşehir FK": "Buyuksehyr",
+    "Real Betis Balompié": "Betis", "Olympique Lyonnais": "Lyon", "OGC Nice": "Nice",
+    "Stade Rennais FC 1901": "Rennes", "AS Roma": "Roma", "ACF Fiorentina": "Fiorentina",
+    "SS Lazio": "Lazio", "West Ham United FC": "West Ham", "Wolverhampton Wanderers FC": "Wolves",
+    "Brighton & Hove Albion FC": "Brighton", "Nottingham Forest FC": "Nott'm Forest",
+    "Rapid Wien": "SK Rapid", "SK Rapid Wien": "SK Rapid", "FK Austria Wien": "Austria Vienna",
+    "FC Midtjylland": "Midtjylland", "Royal Sporting Club Anderlecht": "Anderlecht",
+    "RSC Anderlecht": "Anderlecht", "KAA Gent": "Gent", "KRC Genk": "Genk",
+    "AZ Alkmaar": "AZ Alkmaar", "FC Twente": "Twente", "Hearts": "Hearts",
+    "Heart of Midlothian FC": "Hearts", "Hibernian FC": "Hibernian", "Aberdeen FC": "Aberdeen",
+    "Panathinaikos FC": "Panathinaikos", "PAOK FC": "PAOK", "AEK Athens FC": "AEK",
+    "AEK Athen": "AEK", "Rosenborg BK": "Rosenborg", "Molde FK": "Molde",
+    "Djurgårdens IF": "Djurgarden", "IF Elfsborg": "Elfsborg", "BK Häcken": "Hacken",
+    "Hammarby IF": "Hammarby", "AIK": "AIK", "Legia Warszawa": "Legia",
+    "FCSB": "FCSB", "FC Basel 1893": "Basel", "Servette FC": "Servette",
+    "Sporting Braga": "Sp Braga", "SC Braga": "Sp Braga", "Stade Rennais": "Rennes",
+    "Union Saint-Gilloise": "St. Gilloise", "West Ham United": "West Ham",
+    "İstanbul Başakşehir": "Buyuksehyr", "Cercle Brugge": "Cercle Brugge",
+    "Lazio Roma": "Lazio",
+}
+
+
+def _norm(name):
+    s = unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode().lower()
+    return " ".join(w for w in s.replace("-", " ").split() if w not in _STOP)
+
+
+def auto_canon(name, country, teams_by_league):
+    """Returnerar namnet i ligadatan om laget hittas där, annars canon(name)."""
+    if name in ALIASES:
+        return ALIASES[name]
+    if name in _MANUAL:
+        return _MANUAL[name]
+    lg = COUNTRY_LEAGUE.get(country)
+    cands = teams_by_league.get(lg, [])
+    if not cands:
+        return name
+    n = _norm(name)
+    normed = {_norm(c): c for c in cands}
+    if n in normed:
+        return normed[n]
+    for k, c in normed.items():  # ett ord som matchar exakt (t.ex. "lazio")
+        if k and (k == n or k in n.split() or n in k.split()):
+            return c
+    m = difflib.get_close_matches(n, list(normed), n=1, cutoff=0.75)
+    return normed[m[0]] if m else name

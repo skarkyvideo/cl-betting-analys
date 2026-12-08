@@ -3,8 +3,9 @@
 1. Elo-styrka för varje lag, uppdaterad efter varje liga- och CL-match.
    Ligorna har olika startnivå (Premier League starkast osv.); CL-matcherna
    flyttar sedan styrka mellan ligorna.
-2. Skillnaden i Elo (inkl. hemmafördel) görs om till 1/X/2 med en
-   "ordnad logit" vars två parametrar anpassas på historiska CL-matcher.
+2. Varje lag har också en "målnivå" (hur många mål det brukar bli i deras matcher).
+3. Elo-skillnad -> förväntad målskillnad, målnivå -> förväntat antal mål.
+   En Poisson-målmodell ger sedan 1/X/2. Färre förväntade mål = större chans till oavgjort.
 """
 import math
 import os
@@ -24,8 +25,10 @@ LEAGUE_INIT = {
 CL_ONLY_INIT = 1450        # lag vars liga saknas i datan (t.ex. Tjeckien, Ukraina)
 PROMOTED_PENALTY = 75      # lag som dyker upp senare har oftast gått upp en division
 
+EURO = {"CL", "EL", "ECL"}
+
 DEFAULT = dict(k=12.0, k_cl=45.0, k_league=0.0, home=75.0, home_cl=80.0, spread=1.4,
-               lr_mkt=0.2, k_sot=10.0, lr_home=1.0)  # valda med src/backtest.py
+               lr_mkt=0.2, k_sot=10.0, lr_home=1.0, k_el_mult=1.0, lr_tempo=0.03, compress=0.0)  # valda med src/backtest.py
 
 
 def countries(con):
@@ -51,6 +54,12 @@ def load(con):
     rows += [(d, "CL", h, a, hg, ag, s) for d, h, a, hg, ag, s in con.execute(
         "SELECT date, home, away, home_goals, away_goals, season FROM matches "
         "WHERE home_goals IS NOT NULL")]
+    # Europa League / Conference League: används för att lära Elo, men testas inte på
+    try:
+        rows += [(d, comp, h, a, hg, ag, None) for d, comp, h, a, hg, ag in con.execute(
+            "SELECT date, comp, home, away, home_goals, away_goals FROM euro_matches")]
+    except sqlite3.OperationalError:
+        pass
     rows.sort(key=lambda r: (r[0], r[1] != "CL"))
     return rows
 
@@ -70,35 +79,56 @@ def run_elo(rows, p=DEFAULT, team_country=None, record=None):
     r, league_of = {}, {}
     off = {lg: 1500 + (v - 1500) * p["spread"] for lg, v in LEAGUE_INIT.items()}
     cl = []
+
+    def scale(lg):
+        # I svagare ligor är skillnaderna mellan topp och botten större i Elo-enheter,
+        # vilket överskattar ligornas topplag i Europa. "compress" krymper dem.
+        base_lg = LEAGUE_INIT.get(lg)
+        if base_lg is None or not p.get("compress"):
+            return 1.0
+        return 1 - p["compress"] * (1700 - base_lg) / 300
+
+    def eff(t):
+        lg = league_of[t]
+        return off[lg] + r[t] * (scale(lg) if lg in LEAGUE_INIT else 1.0)
+
     home = {}  # hemmafördel per liga, justeras löpande (den har minskat de senaste åren)
+    tempo, base = {}, {}  # målnivå: per lag (avvikelse) och per liga/CL (snitt mål per match)
     for d, lg, h, a, hg, ag, season in rows:  # för ligamatcher är 'season' marknadens förväntan
         for t in (h, a):
             if t not in league_of:
-                if lg == "CL":
+                if lg in EURO:
                     league_of[t] = "C:" + team_country.get(t, t)
                     off.setdefault(league_of[t], CL_ONLY_INIT)
                     r[t] = 0.0
                 else:
                     league_of[t] = lg
                     r[t] = -PROMOTED_PENALTY if d > "2021-10-01" else 0.0
-            elif lg != "CL" and league_of[t] != lg and league_of[t].startswith("C:"):
+            elif lg not in EURO and league_of[t] != lg and league_of[t].startswith("C:"):
                 league_of[t] = lg   # laget hittades först i CL, nu vet vi ligan
-        eh = r[h] + off[league_of[h]]
-        ea = r[a] + off[league_of[a]]
-        home_adv = p["home_cl"] if lg == "CL" else home.setdefault(lg, p["home"])
+        eh = eff(h)
+        ea = eff(a)
+        home_adv = p["home_cl"] if lg in EURO else home.setdefault(lg, p["home"])
         diff = eh + home_adv - ea
+        b = base.setdefault(lg, 2.8)
+        total = max(b + tempo.get(h, 0.0) + tempo.get(a, 0.0), 1.0)
         if lg == "CL":
-            cl.append((d, season, h, a, hg, ag, diff))
+            cl.append((d, season, h, a, hg, ag, diff, total))
         elif record is not None:
-            record.append((d, lg, h, a, hg, ag, diff))
+            record.append((d, lg, h, a, hg, ag, diff, total))
+        err = (hg + ag) - total
+        lr_t = p.get("lr_tempo", 0.03)
+        tempo[h] = tempo.get(h, 0.0) + lr_t * err / 2
+        tempo[a] = tempo.get(a, 0.0) + lr_t * err / 2
+        base[lg] = b + 0.005 * err
         exp = 1 / (1 + 10 ** (-diff / 400))
         score = 1.0 if hg > ag else 0.0 if hg < ag else 0.5
         m = gd_mult(hg - ag) * (score - exp)
-        if lg != "CL":
+        if lg not in EURO:
             mk0 = season[0]
             # Lär hemmafördelen av marknaden om odds finns, annars av resultatet
             home[lg] += p.get("lr_home", 0) * ((mk0 - diff) / 400 if mk0 is not None else (score - exp))
-        mkt, sot = season if lg != "CL" else (None, None)
+        mkt, sot = season if lg not in EURO else (None, None)
         if sot is not None and p.get("k_sot", 0) > 0:
             # Andel skott på mål: ett mindre slumpartat mått på vem som var bäst.
             r[h] += p["k_sot"] * (sot - exp)
@@ -109,7 +139,14 @@ def run_elo(rows, p=DEFAULT, team_country=None, record=None):
             err = mkt - diff
             r[h] += p["lr_mkt"] * err / 2
             r[a] -= p["lr_mkt"] * err / 2
-        if lg == "CL":
+        if lg in EURO:
+            kc = p["k_cl"] * (1 if lg == "CL" else p.get("k_el_mult", 0.8))
+            r[h] += kc * m
+            r[a] -= kc * m
+            if league_of[h] != league_of[a]:
+                off[league_of[h]] += p["k_league"] * m
+                off[league_of[a]] -= p["k_league"] * m
+        elif False:
             r[h] += p["k_cl"] * m
             r[a] -= p["k_cl"] * m
             if league_of[h] != league_of[a]:
@@ -118,7 +155,7 @@ def run_elo(rows, p=DEFAULT, team_country=None, record=None):
         else:
             r[h] += p["k"] * m
             r[a] -= p["k"] * m
-    return {t: r[t] + off[league_of[t]] for t in r}, cl
+    return {t: eff(t) for t in r}, cl, (tempo, base.get("CL", 2.8))
 
 
 def sigmoid(x):
@@ -130,6 +167,39 @@ def probs(diff, beta, cut):
     ph = sigmoid(beta * x - cut)
     pa = sigmoid(-beta * x - cut)
     return ph, 1 - ph - pa, pa
+
+
+def poisson_probs(diff, total, s, rho):
+    """1/X/2 från förväntade mål. Elo-diff -> målskillnad (s mål per 400 Elo),
+    lagens målnivå -> totalt antal mål. rho > 0 ger fler 0-0/1-1 (Dixon-Coles)."""
+    sup = s * diff / 400
+    lh = max((total + sup) / 2, 0.05)
+    la = max((total - sup) / 2, 0.05)
+    ph = [math.exp(-lh)]
+    pa = [math.exp(-la)]
+    for k in range(1, 11):
+        ph.append(ph[-1] * lh / k)
+        pa.append(pa[-1] * la / k)
+    w = d = l = 0.0
+    for i in range(11):
+        for j in range(11):
+            q = ph[i] * pa[j]
+            if i == 0 and j == 0:
+                q *= 1 - lh * la * rho
+            elif i == 0 and j == 1:
+                q *= 1 + lh * rho
+            elif i == 1 and j == 0:
+                q *= 1 + la * rho
+            elif i == 1 and j == 1:
+                q *= 1 - rho
+            if i > j:
+                w += q
+            elif i == j:
+                d += q
+            else:
+                l += q
+    t = w + d + l
+    return w / t, d / t, l / t
 
 
 def outcome(hg, ag):
@@ -160,14 +230,26 @@ def fit_logit(samples):
     return best[1], best[2]
 
 
+def fit_poisson(samples):
+    """Väljer s (mål per 400 Elo) och rho på historiska CL-matcher."""
+    best = None
+    for s in [x / 10 for x in range(12, 31)]:
+        for rho in [x / 100 for x in range(-10, 16, 5)]:
+            ll = -sum(math.log(max(poisson_probs(d, t, s, rho)[o], 1e-9))
+                      for (d, t), o in samples) / len(samples)
+            if best is None or ll < best[0]:
+                best = (ll, s, rho)
+    return best[1], best[2]
+
+
 class Model:
     def __init__(self, con=None, params=DEFAULT, train_seasons=None):
         con = con or sqlite3.connect(DB)
         self.params = params
-        self.ratings, self.cl = run_elo(load(con), params, countries(con))
-        train = [(diff, outcome(hg, ag)) for d, s, h, a, hg, ag, diff in self.cl
+        self.ratings, self.cl, (self.tempo, self.cl_base) = run_elo(load(con), params, countries(con))
+        train = [((diff, tot), outcome(hg, ag)) for d, s, h, a, hg, ag, diff, tot in self.cl
                  if s != "2021-22" and (train_seasons is None or s in train_seasons)]
-        self.beta, self.cut = fit_logit(train)
+        self.s, self.rho = fit_poisson(train)
 
     def rating(self, team):
         return self.ratings.get(canon(team))
@@ -177,12 +259,13 @@ class Model:
         if rh is None or ra is None:
             return None
         diff = rh - ra + (0 if neutral else self.params["home_cl"])
-        return probs(diff, self.beta, self.cut)
+        total = max(self.cl_base + self.tempo.get(canon(home), 0) + self.tempo.get(canon(away), 0), 1.0)
+        return poisson_probs(diff, total, self.s, self.rho)
 
 
 if __name__ == "__main__":
     m = Model()
-    print(f"beta={m.beta:.2f} cut={m.cut:.3f}")
+    print(f"s={m.s:.2f} rho={m.rho:.2f}")
     top = sorted(m.ratings.items(), key=lambda x: -x[1])[:20]
     for t, v in top:
         print(f"{v:7.0f}  {t}")
