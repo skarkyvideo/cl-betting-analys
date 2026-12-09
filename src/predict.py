@@ -702,6 +702,16 @@ footer{border-top:1px solid var(--line);margin-top:36px;padding:18px 0 32px;font
     });
   }
 
+  // Android: försök öppna ATG-appen, annars samma sida på atg.se
+  if (/Android/i.test(navigator.userAgent)) {
+    for (const a of document.querySelectorAll('a.atg')) {
+      const web = a.getAttribute('href');
+      a.href = 'intent://www.atg.se/sport#Intent;scheme=https;package=se.atg.atg;S.browser_fallback_url=' +
+        encodeURIComponent(web) + ';end';
+      a.removeAttribute('target');
+    }
+  }
+
   for (const tb of document.querySelectorAll('table.stack')) {
     const hs = [...tb.querySelectorAll('thead th')].map(h => h.textContent);
     for (const tr of tb.querySelectorAll('tbody tr')) [...tr.cells].forEach((td, i) => td.dataset.l = hs[i] || '');
