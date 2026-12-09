@@ -9,6 +9,9 @@ on:
     - cron: "45 16 * * 2,3,4"  # 17:45 svensk tid
     - cron: "0 19 * * 2,3,4"   # 20:00 svensk tid
     - cron: "30 22 * * 2,3,4"  # 23:30 svensk tid
+    # Eredivisie och belgiska ligan (mest fre-sön): förmiddag och eftermiddag
+    - cron: "30 10 * * 5,6,0"  # 11:30 svensk tid
+    - cron: "0 15 * * 5,6,0"   # 16:00 svensk tid
 permissions:
   contents: write
 jobs:

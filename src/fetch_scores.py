@@ -10,7 +10,7 @@ from datetime import datetime, timedelta, timezone
 
 sys.path.insert(0, os.path.dirname(__file__))
 from build_db import DB  # noqa: E402
-from fetch_odds import API, SPORTS  # noqa: E402
+from fetch_odds import LEAGUE_COUNTRY, API, SPORTS  # noqa: E402
 
 
 def main():
@@ -24,6 +24,9 @@ def main():
     now = datetime.now(timezone.utc)
     since = (now - timedelta(days=2)).strftime("%Y-%m-%dT%H:%M:%SZ")
     for comp, sport in SPORTS.items():
+        # Ligaresultat behövs bara för facit: hämtas i morgonkörningen (sparar krediter)
+        if comp in LEAGUE_COUNTRY and now.hour >= 9 and os.environ.get("GITHUB_EVENT_NAME") != "workflow_dispatch":
+            continue
         try:
             n_open = con.execute(
                 "SELECT COUNT(*) FROM events e LEFT JOIN results r USING (event_id) "

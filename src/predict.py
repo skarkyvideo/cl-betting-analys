@@ -30,7 +30,9 @@ STRONG_EDGE = 0.05    # stark signal: minst 5 % och modellen håller med
 KELLY = 0.25          # försiktig bråkdels-Kelly
 MAX_STAKE = 0.03      # aldrig mer än 3 % av spelkassan på ett spel
 MIN_STAKE_KR = 10     # minsta insats i kronor (räknas i webbläsaren)
-COMP_NAME = {"CL": "Champions League", "EL": "Europa League", "ECL": "Conference League"}
+COMP_NAME = {"CL": "Champions League", "EL": "Europa League", "ECL": "Conference League",
+             "NL": "Eredivisie", "BE": "Belgiska ligan"}
+COMP_LEAGUE = {"NL": "N1", "BE": "B1"}  # ligakod hos football-data.co.uk
 SITE = os.path.join(ROOT, "site", "index.html")
 TZ = timezone(timedelta(hours=1))
 
@@ -117,9 +119,9 @@ def setup(con):
 
 def model_p(model, ev, market, sel, point):
     if market == "h2h":
-        p = model.predict(ev["home"], ev["away"])
+        p = model.predict(ev["home"], ev["away"], league=COMP_LEAGUE.get(ev["comp"]))
         return p and p["1X2".index(sel)]
-    mp = model.market_probs(ev["home"], ev["away"])
+    mp = model.market_probs(ev["home"], ev["away"], league=COMP_LEAGUE.get(ev["comp"]))
     if not mp:
         return None
     if market == "btts":
@@ -279,8 +281,8 @@ def explain(m, best):
 
 
 SV_DAYS = ["mån", "tis", "ons", "tor", "fre", "lör", "sön"]
-COMP_CLASS = {"CL": "cl", "EL": "el", "ECL": "ecl"}
-COMP_SHORT = {"CL": "CL", "EL": "EL", "ECL": "ECL"}
+COMP_CLASS = {"CL": "cl", "EL": "el", "ECL": "ecl", "NL": "nl", "BE": "be"}
+COMP_SHORT = {"CL": "CL", "EL": "EL", "ECL": "ECL", "NL": "NED", "BE": "BEL"}
 
 
 def esc(x):
@@ -391,7 +393,7 @@ TEMPLATE = r"""<!DOCTYPE html>
 <html lang="sv"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Värdespel på ATG</title>
-<meta name="claude:search" content="Kommande Champions League-, Europa League- och Conference League-matcher med ATG-odds, chans i procent och förslag på värdespel i 1X2, över/under och båda lagen gör mål, med insats, möjlig vinst och en enkel förklaring per match. Mörkgrön planbanner med nyckeltal, matcher som biljetter med oddsknappar och ett facit över tidigare spel. Liknar en oddsjämförelse eller tipsguide.">
+<meta name="claude:search" content="Kommande Champions League-, Europa League-, Conference League-, Eredivisie- och belgiska ligamatcher med ATG-odds, chans i procent och förslag på värdespel i 1X2, över/under och båda lagen gör mål, med insats, möjlig vinst och en enkel förklaring per match. Mörkgrön planbanner med nyckeltal, matcher som biljetter med oddsknappar och ett facit över tidigare spel. Liknar en oddsjämförelse eller tipsguide.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -406,7 +408,7 @@ TEMPLATE = r"""<!DOCTYPE html>
  --pitch:#0e3d2c;--pitch2:#0a2e21;--chalk:#e9f5ee;
  --good:light-dark(#0f8a4f,#4fd28c);--goodbg:light-dark(#e2f5ea,#123222);
  --weak:light-dark(#9a6400,#f0c060);--weakbg:light-dark(#fbf1dc,#2f2610);
- --bad:light-dark(#b3261e,#ff8a80);--cl:#1f3a93;--el:#e06a00;--ecl:#0b9a6d}
+ --bad:light-dark(#b3261e,#ff8a80);--cl:#1f3a93;--el:#e06a00;--ecl:#0b9a6d;--nl:#c63b2b;--be:#5b3fa6}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
@@ -441,7 +443,7 @@ main.wrap{padding-top:18px;padding-bottom:48px}
 .list{display:grid;gap:12px}
 .ticket{display:grid;grid-template-columns:92px minmax(0,1fr);background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 1px 0 rgba(0,0,0,.03)}
 .stub{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:12px 6px;background:var(--cl);color:#fff;text-align:center}
-.ticket.el .stub{background:var(--el)}.ticket.ecl .stub{background:var(--ecl)}
+.ticket.el .stub{background:var(--el)}.ticket.ecl .stub{background:var(--ecl)}.ticket.nl .stub{background:var(--nl)}.ticket.be .stub{background:var(--be)}
 .stub::after{content:"";position:absolute;right:-1px;top:8px;bottom:8px;border-right:2px dashed var(--card)}
 .stub .day{font-size:12px;opacity:.85;text-transform:capitalize}
 .stub .time{font:700 26px/1 "Barlow Condensed",sans-serif}
@@ -514,7 +516,7 @@ footer{border-top:1px solid var(--line);margin-top:36px;padding:18px 0 32px;font
 .frow .fm{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .frow .fv{color:#7f9a8d}
 .frow .fc{font-size:13px;font-weight:700;text-align:center;border-radius:4px;padding:1px 0;color:#fff}
-.frow .fc.cl{background:var(--cl)}.frow .fc.el{background:var(--el)}.frow .fc.ecl{background:var(--ecl)}
+.frow .fc.cl{background:var(--cl)}.frow .fc.el{background:var(--el)}.frow .fc.ecl{background:var(--ecl)}.frow .fc.nl{background:var(--nl)}.frow .fc.be{background:var(--be)}
 .frow .fs{color:#93a59c;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .frow.stark .fs{color:#7cf0b0;font-weight:700}.frow.svag .fs{color:#f0c060}
 .frow.live .fs{color:#ff8a80}
@@ -545,7 +547,7 @@ footer{border-top:1px solid var(--line);margin-top:36px;padding:18px 0 32px;font
 <path d="M170 160a60 60 0 0 1 0 80M1030 160a60 60 0 0 0 0 80"/></svg>
 <div class="wrap">
 <h1>Spel med värde på ATG</h1>
-<p>Champions League, Europa League och Conference League. Vi jämför ATG:s odds med marknadens skarpaste och visar bara spel där ATG betalar för mycket. Uppdaterad %%GENERATED%%.</p>
+<p>Champions League, Europa League, Conference League, Eredivisie och belgiska ligan. Vi jämför ATG:s odds med marknadens skarpaste och visar bara spel där ATG betalar för mycket. Uppdaterad %%GENERATED%%.</p>
 <div class="board">
 <div class="tile"><b>%%N_UP%%</b><span>kommande matcher</span></div>
 <div class="tile hot"><b>%%N_VALUE%%</b><span>med värde</span></div>

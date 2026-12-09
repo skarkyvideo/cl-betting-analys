@@ -61,6 +61,8 @@ def load(con):
                 "SELECT e.kickoff, e.comp, e.home, e.away, r.home_goals, r.away_goals "
                 "FROM results r JOIN events e USING (event_id) WHERE r.home_goals IS NOT NULL"):
             d, h, a = ko[:10], canon(h), canon(a)
+            if comp not in EURO:
+                continue  # ligamatcher kommer från football-data.co.uk (med odds)
             if (d, h, a) not in seen:
                 rows.append((d, comp, h, a, hg, ag, "live" if comp == "CL" else None))
     except sqlite3.OperationalError:
@@ -80,7 +82,7 @@ def gd_mult(gd):
     return 1.0 if gd <= 1 else 1.5 if gd == 2 else (11 + gd) / 8
 
 
-def run_elo(rows, p=DEFAULT, team_country=None, record=None):
+def run_elo(rows, p=DEFAULT, team_country=None, record=None, extra=None):
     """Går igenom matcherna. Lagets styrka = egen rating (inom ligan) + ligans nivå.
     Ligamatcher flyttar bara egen rating. CL-matcher flyttar både lagen och,
     lite grand, hela ligans nivå, så att t.ex. starka resultat för portugisiska
@@ -168,6 +170,8 @@ def run_elo(rows, p=DEFAULT, team_country=None, record=None):
         else:
             r[h] += p["k"] * m
             r[a] -= p["k"] * m
+    if extra is not None:
+        extra["home"], extra["base"] = home, base
     return {t: eff(t) for t in r}, cl, (tempo, base.get("CL", 2.8))
 
 
@@ -274,7 +278,9 @@ class Model:
     def __init__(self, con=None, params=DEFAULT, train_seasons=None):
         con = con or sqlite3.connect(DB)
         self.params = params
-        self.ratings, self.cl, (self.tempo, self.cl_base) = run_elo(load(con), params, countries(con))
+        self.extra = {}
+        self.ratings, self.cl, (self.tempo, self.cl_base) = run_elo(load(con), params, countries(con),
+                                                                    extra=self.extra)
         train = [((diff, tot), outcome(hg, ag)) for d, s, h, a, hg, ag, diff, tot in self.cl
                  if s >= "2013-14" and (train_seasons is None or s in train_seasons)]
         self.s, self.rho = fit_poisson(train)
@@ -282,19 +288,29 @@ class Model:
     def rating(self, team):
         return self.ratings.get(canon(team))
 
-    def goals(self, home, away, neutral=False):
+    def _ctx(self, league, neutral):
+        """Hemmafördel och målnivå: CL-värden, eller ligans egna för ligamatcher (t.ex. "N1")."""
+        if league and league not in EURO:
+            h = self.extra.get("home", {}).get(league, self.params["home"])
+            b = self.extra.get("base", {}).get(league, self.cl_base)
+        else:
+            h, b = self.params["home_cl"], self.cl_base
+        return (0 if neutral else h), b
+
+    def goals(self, home, away, neutral=False, league=None):
         """Förväntade mål (hemma, borta) för en match."""
         rh, ra = self.rating(home), self.rating(away)
         if rh is None or ra is None:
             return None
-        diff = rh - ra + (0 if neutral else self.params["home_cl"])
-        total = max(self.cl_base + self.tempo.get(canon(home), 0) + self.tempo.get(canon(away), 0), 1.0)
+        hadv, b = self._ctx(league, neutral)
+        diff = rh - ra + hadv
+        total = max(b + self.tempo.get(canon(home), 0) + self.tempo.get(canon(away), 0), 1.0)
         sup = self.s * diff / 400
         return max((total + sup) / 2, 0.05), max((total - sup) / 2, 0.05)
 
-    def market_probs(self, home, away):
+    def market_probs(self, home, away, league=None):
         """Modellens chans för över/under-gränser och båda lagen gör mål."""
-        g = self.goals(home, away)
+        g = self.goals(home, away, league=league)
         if not g:
             return None
         m = score_matrix(g[0], g[1], self.rho)
@@ -304,12 +320,13 @@ class Model:
             out[("over", line)] = sum(m[i][j] for i in range(n) for j in range(n) if i + j > line)
         return out
 
-    def predict(self, home, away, neutral=False):
+    def predict(self, home, away, neutral=False, league=None):
         rh, ra = self.rating(home), self.rating(away)
         if rh is None or ra is None:
             return None
-        diff = rh - ra + (0 if neutral else self.params["home_cl"])
-        total = max(self.cl_base + self.tempo.get(canon(home), 0) + self.tempo.get(canon(away), 0), 1.0)
+        hadv, b = self._ctx(league, neutral)
+        diff = rh - ra + hadv
+        total = max(b + self.tempo.get(canon(home), 0) + self.tempo.get(canon(away), 0), 1.0)
         return poisson_probs(diff, total, self.s, self.rho)
 
 

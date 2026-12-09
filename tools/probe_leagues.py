@@ -1,34 +1,16 @@
-"""Engångskoll: vilka ligor har både ATG och Pinnacle i The Odds API, och hur ofta ger ATG värde?"""
-import json, os, time, urllib.request
-KEY = os.environ["ODDS_API_KEY"]
-B = "https://api.the-odds-api.com/v4/sports"
-CAND = ["soccer_uefa_champs_league", "soccer_netherlands_eredivisie", "soccer_austria_bundesliga", "soccer_switzerland_superleague",
-        "soccer_denmark_superliga", "soccer_poland_ekstraklasa"]
-def get(url):
-    with urllib.request.urlopen(url, timeout=30) as r:
-        return json.load(r), r.headers.get("x-requests-remaining")
-sports, _ = get(f"{B}?apiKey={KEY}")
-active = {s["key"] for s in sports if s["key"].startswith("soccer")}
-print("Aktiva fotbollsligor:", len(active))
-for k in CAND:
-    time.sleep(3)
-    if k not in active:
-        print(f"{k}: inte aktiv just nu"); continue
-    ev, _ = get(f"{B}/{k}/events?apiKey={KEY}")
-    if not ev:
-        print(f"{k}: inga matcher"); continue
-    time.sleep(2)
-    data, left = get(f"{B}/{k}/odds?apiKey={KEY}&regions=se,eu&markets=h2h&bookmakers=atg_se,pinnacle&oddsFormat=decimal")
-    both, marg, sel, val = 0, [], 0, 0
-    for e in data:
-        bk = {b["key"]: {o["name"]: o["price"] for o in b["markets"][0]["outcomes"]} for b in e["bookmakers"] if b["markets"]}
-        if "atg_se" in bk and "pinnacle" in bk and set(bk["atg_se"]) == set(bk["pinnacle"]):
-            both += 1
-            a, p = bk["atg_se"], bk["pinnacle"]
-            marg.append(sum(1 / x for x in a.values()) - 1)
-            s = sum(1 / x for x in p.values())
-            for n in a:
-                sel += 1
-                val += (1 / p[n] / s) * a[n] - 1 >= 0.02
-    m = f"{sum(marg) / len(marg) * 100:.1f}%" if marg else "-"
-    print(f"{k}: matcher {len(ev)}, med ATG+Pinnacle {both}, ATG-marginal {m}, utfall med >=2% värde {val}/{sel}, krediter kvar {left}")
+"""Engångskoll: hur kopplas lagnamnen från The Odds API till ligadatan? (/events är gratis)"""
+import json, os, sqlite3, sys, urllib.request
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
+from build_db import DB  # noqa: E402
+from fetch_odds import API, SPORTS, team  # noqa: E402
+con = sqlite3.connect(DB)
+key = os.environ["ODDS_API_KEY"]
+for comp in ("NL", "BE"):
+    with urllib.request.urlopen(f"{API}{SPORTS[comp]}/events?apiKey={key}", timeout=30) as r:
+        evs = json.load(r)
+    names = sorted({n for e in evs for n in (e["home_team"], e["away_team"])})
+    lg = {"NL": "N1", "BE": "B1"}[comp]
+    known = {t for (t,) in con.execute("SELECT DISTINCT home FROM league_matches WHERE league=? AND date>='2025-07-01'", (lg,))}
+    for n in names:
+        c = team(con, comp, n)
+        print(f"{comp}: {n!r} -> {c!r} {'OK' if c in known else 'SAKNAS'}")

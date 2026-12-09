@@ -19,12 +19,17 @@ import urllib.request
 from datetime import datetime, timedelta, timezone
 
 sys.path.insert(0, os.path.dirname(__file__))
-from build_db import DB  # noqa: E402
-from teams import canon  # noqa: E402
+from build_db import DB, teams_by_league  # noqa: E402
+from teams import auto_canon, canon  # noqa: E402
 
 API = "https://api.the-odds-api.com/v4/sports/"
 SPORTS = {"CL": "soccer_uefa_champs_league", "EL": "soccer_uefa_europa_league",
-          "ECL": "soccer_uefa_europa_conference_league"}
+          "ECL": "soccer_uefa_europa_conference_league",
+          "NL": "soccer_netherlands_eredivisie", "BE": "soccer_belgium_first_div"}
+# Ligor: lagnamnen kopplas mot ligans lag hos football-data.co.uk
+LEAGUE_COUNTRY = {"NL": "NED", "BE": "BEL"}
+LEAGUE_WINDOW_H = 12  # ligor: bara matcher inom 12 h (helgkörningarna täcker dem)
+MIN_CREDITS_LEAGUES = 60  # spara krediter åt CL/EL/ECL om det börjar ta slut
 BOOKS = "atg_se,pinnacle"
 WINDOW_H = 30
 BTTS_H = 2.5
@@ -60,10 +65,16 @@ def setup(con):
                         (eid, bk, "h2h", sel, 0, price, f))
 
 
+def team(con, comp, name):
+    if comp in LEAGUE_COUNTRY:
+        return auto_canon(name, LEAGUE_COUNTRY[comp], teams_by_league(con))
+    return canon(name)
+
+
 def store(con, comp, events, now):
     for e in events:
         con.execute("INSERT OR REPLACE INTO events VALUES (?,?,?,?,?,?,?)", (
-            e["id"], comp, e["commence_time"], canon(e["home_team"]), canon(e["away_team"]),
+            e["id"], comp, e["commence_time"], team(con, comp, e["home_team"]), team(con, comp, e["away_team"]),
             e["home_team"], e["away_team"]))
         for b in e.get("bookmakers", []):
             for m in b["markets"]:
@@ -94,9 +105,13 @@ def main():
     for comp, sport in SPORTS.items():
         events, left, _ = get(f"{API}{sport}/events?apiKey={key}")
         soon = [e for e in events if now - timedelta(minutes=5) <=
-                datetime.fromisoformat(e["commence_time"].replace("Z", "+00:00")) <= now + timedelta(hours=WINDOW_H)]
+                datetime.fromisoformat(e["commence_time"].replace("Z", "+00:00")) <= now + timedelta(
+                    hours=LEAGUE_WINDOW_H if comp in LEAGUE_COUNTRY else WINDOW_H)]
         print(f"{comp}: {len(events)} kommande matcher, {len(soon)} inom {WINDOW_H} h")
         if not soon:
+            continue
+        if comp in LEAGUE_COUNTRY and left is not None and int(float(left)) < MIN_CREDITS_LEAGUES:
+            print(f"  hoppar över ({left} krediter kvar)")
             continue
         try:
             data, left, cost = get(f"{API}{sport}/odds?bookmakers={BOOKS}&markets=h2h,totals"
