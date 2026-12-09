@@ -1,190 +1,6 @@
 {
- "generated": "2026-12-09T18:38:20.953432+00:00",
+ "generated": "2026-12-09T22:16:54.147784+00:00",
  "matches": [
-  {
-   "id": "8742d72bd33f03a724809542a766f7d4",
-   "comp": "CL",
-   "kickoff": "2026-12-09T17:45:00Z",
-   "home": "Betis",
-   "away": "Como",
-   "atg": "https://www.atg.se/sport#event/1028943188",
-   "started": true,
-   "markets": [
-    {
-     "market": "h2h",
-     "point": 0.0,
-     "rows": [
-      {
-       "sel": "1",
-       "label": "Betis",
-       "odds": 3.15,
-       "fair_p": 0.3016259798796685,
-       "model_p": 0.39804772179493886,
-       "edge": -0.04987816337904427,
-       "model_edge": 0.25385032365405746,
-       "signal": null,
-       "stake": 0
-      },
-      {
-       "sel": "X",
-       "label": "Oavgjort",
-       "odds": 2.55,
-       "fair_p": 0.33573209774592083,
-       "model_p": 0.239994441010039,
-       "edge": -0.14388315074790192,
-       "model_edge": -0.38801417542440064,
-       "signal": null,
-       "stake": 0
-      },
-      {
-       "sel": "2",
-       "label": "Como",
-       "odds": 2.75,
-       "fair_p": 0.3626419223744106,
-       "model_p": 0.3619578371950221,
-       "edge": -0.0027347134703707976,
-       "model_edge": -0.004615947713689228,
-       "signal": null,
-       "stake": 0
-      }
-     ]
-    },
-    {
-     "market": "totals",
-     "point": 1.5,
-     "rows": [
-      {
-       "sel": "Over",
-       "label": "Över 1,5 mål",
-       "odds": 1.79,
-       "fair_p": 0.581463573204285,
-       "model_p": 0.7653551823751419,
-       "edge": 0.04081979603567021,
-       "model_edge": 0.369985776451504,
-       "signal": "svag",
-       "stake": 0.006458828486656678
-      },
-      {
-       "sel": "Under",
-       "label": "Under 1,5 mål",
-       "odds": 1.95,
-       "fair_p": 0.418536426795715,
-       "model_p": 0.23464481762485812,
-       "edge": -0.18385396774835572,
-       "model_edge": -0.5424426056315267,
-       "signal": null,
-       "stake": 0
-      }
-     ]
-    },
-    {
-     "market": "totals",
-     "point": 3.5,
-     "rows": [
-      {
-       "sel": "Over",
-       "label": "Över 3,5 mål",
-       "odds": 2.17,
-       "fair_p": 0.41885247603547004,
-       "model_p": 0.3111669303359637,
-       "edge": -0.09109012700302999,
-       "model_edge": -0.32476776117095874,
-       "signal": null,
-       "stake": 0
-      },
-      {
-       "sel": "Under",
-       "label": "Under 3,5 mål",
-       "odds": 1.71,
-       "fair_p": 0.58114752396453,
-       "model_p": 0.6888330696640363,
-       "edge": -0.006237734020653751,
-       "model_edge": 0.17790454912550202,
-       "signal": null,
-       "stake": 0
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "02ef18ded1d7ed2c53c83802f1b260a4",
-   "comp": "CL",
-   "kickoff": "2026-12-09T17:45:00Z",
-   "home": "Slovan Bratislava",
-   "away": "Shakhtar",
-   "atg": "https://www.atg.se/sport#event/1028943170",
-   "started": true,
-   "markets": [
-    {
-     "market": "h2h",
-     "point": 0.0,
-     "rows": [
-      {
-       "sel": "1",
-       "label": "Slovan Bratislava",
-       "odds": 20.0,
-       "fair_p": 0.03851438748906986,
-       "model_p": 0.2439720504729968,
-       "edge": -0.22971225021860286,
-       "model_edge": 3.879441009459936,
-       "signal": null,
-       "stake": 0
-      },
-      {
-       "sel": "X",
-       "label": "Oavgjort",
-       "odds": 6.25,
-       "fair_p": 0.14811397164006496,
-       "model_p": 0.21215366098956115,
-       "edge": -0.07428767724959406,
-       "model_edge": 0.3259603811847571,
-       "signal": null,
-       "stake": 0
-      },
-      {
-       "sel": "2",
-       "label": "Shakhtar",
-       "odds": 1.16,
-       "fair_p": 0.8133716408708652,
-       "model_p": 0.543874288537442,
-       "edge": -0.05648889658979639,
-       "model_edge": -0.3691058252965673,
-       "signal": null,
-       "stake": 0
-      }
-     ]
-    },
-    {
-     "market": "totals",
-     "point": 2.5,
-     "rows": [
-      {
-       "sel": "Over",
-       "label": "Över 2,5 mål",
-       "odds": 2.1,
-       "fair_p": 0.518041237113402,
-       "model_p": 0.6035204975113622,
-       "edge": 0.08788659793814424,
-       "model_edge": 0.2673930447738606,
-       "signal": "stark",
-       "stake": 0.01997422680412369
-      },
-      {
-       "sel": "Under",
-       "label": "Under 2,5 mål",
-       "odds": 1.7,
-       "fair_p": 0.48195876288659806,
-       "model_p": 0.39647950248863784,
-       "edge": -0.1806701030927833,
-       "model_edge": -0.32598484576931575,
-       "signal": null,
-       "stake": 0
-      }
-     ]
-    }
-   ]
-  },
   {
    "id": "90941f0ac4b961cf3e119d5dce65ccfa",
    "comp": "CL",
@@ -192,7 +8,7 @@
    "home": "Arsenal",
    "away": "Real Madrid",
    "atg": "https://www.atg.se/sport#event/1028943172",
-   "started": false,
+   "started": true,
    "markets": [
     {
      "market": "h2h",
@@ -298,7 +114,7 @@
    "home": "PSV Eindhoven",
    "away": "Ath Madrid",
    "atg": "https://www.atg.se/sport#event/1028943184",
-   "started": false,
+   "started": true,
    "markets": [
     {
      "market": "h2h",
@@ -376,7 +192,7 @@
    "home": "Lens",
    "away": "Bodo/Glimt",
    "atg": "https://www.atg.se/sport#event/1028943185",
-   "started": false,
+   "started": true,
    "markets": [
     {
      "market": "h2h",
@@ -454,7 +270,7 @@
    "home": "Dortmund",
    "away": "Inter",
    "atg": "https://www.atg.se/sport#event/1028943177",
-   "started": false,
+   "started": true,
    "markets": [
     {
      "market": "h2h",
@@ -532,7 +348,7 @@
    "home": "LASK",
    "away": "Fenerbahce",
    "atg": "https://www.atg.se/sport#event/1028943179",
-   "started": false,
+   "started": true,
    "markets": [
     {
      "market": "h2h",
@@ -610,7 +426,7 @@
    "home": "Stuttgart",
    "away": "Lille",
    "atg": "https://www.atg.se/sport#event/1028943191",
-   "started": false,
+   "started": true,
    "markets": [
     {
      "market": "h2h",
@@ -688,7 +504,7 @@
    "home": "Liverpool",
    "away": "Porto",
    "atg": "https://www.atg.se/sport#event/1028943174",
-   "started": false,
+   "started": true,
    "markets": [
     {
      "market": "h2h",
@@ -2192,5 +2008,9 @@
    ]
   }
  ],
- "history": []
+ "history": [],
+ "duel": {
+  "n": 0
+ },
+ "improve": {}
 }

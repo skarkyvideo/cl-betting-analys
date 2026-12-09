@@ -107,6 +107,9 @@ def setup(con):
       PRIMARY KEY (event_id, market, selection, point));
     CREATE TABLE IF NOT EXISTS results (
       event_id TEXT PRIMARY KEY, home_goals INTEGER, away_goals INTEGER);
+    CREATE TABLE IF NOT EXISTS preds (
+      event_id TEXT PRIMARY KEY, comp TEXT, kickoff TEXT,
+      m1 REAL, mx REAL, m2 REAL, p1 REAL, px REAL, p2 REAL, updated TEXT);
     """)
     # Flytta över förslag från första versionen (bara 1X2)
     try:
@@ -178,6 +181,12 @@ def build(con, now=None):
                 derived = True
             else:
                 continue
+            if mk == "h2h" and not started and not derived:
+                # modellens och Pinnacles chans före avspark, för poängtavlan
+                mps = [model_p(model, ev, mk, s_, pt) for s_ in sels]
+                if None not in mps:
+                    con.execute("INSERT OR REPLACE INTO preds VALUES (?,?,?,?,?,?,?,?,?,?)",
+                                (ev["id"], ev["comp"], ev["kickoff"], *mps, *fp, now.isoformat()))
             rows = []
             for i, s_ in enumerate(sels):
                 o = books[BOOK][s_]
@@ -229,7 +238,48 @@ def build(con, now=None):
         history.append({"kickoff": ko, "comp": comp, "home": h, "away": a,
                         "label": sel_label({"home": h, "away": a}, mk, s_, pt), "odds": o, "signal": sig,
                         "score": f"{hg}-{ag}", "won": won, "profit": (o - 1) if won else -1.0, "clv": clv})
-    return {"generated": now.isoformat(), "matches": matches, "history": history}
+    return {"generated": now.isoformat(), "matches": matches, "history": history, "duel": duel(con),
+            "improve": improve_status()}
+
+
+BLEND = 0.15  # hur mycket av modellen som blandas in i Pinnacles chans i testet
+
+
+def duel(con):
+    """Poängtavla: vem gav högst chans till det som faktiskt hände, modellen eller Pinnacle?"""
+    n = mw = 0
+    ll = {"model": 0.0, "pin": 0.0, "blend": 0.0}
+    for m1, mx, m2, p1, px, p2, hg, ag in con.execute(
+            "SELECT m1, mx, m2, p1, px, p2, r.home_goals, r.away_goals FROM preds JOIN results r "
+            "USING (event_id) WHERE r.home_goals IS NOT NULL"):
+        o = 0 if hg > ag else 1 if hg == ag else 2
+        m, p = (m1, mx, m2)[o], (p1, px, p2)[o]
+        b = (1 - BLEND) * p + BLEND * m
+        n += 1
+        mw += m > p
+        ll["model"] -= math.log(max(m, 1e-9))
+        ll["pin"] -= math.log(max(p, 1e-9))
+        ll["blend"] -= math.log(max(b, 1e-9))
+    return {"n": n, "model_wins": mw, **{k: v / n for k, v in ll.items()}} if n else {"n": 0}
+
+
+def improve_status():
+    base = os.path.join(ROOT, "data")
+    out = {}
+    try:
+        with open(os.path.join(base, "improve_log.json")) as f:
+            log = json.load(f)
+        out["last"] = log[-1]
+        out["runs"] = len(log)
+        out["adopted"] = sum(e["adopted"] for e in log)
+    except (OSError, ValueError, IndexError):
+        pass
+    try:
+        with open(os.path.join(base, "params.json")) as f:
+            out["since"] = json.load(f).get("since")
+    except (OSError, ValueError):
+        pass
+    return out
 
 
 def notify(con, data):
@@ -383,6 +433,30 @@ def render(data):
                  f'<tbody>{hrows}</tbody></table></div>' if n else
                  '<p class="empty">Inga rättade spel än. Facit fylls på efter varje speldag, och efter '
                  'ett par omgångar syns det om förslagen håller.</p>')
+    f3 = lambda x: f"{x:.3f}".replace(".", ",")
+    du, im = data.get("duel", {"n": 0}), data.get("improve", {})
+    if du["n"]:
+        better = du["blend"] < du["pin"]
+        duel_html = (
+            f'<div class="sumrow"><div><b>{du["n"]}</b><span>matcher där båda gav en chans före avspark</span></div>'
+            f'<div><b>{du["model_wins"]} av {du["n"]}</b><span>gånger modellen trodde mer på det som hände än Pinnacle</span></div>'
+            f'<div><b>{"Ja" if better else "Inte än"}</b><span>blir Pinnacle bättre av att blanda in {round(BLEND * 100)} % av modellen?</span></div></div>'
+            f'<p class="fine">Poäng (log loss, lägre är bättre): modellen {f3(du["model"])}, '
+            f'Pinnacle {f3(du["pin"])}, blandning {f3(du["blend"])}. '
+            f'Slår blandningen Pinnacle över några hundra matcher har modellen något marknaden missar.</p>')
+    else:
+        duel_html = ('<p class="empty">Poängtavlan fylls på när matcherna är spelade. För varje match sparas '
+                     'modellens och Pinnacles chans före avspark, och efteråt ser vi vem som låg närmast.</p>')
+    if im.get("last"):
+        L = im["last"]
+        duel_html += (f'<p class="fine"><b>Självträning:</b> varje vecka provar modellen ett 20-tal justerade '
+                      f'versioner av sig själv. Senast {L["date"][8:10]}/{L["date"][5:7]}: '
+                      + ("en ny version tog över." if L["adopted"] else "ingen var bättre, nuvarande version behålls.")
+                      + f' Ny version har tagit över {im["adopted"]} av {im["runs"]} veckor.</p>')
+    else:
+        duel_html += ('<p class="fine"><b>Självträning:</b> varje måndag provar modellen ett 20-tal justerade versioner '
+                      'av sig själv på gamla matcher. En ny version tar bara över om den är bättre både på matcher den '
+                      'tränats på och på matcher den inte sett.</p>')
     filters = '<button class="chip on" data-f="all">Alla</button><button class="chip" data-f="value">Med värde</button>'
     filters += "".join(f'<button class="chip" data-f="{c}">{COMP_NAME[c]}</button>' for c in comps_present)
     out = TEMPLATE
@@ -393,7 +467,7 @@ def render(data):
         "FILTERS": filters,
         "FLAPS": "".join(fids) or '<p class="fempty">Inga matcher de närmaste dagarna.</p>',
         "CARDS": "".join(cards) or '<p class="empty">Inga matcher de närmaste dagarna.</p>',
-        "HISTORY": hist_html, "EDGE": str(round(MIN_EDGE * 100)), "STRONG": str(round(STRONG_EDGE * 100)),
+        "HISTORY": hist_html, "DUEL": duel_html, "EDGE": str(round(MIN_EDGE * 100)), "STRONG": str(round(STRONG_EDGE * 100)),
         "MAXST": str(round(MAX_STAKE * 100)), "MINKR": str(MIN_STAKE_KR),
     }.items():
         out = out.replace("%%" + k + "%%", v)
@@ -597,6 +671,9 @@ footer{border-top:1px solid var(--line);margin-top:36px;padding:18px 0 32px;font
 <div><b>%%CLV%%</b><span>slog slutoddset, det bästa tecknet på att förslagen håller</span></div>
 </div>
 %%HISTORY%%
+
+<h2>Modellen mot Pinnacle</h2>
+%%DUEL%%
 </main>
 <footer><div class="wrap">Förslagen bygger på sannolikheter, inte garantier. Även bra spel förlorar ofta. Spela bara för pengar du har råd att förlora. Stöd och hjälp: <a href="https://stodlinjen.se">stodlinjen.se</a>, 020-81 91 00.</div></footer>
 <script>

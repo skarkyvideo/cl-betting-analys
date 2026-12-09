@@ -7,6 +7,7 @@
 3. Elo-skillnad -> förväntad målskillnad, målnivå -> förväntat antal mål.
    En Poisson-målmodell ger sedan 1/X/2. Färre förväntade mål = större chans till oavgjort.
 """
+import json
 import math
 import os
 import sqlite3
@@ -29,6 +30,18 @@ EURO = {"CL", "EL", "ECL"}
 
 DEFAULT = dict(k=12.0, k_cl=45.0, k_league=3.0, home=75.0, home_cl=80.0, spread=1.4,
                lr_mkt=0.2, k_sot=10.0, lr_home=1.0, k_el_mult=1.0, lr_tempo=0.03, compress=0.0)  # valda med src/backtest.py
+
+
+PARAMS_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "params.json")
+
+
+def current_params():
+    """Den version som vunnit självträningen (data/params.json), annars DEFAULT."""
+    try:
+        with open(PARAMS_FILE) as f:
+            return {**DEFAULT, **json.load(f)["params"]}
+    except (OSError, ValueError, KeyError):
+        return dict(DEFAULT)
 
 
 def countries(con):
@@ -275,8 +288,9 @@ def fit_poisson(samples):
 
 
 class Model:
-    def __init__(self, con=None, params=DEFAULT, train_seasons=None):
+    def __init__(self, con=None, params=None, train_seasons=None):
         con = con or sqlite3.connect(DB)
+        params = params or current_params()
         self.params = params
         self.extra = {}
         self.ratings, self.cl, (self.tempo, self.cl_base) = run_elo(load(con), params, countries(con),

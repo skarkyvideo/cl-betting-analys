@@ -1,6 +1,11 @@
 name: Uppdatera data
 on:
   workflow_dispatch:
+    inputs:
+      selfimprove:
+        description: "Kör självträningen nu"
+        type: boolean
+        default: false
   schedule:
     - cron: "0 5 * * *"   # varje dag 06:00 svensk tid (vintertid)
     # CL-dagar (tis-tor): ca 1 h före avsparkarna 18:45 och 21:00 (efter laguppställningarna),
@@ -30,6 +35,12 @@ jobs:
       - run: python src/fetch_scores.py
         env:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+      - name: Självträning (måndagar 06:00, eller manuellt)
+        if: (github.event.schedule == '0 5 * * *' && github.event_name == 'schedule') || inputs.selfimprove
+        run: |
+          if [ "$(date -u +%u)" = "1" ] || [ "${{ inputs.selfimprove }}" = "true" ]; then
+            python src/selfimprove.py 20
+          fi
       - run: python src/predict.py
         env:
           SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
@@ -37,7 +48,7 @@ jobs:
         run: |
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
-          git add data/cl.sqlite site/
+          git add data/ site/
           git diff --cached --quiet || git commit -m "Uppdatera data"
           git push
 
