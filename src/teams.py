@@ -88,7 +88,7 @@ _MANUAL = {  # där fuzzy-matchningen inte räcker
     "Sporting Braga": "Sp Braga", "SC Braga": "Sp Braga", "Stade Rennais": "Rennes",
     "Union Saint-Gilloise": "St. Gilloise", "West Ham United": "West Ham",
     "İstanbul Başakşehir": "Buyuksehyr", "Cercle Brugge": "Cercle Brugge",
-    "Lazio Roma": "Lazio", "Bor. Mönchengladbach": "M'gladbach", "CSKA Moskva": "CSKA Moscow",
+    "Cercle Brugge KSV": "Cercle Brugge", "Lazio Roma": "Lazio", "Bor. Mönchengladbach": "M'gladbach", "CSKA Moskva": "CSKA Moscow",
 }
 
 
