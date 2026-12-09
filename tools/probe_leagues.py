@@ -1,10 +1,8 @@
 """Engångskoll: vilka ligor har både ATG och Pinnacle i The Odds API, och hur ofta ger ATG värde?"""
-import json, os, urllib.request
+import json, os, time, urllib.request
 KEY = os.environ["ODDS_API_KEY"]
 B = "https://api.the-odds-api.com/v4/sports"
-CAND = ["soccer_spl", "soccer_efl_champ", "soccer_england_league1", "soccer_belgium_first_div",
-        "soccer_portugal_primeira_liga", "soccer_turkey_super_league", "soccer_greece_super_league",
-        "soccer_netherlands_eredivisie", "soccer_austria_bundesliga", "soccer_switzerland_superleague",
+CAND = ["soccer_uefa_champs_league", "soccer_netherlands_eredivisie", "soccer_austria_bundesliga", "soccer_switzerland_superleague",
         "soccer_denmark_superliga", "soccer_poland_ekstraklasa"]
 def get(url):
     with urllib.request.urlopen(url, timeout=30) as r:
@@ -13,11 +11,13 @@ sports, _ = get(f"{B}?apiKey={KEY}")
 active = {s["key"] for s in sports if s["key"].startswith("soccer")}
 print("Aktiva fotbollsligor:", len(active))
 for k in CAND:
+    time.sleep(3)
     if k not in active:
         print(f"{k}: inte aktiv just nu"); continue
     ev, _ = get(f"{B}/{k}/events?apiKey={KEY}")
     if not ev:
         print(f"{k}: inga matcher"); continue
+    time.sleep(2)
     data, left = get(f"{B}/{k}/odds?apiKey={KEY}&regions=se,eu&markets=h2h&bookmakers=atg_se,pinnacle&oddsFormat=decimal")
     both, marg, sel, val = 0, [], 0, 0
     for e in data:
