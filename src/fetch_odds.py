@@ -50,6 +50,7 @@ def setup(con):
     CREATE TABLE IF NOT EXISTS events (
       event_id TEXT PRIMARY KEY, comp TEXT, kickoff TEXT, home TEXT, away TEXT,
       api_home TEXT, api_away TEXT);
+    CREATE TABLE IF NOT EXISTS links (event_id TEXT PRIMARY KEY, atg TEXT);
     CREATE TABLE IF NOT EXISTS prices (
       event_id TEXT, bookmaker TEXT, market TEXT, selection TEXT, point REAL,
       price REAL, fetched TEXT,
@@ -77,6 +78,10 @@ def store(con, comp, events, now):
             e["id"], comp, e["commence_time"], team(con, comp, e["home_team"]), team(con, comp, e["away_team"]),
             e["home_team"], e["away_team"]))
         for b in e.get("bookmakers", []):
+            if b["key"] == "atg_se":
+                link = b.get("link") or next((m.get("link") for m in b["markets"] if m.get("link")), None)
+                if link and link.startswith("https://"):
+                    con.execute("INSERT OR REPLACE INTO links VALUES (?,?)", (e["id"], link))
             for m in b["markets"]:
                 for o in m["outcomes"]:
                     name = o["name"]
@@ -115,11 +120,11 @@ def main():
             continue
         try:
             data, left, cost = get(f"{API}{sport}/odds?bookmakers={BOOKS}&markets=h2h,totals"
-                                   f"&oddsFormat=decimal&apiKey={key}")
+                                   f"&oddsFormat=decimal&includeLinks=true&apiKey={key}")
         except urllib.error.HTTPError as err:
             print(f"  h2h+totals gick inte ({err.code}), hämtar bara 1X2")
             data, left, cost = get(f"{API}{sport}/odds?bookmakers={BOOKS}&markets=h2h"
-                                   f"&oddsFormat=decimal&apiKey={key}")
+                                   f"&oddsFormat=decimal&includeLinks=true&apiKey={key}")
         store(con, comp, data, now)
         print(f"  odds för {len(data)} matcher (kostade {cost})")
         if comp in BTTS_COMPS:
@@ -129,7 +134,7 @@ def main():
                     continue
                 try:
                     ev, left, cost = get(f"{API}{sport}/events/{e['id']}/odds?bookmakers={BOOKS}"
-                                         f"&markets=btts&oddsFormat=decimal&apiKey={key}")
+                                         f"&markets=btts&oddsFormat=decimal&includeLinks=true&apiKey={key}")
                     store(con, comp, [ev], now)
                     print(f"  btts {e['home_team']}-{e['away_team']} (kostade {cost})")
                 except urllib.error.HTTPError as err:

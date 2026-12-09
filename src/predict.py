@@ -15,6 +15,7 @@ import math
 import json
 import os
 import sqlite3
+from urllib.parse import urlparse
 import sys
 import urllib.request
 from datetime import datetime, timedelta, timezone
@@ -32,6 +33,7 @@ MAX_STAKE = 0.03      # aldrig mer än 3 % av spelkassan på ett spel
 MIN_STAKE_KR = 10     # minsta insats i kronor (räknas i webbläsaren)
 COMP_NAME = {"CL": "Champions League", "EL": "Europa League", "ECL": "Conference League",
              "NL": "Eredivisie", "BE": "Belgiska ligan"}
+ATG_FALLBACK = "https://www.atg.se/sport/football"
 COMP_LEAGUE = {"NL": "N1", "BE": "B1"}  # ligakod hos football-data.co.uk
 SITE = os.path.join(ROOT, "site", "index.html")
 TZ = timezone(timedelta(hours=1))
@@ -138,6 +140,12 @@ def build(con, now=None):
     model = Model(con)
     events = {r[0]: {"id": r[0], "comp": r[1], "kickoff": r[2], "home": r[3], "away": r[4]}
               for r in con.execute("SELECT event_id, comp, kickoff, home, away FROM events")}
+    try:
+        for eid, link in con.execute("SELECT event_id, atg FROM links"):
+            if eid in events and link and urlparse(link).hostname in ("atg.se", "www.atg.se"):
+                events[eid]["atg"] = link
+    except sqlite3.OperationalError:
+        pass  # inga länkar hämtade än
     prices = {}
     for eid, bk, mk, sel, pt, price in con.execute(
             "SELECT event_id, bookmaker, market, selection, point, price FROM prices WHERE bookmaker IN (?,?)",
@@ -343,7 +351,10 @@ def render(data):
             f'<div class="stub"><span class="day">{day}</span><span class="time">{ko:%H:%M}</span>'
             f'<span class="comp">{COMP_SHORT[m["comp"]]}</span></div>'
             f'<div class="body"><div class="row1"><h3>{esc(m["home"])} <span class="vs">–</span> {esc(m["away"])}</h3>'
-            f'{badge}</div>{btns}{slip}<p class="why">{explain(m, best)}</p></div></article>')
+            f'{badge}</div>{btns}{slip}<p class="why">{explain(m, best)}</p>'
+            f'<a class="atg" href="{esc(m.get("atg") or ATG_FALLBACK)}" target="_blank" rel="noopener">'
+            f'{"Spela på ATG" if best else "Öppna matchen på ATG"} <span aria-hidden="true">↗</span></a>'
+            f'</div></article>')
         if len(fids) < 8:
             sig = ("stark" if best["signal"] == "stark" else "svag") if best else ""
             tip = esc(best["label"]) + " @ " + sv(best["odds"]) if best else ("Pågår" if m["started"] else "Inget spel")
@@ -473,6 +484,10 @@ main.wrap{padding-top:18px;padding-bottom:48px}
 .meter .track i{display:block;height:100%;background:var(--good)}.slip.svag .meter .track i{background:var(--weak)}
 .stake{font-size:15px}.stake b{white-space:nowrap}
 .why{margin:10px 0 0;font-size:15px;color:var(--ink)}
+.atg{display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:9px 16px;border-radius:999px;font-weight:700;font-size:15px;
+ text-decoration:none;background:var(--ink);color:var(--card);min-height:44px}
+.ticket[data-state="value"] .atg{background:var(--good);color:#fff}
+.atg:hover{filter:brightness(1.12)}.atg:focus-visible{outline:3px solid var(--good);outline-offset:2px}
 .why b{font-weight:700}
 .ticket[data-state=started]{opacity:.62}
 .hidden{display:none}
