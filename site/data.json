@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-10T10:45:03.316826+00:00",
+ "generated": "2026-12-10T20:29:24.835300+00:00",
  "matches": [
   {
    "id": "29b7977e60b22e9a6f53559a55d5c4e9",
@@ -8,7 +8,7 @@
    "home": "AZ Alkmaar",
    "away": "Sturm Graz",
    "atg": "https://www.atg.se/sport#event/1028946538",
-   "started": false,
+   "started": true,
    "markets": [
     {
      "market": "h2h",
@@ -19,9 +19,9 @@
        "label": "AZ Alkmaar",
        "odds": 1.44,
        "fair_p": 0.6710238566684922,
-       "model_p": 0.5973000159004592,
+       "model_p": 0.6238903721383379,
        "edge": -0.0337256463973713,
-       "model_edge": -0.13988797710333878,
+       "model_edge": -0.10159786412079352,
        "signal": null,
        "stake": 0
       },
@@ -30,9 +30,9 @@
        "label": "Oavgjort",
        "odds": 5.2,
        "fair_p": 0.18475609055499595,
-       "model_p": 0.2115496398476765,
+       "model_p": 0.20656863685416166,
        "edge": -0.039268329114021006,
-       "model_edge": 0.10005812720791774,
+       "model_edge": 0.07415691164164073,
        "signal": null,
        "stake": 0
       },
@@ -41,9 +41,9 @@
        "label": "Sturm Graz",
        "odds": 7.0,
        "fair_p": 0.14422005277651176,
-       "model_p": 0.19115034425186422,
+       "model_p": 0.16954099100750056,
        "edge": 0.00954036943558223,
-       "model_edge": 0.3380524097630495,
+       "model_edge": 0.18678693705250393,
        "signal": null,
        "stake": 0
       }
@@ -58,9 +58,9 @@
        "label": "Över 3,5 mål",
        "odds": 2.2,
        "fair_p": 0.43035756910482736,
-       "model_p": 0.31344771655845943,
+       "model_p": 0.3017493558951774,
        "edge": -0.05321334796937971,
-       "model_edge": -0.31041502357138917,
+       "model_edge": -0.3361514170306097,
        "signal": null,
        "stake": 0
       },
@@ -69,9 +69,9 @@
        "label": "Under 3,5 mål",
        "odds": 1.68,
        "fair_p": 0.5696424308951726,
-       "model_p": 0.6865522834415405,
+       "model_p": 0.6982506441048226,
        "edge": -0.04300071609611,
-       "model_edge": 0.1534078361817881,
+       "model_edge": 0.17306108209610205,
        "signal": null,
        "stake": 0
       }
@@ -86,7 +86,7 @@
    "home": "Anderlecht",
    "away": "TSG Hoffenheim",
    "atg": "https://www.atg.se/sport#event/1028946568",
-   "started": false,
+   "started": true,
    "markets": [
     {
      "market": "h2h",
@@ -97,9 +97,9 @@
        "label": "Anderlecht",
        "odds": 2.63,
        "fair_p": 0.3733874775710643,
-       "model_p": null,
+       "model_p": 0.5076914786971644,
        "edge": -0.017990933988101032,
-       "model_edge": null,
+       "model_edge": 0.33522858897354224,
        "signal": null,
        "stake": 0
       },
@@ -108,9 +108,9 @@
        "label": "Oavgjort",
        "odds": 3.8,
        "fair_p": 0.2602700916044952,
-       "model_p": null,
+       "model_p": 0.23428734094049572,
        "edge": -0.010973651902918213,
-       "model_edge": null,
+       "model_edge": -0.10970810442611634,
        "signal": null,
        "stake": 0
       },
@@ -119,9 +119,9 @@
        "label": "TSG Hoffenheim",
        "odds": 2.63,
        "fair_p": 0.36634243082444046,
-       "model_p": null,
+       "model_p": 0.25802118036233995,
        "edge": -0.03651940693172162,
-       "model_edge": null,
+       "model_edge": -0.321404295647046,
        "signal": null,
        "stake": 0
       }
@@ -136,9 +136,9 @@
        "label": "Över 3,5 mål",
        "odds": 2.3,
        "fair_p": 0.4130401616631678,
-       "model_p": null,
+       "model_p": 0.29035745332961904,
        "edge": -0.05000762817471405,
-       "model_edge": null,
+       "model_edge": -0.3321778573418762,
        "signal": null,
        "stake": 0
       },
@@ -147,9 +147,9 @@
        "label": "Under 3,5 mål",
        "odds": 1.63,
        "fair_p": 0.5869598383368322,
-       "model_p": null,
+       "model_p": 0.709642546670381,
        "edge": -0.043255463510963654,
-       "model_edge": null,
+       "model_edge": 0.1567173510727209,
        "signal": null,
        "stake": 0
       }
@@ -164,7 +164,7 @@
    "home": "Marseille",
    "away": "Celta Vigo",
    "atg": "https://www.atg.se/sport#event/1028946567",
-   "started": false,
+   "started": true,
    "markets": [
     {
      "market": "h2h",
@@ -175,9 +175,9 @@
        "label": "Marseille",
        "odds": 2.4,
        "fair_p": 0.42884816637349427,
-       "model_p": null,
+       "model_p": 0.7704756826212527,
        "edge": 0.029235599296386194,
-       "model_edge": null,
+       "model_edge": 0.8491416382910062,
        "signal": "svag",
        "stake": 0.0026103213657487677
       },
@@ -186,9 +186,9 @@
        "label": "Oavgjort",
        "odds": 3.55,
        "fair_p": 0.26922134889002697,
-       "model_p": null,
+       "model_p": 0.14628574070863642,
        "edge": -0.044264211440404266,
-       "model_edge": null,
+       "model_edge": -0.4806856204843407,
        "signal": null,
        "stake": 0
       },
@@ -197,9 +197,9 @@
        "label": "Celta Vigo",
        "odds": 3.1,
        "fair_p": 0.3019304847364788,
-       "model_p": null,
+       "model_p": 0.08323857667011088,
        "edge": -0.06401549731691558,
-       "model_edge": null,
+       "model_edge": -0.7419604123226562,
        "signal": null,
        "stake": 0
       }
@@ -214,9 +214,9 @@
        "label": "Över 2,5 mål",
        "odds": 1.89,
        "fair_p": 0.5141388174807198,
-       "model_p": null,
+       "model_p": 0.5887068822870384,
        "edge": -0.028277634961439646,
-       "model_edge": null,
+       "model_edge": 0.11265600752250249,
        "signal": null,
        "stake": 0
       },
@@ -225,9 +225,9 @@
        "label": "Under 2,5 mål",
        "odds": 1.92,
        "fair_p": 0.4858611825192801,
-       "model_p": null,
+       "model_p": 0.4112931177129616,
        "edge": -0.06714652956298217,
-       "model_edge": null,
+       "model_edge": -0.2103172139911137,
        "signal": null,
        "stake": 0
       }
@@ -242,7 +242,7 @@
    "home": "Omonoia FC",
    "away": "Celtic",
    "atg": "https://www.atg.se/sport#event/1029243122",
-   "started": false,
+   "started": true,
    "markets": [
     {
      "market": "h2h",
@@ -253,9 +253,9 @@
        "label": "Omonoia FC",
        "odds": 3.25,
        "fair_p": 0.30120306446444695,
-       "model_p": null,
+       "model_p": 0.24716347225634294,
        "edge": -0.021090040490547413,
-       "model_edge": null,
+       "model_edge": -0.19671871516688544,
        "signal": null,
        "stake": 0
       },
@@ -264,9 +264,9 @@
        "label": "Oavgjort",
        "odds": 3.85,
        "fair_p": 0.25794517754668067,
-       "model_p": null,
+       "model_p": 0.20411763504750363,
        "edge": -0.00691106644527939,
-       "model_edge": null,
+       "model_edge": -0.214147105067111,
        "signal": null,
        "stake": 0
       },
@@ -275,9 +275,9 @@
        "label": "Celtic",
        "odds": 2.18,
        "fair_p": 0.4408517579888724,
-       "model_p": null,
+       "model_p": 0.5487188926961534,
        "edge": -0.03894316758425809,
-       "model_edge": null,
+       "model_edge": 0.19620718607761445,
        "signal": null,
        "stake": 0
       }
@@ -292,9 +292,9 @@
        "label": "Över 2,5 mål",
        "odds": 1.55,
        "fair_p": 0.6096118611482092,
-       "model_p": null,
+       "model_p": 0.6497476872986964,
        "edge": -0.05510161522027568,
-       "model_edge": null,
+       "model_edge": 0.007108915312979303,
        "signal": null,
        "stake": 0
       },
@@ -303,9 +303,9 @@
        "label": "Under 2,5 mål",
        "odds": 2.5,
        "fair_p": 0.3903881388517908,
-       "model_p": null,
+       "model_p": 0.35025231270130364,
        "edge": -0.024029652870523055,
-       "model_edge": null,
+       "model_edge": -0.12436921824674085,
        "signal": null,
        "stake": 0
       }
@@ -320,9 +320,9 @@
        "label": "Över 3,5 mål",
        "odds": 2.38,
        "fair_p": 0.3863841579404904,
-       "model_p": null,
+       "model_p": 0.4298218281221818,
        "edge": -0.08040570410163284,
-       "model_edge": null,
+       "model_edge": 0.02297595093079252,
        "signal": null,
        "stake": 0
       },
@@ -331,9 +331,9 @@
        "label": "Under 3,5 mål",
        "odds": 1.6,
        "fair_p": 0.6136158420595096,
-       "model_p": null,
+       "model_p": 0.5701781718778183,
        "edge": -0.018214652704784617,
-       "model_edge": null,
+       "model_edge": -0.08771492499549072,
        "signal": null,
        "stake": 0
       }
@@ -348,7 +348,7 @@
    "home": "Jagiellonia Białystok",
    "away": "Crystal Palace",
    "atg": "https://www.atg.se/sport#event/1028946564",
-   "started": false,
+   "started": true,
    "markets": [
     {
      "market": "h2h",
@@ -359,9 +359,9 @@
        "label": "Jagiellonia Białystok",
        "odds": 5.0,
        "fair_p": 0.2130579228658096,
-       "model_p": null,
+       "model_p": 0.1854970021992049,
        "edge": 0.065289614329048,
-       "model_edge": null,
+       "model_edge": -0.07251498900397557,
        "signal": "svag",
        "stake": 0.00204030044778275
       },
@@ -370,9 +370,9 @@
        "label": "Oavgjort",
        "odds": 4.4,
        "fair_p": 0.23420895152803287,
-       "model_p": null,
+       "model_p": 0.2141567768311393,
        "edge": 0.030519386723344644,
-       "model_edge": null,
+       "model_edge": -0.05771018194298705,
        "signal": "svag",
        "stake": 0.001122036276593553
       },
@@ -381,9 +381,9 @@
        "label": "Crystal Palace",
        "odds": 1.67,
        "fair_p": 0.5527331256061575,
-       "model_p": null,
+       "model_p": 0.6003462209696558,
        "edge": -0.07693568023771702,
-       "model_edge": null,
+       "model_edge": 0.002578189019325272,
        "signal": null,
        "stake": 0
       }
@@ -398,9 +398,9 @@
        "label": "Över 3,5 mål",
        "odds": 2.48,
        "fair_p": 0.3863841579404904,
-       "model_p": null,
+       "model_p": 0.2947571364496165,
        "edge": -0.041767288307583805,
-       "model_edge": null,
+       "model_edge": -0.2690023016049511,
        "signal": null,
        "stake": 0
       },
@@ -409,9 +409,9 @@
        "label": "Under 3,5 mål",
        "odds": 1.56,
        "fair_p": 0.6136158420595096,
-       "model_p": null,
+       "model_p": 0.7052428635503836,
        "edge": -0.042759286387164974,
-       "model_edge": null,
+       "model_edge": 0.10017886713859836,
        "signal": null,
        "stake": 0
       }
@@ -426,7 +426,7 @@
    "home": "Rennes",
    "away": "Dinamo Zagreb",
    "atg": "https://www.atg.se/sport#event/1028946545",
-   "started": false,
+   "started": true,
    "markets": [
     {
      "market": "h2h",
@@ -437,9 +437,9 @@
        "label": "Rennes",
        "odds": 1.78,
        "fair_p": 0.5492096661044525,
-       "model_p": 0.5533702135974004,
+       "model_p": 0.5809096587559509,
        "edge": -0.022406794334074442,
-       "model_edge": -0.01500101979662738,
+       "model_edge": 0.034019192585592606,
        "signal": null,
        "stake": 0
       },
@@ -448,9 +448,9 @@
        "label": "Oavgjort",
        "odds": 4.35,
        "fair_p": 0.22959834022418915,
-       "model_p": 0.20661949549240932,
+       "model_p": 0.20126858732209918,
        "edge": -0.0012472200247772847,
-       "model_edge": -0.10120519460801958,
+       "model_edge": -0.12448164514886861,
        "signal": null,
        "stake": 0
       },
@@ -459,9 +459,9 @@
        "label": "Dinamo Zagreb",
        "odds": 4.35,
        "fair_p": 0.22119199367135842,
-       "model_p": 0.24001029091019033,
+       "model_p": 0.2178217539219498,
        "edge": -0.03781482752959098,
-       "model_edge": 0.044044765459327895,
+       "model_edge": -0.05247537043951844,
        "signal": null,
        "stake": 0
       }
@@ -476,9 +476,9 @@
        "label": "Över 2,5 mål",
        "odds": 1.68,
        "fair_p": 0.6027843318661712,
-       "model_p": 0.6277694553228101,
+       "model_p": 0.6266136916769494,
        "edge": 0.012677677535167575,
-       "model_edge": 0.054652684942321006,
+       "model_edge": 0.052711002017274966,
        "signal": null,
        "stake": 0
       },
@@ -487,9 +487,9 @@
        "label": "Under 2,5 mål",
        "odds": 2.23,
        "fair_p": 0.3972156681338288,
-       "model_p": 0.37223054467718986,
+       "model_p": 0.37338630832305064,
        "edge": -0.11420906006156173,
-       "model_edge": -0.16992588536986664,
+       "model_edge": -0.16734853243959702,
        "signal": null,
        "stake": 0
       }
@@ -504,9 +504,9 @@
        "label": "Över 3,5 mål",
        "odds": 2.33,
        "fair_p": 0.42338566662469157,
-       "model_p": 0.4057106753687839,
+       "model_p": 0.40446419039801546,
        "edge": -0.013511396764468664,
-       "model_edge": -0.054694126390733455,
+       "model_edge": -0.05759843637262396,
        "signal": null,
        "stake": 0
       },
@@ -515,9 +515,9 @@
        "label": "Under 3,5 mål",
        "odds": 1.62,
        "fair_p": 0.5766143333753084,
-       "model_p": 0.5942893246312161,
+       "model_p": 0.5955358096019845,
        "edge": -0.06588477993200026,
-       "model_edge": -0.03725129409742989,
+       "model_edge": -0.035231988444785034,
        "signal": null,
        "stake": 0
       }
@@ -532,7 +532,7 @@
    "home": "FC Ararat-Armenia",
    "away": "NEC Nijmegen",
    "atg": "https://www.atg.se/sport#event/1028946540",
-   "started": false,
+   "started": true,
    "markets": [
     {
      "market": "h2h",
@@ -543,9 +543,9 @@
        "label": "FC Ararat-Armenia",
        "odds": 6.5,
        "fair_p": 0.15622714276215174,
-       "model_p": null,
+       "model_p": 0.40250862838145307,
        "edge": 0.015476427953986294,
-       "model_edge": null,
+       "model_edge": 1.616306084479445,
        "signal": null,
        "stake": 0
       },
@@ -554,9 +554,9 @@
        "label": "Oavgjort",
        "odds": 5.3,
        "fair_p": 0.19036338852317305,
-       "model_p": null,
+       "model_p": 0.2404975062020323,
        "edge": 0.008925959172817244,
-       "model_edge": null,
+       "model_edge": 0.2746367828707712,
        "signal": null,
        "stake": 0
       },
@@ -565,9 +565,9 @@
        "label": "NEC Nijmegen",
        "odds": 1.47,
        "fair_p": 0.6534094687146752,
-       "model_p": null,
+       "model_p": 0.35699386541651457,
        "edge": -0.039488080989427465,
-       "model_edge": null,
+       "model_edge": -0.4752190178377236,
        "signal": null,
        "stake": 0
       }
@@ -582,9 +582,9 @@
        "label": "Över 3,5 mål",
        "odds": 2.05,
        "fair_p": 0.47409326424870474,
-       "model_p": null,
+       "model_p": 0.30826172061562834,
        "edge": -0.028108808290155385,
-       "model_edge": null,
+       "model_edge": -0.3680634727379619,
        "signal": null,
        "stake": 0
       },
@@ -593,9 +593,9 @@
        "label": "Under 3,5 mål",
        "odds": 1.79,
        "fair_p": 0.5259067357512953,
-       "model_p": null,
+       "model_p": 0.6917382793843716,
        "edge": -0.05862694300518134,
-       "model_edge": null,
+       "model_edge": 0.23821152009802526,
        "signal": null,
        "stake": 0
       }
@@ -610,7 +610,7 @@
    "home": "Hapoel Be'er Sheva",
    "away": "Juventus",
    "atg": "https://www.atg.se/sport#event/1028946561",
-   "started": false,
+   "started": true,
    "markets": [
     {
      "market": "h2h",
@@ -621,9 +621,9 @@
        "label": "Hapoel Be'er Sheva",
        "odds": 10.0,
        "fair_p": 0.09303886238850526,
-       "model_p": 0.14099692912406045,
+       "model_p": 0.12055208485438608,
        "edge": -0.0696113761149475,
-       "model_edge": 0.40996929124060455,
+       "model_edge": 0.20552084854386088,
        "signal": null,
        "stake": 0
       },
@@ -632,9 +632,9 @@
        "label": "Oavgjort",
        "odds": 6.25,
        "fair_p": 0.14506809128042802,
-       "model_p": 0.20418422355381724,
+       "model_p": 0.18748121720355657,
        "edge": -0.09332442949732489,
-       "model_edge": 0.27615139721135784,
+       "model_edge": 0.17175760752222846,
        "signal": null,
        "stake": 0
       },
@@ -643,9 +643,9 @@
        "label": "Juventus",
        "odds": 1.29,
        "fair_p": 0.7618930463310667,
-       "model_p": 0.6548188473221224,
+       "model_p": 0.6919666979420573,
        "edge": -0.01715797023292398,
-       "model_edge": -0.15528368695446215,
+       "model_edge": -0.10736295965474596,
        "signal": null,
        "stake": 0
       }
@@ -660,9 +660,9 @@
        "label": "Över 3,5 mål",
        "odds": 2.02,
        "fair_p": 0.44438057541668596,
-       "model_p": 0.2644726813183581,
+       "model_p": 0.28715033582352234,
        "edge": -0.10235123765829435,
-       "model_edge": -0.46576518373691667,
+       "model_edge": -0.4199563216364849,
        "signal": null,
        "stake": 0
       },
@@ -671,9 +671,9 @@
        "label": "Under 3,5 mål",
        "odds": 1.76,
        "fair_p": 0.555619424583314,
-       "model_p": 0.7355273186816419,
+       "model_p": 0.7128496641764777,
        "edge": -0.022109812733367318,
-       "model_edge": 0.29452808087968974,
+       "model_edge": 0.25461540895060075,
        "signal": null,
        "stake": 0
       }
@@ -688,7 +688,7 @@
    "home": "NK Celje",
    "away": "Olympiakos Piraeus",
    "atg": "https://www.atg.se/sport#event/1028946528",
-   "started": false,
+   "started": true,
    "markets": [
     {
      "market": "h2h",
@@ -699,9 +699,9 @@
        "label": "NK Celje",
        "odds": 6.5,
        "fair_p": 0.14970463002448248,
-       "model_p": null,
+       "model_p": 0.52600817276322,
        "edge": -0.02691990484086393,
-       "model_edge": null,
+       "model_edge": 2.41905312296093,
        "signal": null,
        "stake": 0
       },
@@ -710,9 +710,9 @@
        "label": "Oavgjort",
        "odds": 4.5,
        "fair_p": 0.2108285728510725,
-       "model_p": null,
+       "model_p": 0.22362133005219753,
        "edge": -0.051271422170173664,
-       "model_edge": null,
+       "model_edge": 0.006295985234888946,
        "signal": null,
        "stake": 0
       },
@@ -721,9 +721,9 @@
        "label": "Olympiakos Piraeus",
        "odds": 1.55,
        "fair_p": 0.6394667971244451,
-       "model_p": null,
+       "model_p": 0.2503704971845825,
        "edge": -0.008826464457110106,
-       "model_edge": null,
+       "model_edge": -0.6119257293638971,
        "signal": null,
        "stake": 0
       }
@@ -738,9 +738,9 @@
        "label": "Över 2,5 mål",
        "odds": 1.64,
        "fair_p": 0.578759892462304,
-       "model_p": null,
+       "model_p": 0.5534331329579493,
        "edge": -0.050833776361821514,
-       "model_edge": null,
+       "model_edge": -0.09236966194896323,
        "signal": null,
        "stake": 0
       },
@@ -749,9 +749,9 @@
        "label": "Under 2,5 mål",
        "odds": 2.3,
        "fair_p": 0.42124010753769603,
-       "model_p": null,
+       "model_p": 0.44656686704205073,
        "edge": -0.031147752663299166,
-       "model_edge": null,
+       "model_edge": 0.02710379419671649,
        "signal": null,
        "stake": 0
       }
@@ -766,7 +766,7 @@
    "home": "Milan",
    "away": "Sunderland",
    "atg": "https://www.atg.se/sport#event/1028946547",
-   "started": false,
+   "started": true,
    "markets": [
     {
      "market": "h2h",
@@ -777,9 +777,9 @@
        "label": "Milan",
        "odds": 1.85,
        "fair_p": 0.5055767164762184,
-       "model_p": 0.539979268881143,
+       "model_p": 0.5438361036468671,
        "edge": -0.06468307451899591,
-       "model_edge": -0.0010383525698853813,
+       "model_edge": 0.006096791746704078,
        "signal": null,
        "stake": 0
       },
@@ -788,9 +788,9 @@
        "label": "Oavgjort",
        "odds": 3.8,
        "fair_p": 0.26815118663932025,
-       "model_p": 0.24210234896199403,
+       "model_p": 0.2412943091151422,
        "edge": 0.018974509229416903,
-       "model_edge": -0.08001107394442275,
+       "model_edge": -0.08308162536245967,
        "signal": null,
        "stake": 0
       },
@@ -799,9 +799,9 @@
        "label": "Sunderland",
        "odds": 4.6,
        "fair_p": 0.22627209688446137,
-       "model_p": 0.21791838215686296,
+       "model_p": 0.21486958723799063,
        "edge": 0.040851645668522174,
-       "model_edge": 0.0024245579215695923,
+       "model_edge": -0.011599898705243139,
        "signal": "svag",
        "stake": 0.001418459919045909
       }
@@ -816,9 +816,9 @@
        "label": "Över 2,5 mål",
        "odds": 1.96,
        "fair_p": 0.502577319587629,
-       "model_p": 0.44287493535993205,
+       "model_p": 0.4428749132807632,
        "edge": -0.014948453608247259,
-       "model_edge": -0.1319651266945332,
+       "model_edge": -0.1319651699697041,
        "signal": null,
        "stake": 0
       },
@@ -827,9 +827,9 @@
        "label": "Under 2,5 mål",
        "odds": 1.85,
        "fair_p": 0.4974226804123712,
-       "model_p": 0.557125064640068,
+       "model_p": 0.5571250867192368,
        "edge": -0.07976804123711323,
-       "model_edge": 0.030681369584125706,
+       "model_edge": 0.03068141043058814,
        "signal": null,
        "stake": 0
       }
@@ -844,7 +844,7 @@
    "home": "Leverkusen",
    "away": "Besiktas JK",
    "atg": "https://www.atg.se/sport#event/1028946550",
-   "started": false,
+   "started": true,
    "markets": [
     {
      "market": "h2h",
@@ -922,7 +922,7 @@
    "home": "Benfica",
    "away": "OFI Crete",
    "atg": "https://www.atg.se/sport#event/1028946542",
-   "started": false,
+   "started": true,
    "markets": [
     {
      "market": "h2h",
@@ -1028,7 +1028,7 @@
    "home": "Bournemouth",
    "away": "Plzen",
    "atg": "https://www.atg.se/sport#event/1028946549",
-   "started": false,
+   "started": true,
    "markets": [
     {
      "market": "h2h",
@@ -1039,9 +1039,9 @@
        "label": "Bournemouth",
        "odds": 1.27,
        "fair_p": 0.7480080430972377,
-       "model_p": 0.7142265852880871,
+       "model_p": 0.7133491170323647,
        "edge": -0.05002978526650814,
-       "model_edge": -0.09293223668412931,
+       "model_edge": -0.09404662136889685,
        "signal": null,
        "stake": 0
       },
@@ -1050,9 +1050,9 @@
        "label": "Oavgjort",
        "odds": 6.75,
        "fair_p": 0.15766836202539816,
-       "model_p": 0.1779179507564376,
+       "model_p": 0.17824824883559795,
        "edge": 0.06426144367143749,
-       "model_edge": 0.20094616760595385,
+       "model_edge": 0.20317567964028616,
        "signal": "stark",
        "stake": 0.00279397581180163
       },
@@ -1061,9 +1061,9 @@
        "label": "Plzen",
        "odds": 12.0,
        "fair_p": 0.09432359487736429,
-       "model_p": 0.10785546395547527,
+       "model_p": 0.10840263413203728,
        "edge": 0.1318831385283714,
-       "model_edge": 0.2942655674657031,
+       "model_edge": 0.30083160958444743,
        "signal": "stark",
        "stake": 0.0029973440574629865
       }
@@ -1078,9 +1078,9 @@
        "label": "Över 3,5 mål",
        "odds": 2.02,
        "fair_p": 0.4857881136950904,
-       "model_p": 0.2958075627001495,
+       "model_p": 0.29580764099222906,
        "edge": -0.018708010335917402,
-       "model_edge": -0.40246872334569794,
+       "model_edge": -0.4024685651956973,
        "signal": null,
        "stake": 0
       },
@@ -1089,9 +1089,9 @@
        "label": "Under 3,5 mål",
        "odds": 1.82,
        "fair_p": 0.5142118863049095,
-       "model_p": 0.7041924372998505,
+       "model_p": 0.704192359007771,
        "edge": -0.06413436692506458,
-       "model_edge": 0.2816302358857279,
+       "model_edge": 0.28163009339414335,
        "signal": null,
        "stake": 0
       }
@@ -1106,7 +1106,7 @@
    "home": "Lech Poznań",
    "away": "Ferencváros TC",
    "atg": "https://www.atg.se/sport#event/1028946557",
-   "started": false,
+   "started": true,
    "markets": [
     {
      "market": "h2h",
@@ -1184,7 +1184,7 @@
    "home": "PFC Levski Sofia",
    "away": "Lillestrom",
    "atg": "https://www.atg.se/sport#event/1028946532",
-   "started": false,
+   "started": true,
    "markets": [
     {
      "market": "h2h",
@@ -1262,7 +1262,7 @@
    "home": "Lyon",
    "away": "Union Saint-Gilloise",
    "atg": "https://www.atg.se/sport#event/1028946531",
-   "started": false,
+   "started": true,
    "markets": [
     {
      "market": "h2h",
@@ -1340,7 +1340,7 @@
    "home": "Real Sociedad",
    "away": "Torreense",
    "atg": "https://www.atg.se/sport#event/1028946533",
-   "started": false,
+   "started": true,
    "markets": [
     {
      "market": "h2h",
@@ -1418,7 +1418,7 @@
    "home": "Salzburg",
    "away": "Sparta Prague",
    "atg": "https://www.atg.se/sport#event/1028946551",
-   "started": false,
+   "started": true,
    "markets": [
     {
      "market": "h2h",
@@ -1491,6 +1491,97 @@
   }
  ],
  "history": [
+  {
+   "kickoff": "2026-12-10T17:45:00Z",
+   "comp": "EL",
+   "home": "Omonoia FC",
+   "away": "Celtic",
+   "label": "Omonoia FC",
+   "odds": 3.3,
+   "signal": "svag",
+   "score": "2-3",
+   "won": false,
+   "profit": -1.0,
+   "clv": -0.006029887267325118
+  },
+  {
+   "kickoff": "2026-12-10T17:45:00Z",
+   "comp": "EL",
+   "home": "Jagiellonia Białystok",
+   "away": "Crystal Palace",
+   "label": "Jagiellonia Białystok",
+   "odds": 5.0,
+   "signal": "svag",
+   "score": "2-2",
+   "won": false,
+   "profit": -1.0,
+   "clv": 0.065289614329048
+  },
+  {
+   "kickoff": "2026-12-10T17:45:00Z",
+   "comp": "EL",
+   "home": "Jagiellonia Białystok",
+   "away": "Crystal Palace",
+   "label": "Oavgjort",
+   "odds": 4.5,
+   "signal": "svag",
+   "score": "2-2",
+   "won": true,
+   "profit": 3.5,
+   "clv": 0.053940281876147855
+  },
+  {
+   "kickoff": "2026-12-10T17:45:00Z",
+   "comp": "EL",
+   "home": "FC Ararat-Armenia",
+   "away": "NEC Nijmegen",
+   "label": "FC Ararat-Armenia",
+   "odds": 7.5,
+   "signal": "svag",
+   "score": "2-3",
+   "won": false,
+   "profit": -1.0,
+   "clv": 0.17170357071613807
+  },
+  {
+   "kickoff": "2026-12-10T17:45:00Z",
+   "comp": "EL",
+   "home": "Marseille",
+   "away": "Celta Vigo",
+   "label": "Celta Vigo",
+   "odds": 3.1,
+   "signal": "svag",
+   "score": "1-1",
+   "won": false,
+   "profit": -1.0,
+   "clv": -0.06401549731691558
+  },
+  {
+   "kickoff": "2026-12-10T17:45:00Z",
+   "comp": "EL",
+   "home": "FC Ararat-Armenia",
+   "away": "NEC Nijmegen",
+   "label": "Oavgjort",
+   "odds": 5.8,
+   "signal": "svag",
+   "score": "2-3",
+   "won": false,
+   "profit": -1.0,
+   "clv": 0.10410765343440365
+  },
+  {
+   "kickoff": "2026-12-10T17:45:00Z",
+   "comp": "EL",
+   "home": "Marseille",
+   "away": "Celta Vigo",
+   "label": "Marseille",
+   "odds": 2.4,
+   "signal": "svag",
+   "score": "1-1",
+   "won": false,
+   "profit": -1.0,
+   "clv": 0.029235599296386194
+  },
   {
    "kickoff": "2026-12-09T20:00:00Z",
    "comp": "CL",
@@ -1584,7 +1675,11 @@
   }
  ],
  "duel": {
-  "n": 0
+  "n": 3,
+  "model_wins": 1,
+  "model": 0.5101534802124728,
+  "pin": 0.4233915619799317,
+  "blend": 0.43565413005375575
  },
  "improve": {
   "last": {
