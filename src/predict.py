@@ -756,7 +756,20 @@ footer{border-top:1px solid var(--line);margin-top:36px;padding:18px 0 32px;font
   // Mina spel: sparas i den här webbläsaren (localStorage)
   let mine = {};
   try { mine = JSON.parse(localStorage.getItem('mine') || '{}'); } catch (e) {}
-  const saveMine = () => { try { localStorage.setItem('mine', JSON.stringify(mine)); } catch (e) {} };
+  // På Cloudflare (bakom inloggning) synkas markeringarna via /api/mine; annars bara lokalt
+  let cloud = false;
+  const saveMine = () => {
+    try { localStorage.setItem('mine', JSON.stringify(mine)); } catch (e) {}
+    if (cloud) fetch('api/mine', {method: 'PUT', body: JSON.stringify(mine), credentials: 'same-origin'}).catch(() => {});
+  };
+  fetch('api/mine', {credentials: 'same-origin'}).then((r) => r.ok ? r.json() : null).then((srv) => {
+    if (!srv) return;
+    cloud = true;
+    let first = true;
+    try { first = !localStorage.getItem('mineSynced'); localStorage.setItem('mineSynced', '1'); } catch (e) {}
+    mine = first ? Object.assign({}, mine, srv) : srv;  // första gången: slå ihop med det som sparats lokalt
+    saveMine(); drawMine(); apply();
+  }).catch(() => {});
   const stakeOf = (t) => {
     const el = t.querySelector('.stake b');
     const v = el ? parseInt(el.textContent.replace(/\D/g, ''), 10) : NaN;
