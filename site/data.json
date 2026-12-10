@@ -1,580 +1,6 @@
 {
- "generated": "2026-12-09T22:21:28.013105+00:00",
+ "generated": "2026-12-10T07:31:48.599190+00:00",
  "matches": [
-  {
-   "id": "90941f0ac4b961cf3e119d5dce65ccfa",
-   "comp": "CL",
-   "kickoff": "2026-12-09T20:00:00Z",
-   "home": "Arsenal",
-   "away": "Real Madrid",
-   "atg": "https://www.atg.se/sport#event/1028943172",
-   "started": true,
-   "markets": [
-    {
-     "market": "h2h",
-     "point": 0.0,
-     "rows": [
-      {
-       "sel": "1",
-       "label": "Arsenal",
-       "odds": 2.33,
-       "fair_p": 0.4218433490884538,
-       "model_p": 0.46986897759952484,
-       "edge": -0.017104996623902635,
-       "model_edge": 0.09479471780689286,
-       "signal": null,
-       "stake": 0
-      },
-      {
-       "sel": "X",
-       "label": "Oavgjort",
-       "odds": 3.75,
-       "fair_p": 0.24814314652261985,
-       "model_p": 0.22916109801064924,
-       "edge": -0.06946320054017563,
-       "model_edge": -0.14064588246006537,
-       "signal": null,
-       "stake": 0
-      },
-      {
-       "sel": "2",
-       "label": "Real Madrid",
-       "odds": 3.05,
-       "fair_p": 0.33001350438892635,
-       "model_p": 0.3009699243898259,
-       "edge": 0.006541188386225194,
-       "model_edge": -0.08204173061103104,
-       "signal": null,
-       "stake": 0
-      }
-     ]
-    },
-    {
-     "market": "totals",
-     "point": 2.5,
-     "rows": [
-      {
-       "sel": "Over",
-       "label": "Över 2,5 mål",
-       "odds": 1.68,
-       "fair_p": 0.5920047191227309,
-       "model_p": 0.5660131896931014,
-       "edge": -0.0054320718738121165,
-       "model_edge": -0.049097841315589585,
-       "signal": null,
-       "stake": 0
-      },
-      {
-       "sel": "Under",
-       "label": "Under 2,5 mål",
-       "odds": 2.2,
-       "fair_p": 0.4079952808772691,
-       "model_p": 0.43398681030689856,
-       "edge": -0.10241038207000785,
-       "model_edge": -0.045229017324823095,
-       "signal": null,
-       "stake": 0
-      }
-     ]
-    },
-    {
-     "market": "totals",
-     "point": 3.5,
-     "rows": [
-      {
-       "sel": "Over",
-       "label": "Över 3,5 mål",
-       "odds": 2.75,
-       "fair_p": 0.37721901347068276,
-       "model_p": 0.34205726260555763,
-       "edge": 0.03735228704437765,
-       "model_edge": -0.059342527834716496,
-       "signal": "svag",
-       "stake": 0.0026680205031698323
-      },
-      {
-       "sel": "Under",
-       "label": "Under 3,5 mål",
-       "odds": 1.47,
-       "fair_p": 0.6227809865293172,
-       "model_p": 0.6579427373944424,
-       "edge": -0.08451194980190369,
-       "model_edge": -0.03282417603016963,
-       "signal": null,
-       "stake": 0
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "30e99708798a975dc6d3c7ae8f72062f",
-   "comp": "CL",
-   "kickoff": "2026-12-09T20:00:00Z",
-   "home": "PSV Eindhoven",
-   "away": "Ath Madrid",
-   "atg": "https://www.atg.se/sport#event/1028943184",
-   "started": true,
-   "markets": [
-    {
-     "market": "h2h",
-     "point": 0.0,
-     "rows": [
-      {
-       "sel": "1",
-       "label": "PSV Eindhoven",
-       "odds": 3.95,
-       "fair_p": 0.2326001759577701,
-       "model_p": 0.3804537459902589,
-       "edge": -0.08122930496680802,
-       "model_edge": 0.5027922966615226,
-       "signal": null,
-       "stake": 0
-      },
-      {
-       "sel": "X",
-       "label": "Oavgjort",
-       "odds": 4.2,
-       "fair_p": 0.24562105094777253,
-       "model_p": 0.1979153508161739,
-       "edge": 0.031608413980644734,
-       "model_edge": -0.1687555265720696,
-       "signal": "svag",
-       "stake": 0.001234703671118935
-      },
-      {
-       "sel": "2",
-       "label": "Ath Madrid",
-       "odds": 1.82,
-       "fair_p": 0.5217787730944573,
-       "model_p": 0.42163090319356733,
-       "edge": -0.05036263296808763,
-       "model_edge": -0.23263175618770748,
-       "signal": null,
-       "stake": 0
-      }
-     ]
-    },
-    {
-     "market": "totals",
-     "point": 3.5,
-     "rows": [
-      {
-       "sel": "Over",
-       "label": "Över 3,5 mål",
-       "odds": 2.12,
-       "fair_p": 0.42921765699778547,
-       "model_p": 0.5786387011996433,
-       "edge": -0.09005856716469474,
-       "model_edge": 0.226714046543244,
-       "signal": null,
-       "stake": 0
-      },
-      {
-       "sel": "Under",
-       "label": "Under 3,5 mål",
-       "odds": 1.73,
-       "fair_p": 0.5707823430022145,
-       "model_p": 0.42136129880035667,
-       "edge": -0.012546546606168829,
-       "model_edge": -0.271044953075383,
-       "signal": null,
-       "stake": 0
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "a0b196dc9126e2ff5b24e07f0b7cbad1",
-   "comp": "CL",
-   "kickoff": "2026-12-09T20:00:00Z",
-   "home": "Lens",
-   "away": "Bodo/Glimt",
-   "atg": "https://www.atg.se/sport#event/1028943185",
-   "started": true,
-   "markets": [
-    {
-     "market": "h2h",
-     "point": 0.0,
-     "rows": [
-      {
-       "sel": "1",
-       "label": "Lens",
-       "odds": 2.5,
-       "fair_p": 0.4045981673703424,
-       "model_p": 0.527488547495763,
-       "edge": 0.011495418425855997,
-       "model_edge": 0.3187213687394075,
-       "signal": null,
-       "stake": 0
-      },
-      {
-       "sel": "X",
-       "label": "Oavgjort",
-       "odds": 3.9,
-       "fair_p": 0.253267943730526,
-       "model_p": 0.20886036616423487,
-       "edge": -0.012255019450948534,
-       "model_edge": -0.18544457195948405,
-       "signal": null,
-       "stake": 0
-      },
-      {
-       "sel": "2",
-       "label": "Bodo/Glimt",
-       "odds": 2.7,
-       "fair_p": 0.3421338888991316,
-       "model_p": 0.26365108634000217,
-       "edge": -0.07623849997234466,
-       "model_edge": -0.28814206688199406,
-       "signal": null,
-       "stake": 0
-      }
-     ]
-    },
-    {
-     "market": "totals",
-     "point": 3.5,
-     "rows": [
-      {
-       "sel": "Over",
-       "label": "Över 3,5 mål",
-       "odds": 2.04,
-       "fair_p": 0.45780051150895135,
-       "model_p": 0.4212131688956782,
-       "edge": -0.06608695652173924,
-       "model_edge": -0.1407251354528164,
-       "signal": null,
-       "stake": 0
-      },
-      {
-       "sel": "Under",
-       "label": "Under 3,5 mål",
-       "odds": 1.8,
-       "fair_p": 0.5421994884910486,
-       "model_p": 0.5787868311043218,
-       "edge": -0.024040920716112524,
-       "model_edge": 0.04181629598777925,
-       "signal": null,
-       "stake": 0
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "035ff956c73ea2a9700fef5aaa880268",
-   "comp": "CL",
-   "kickoff": "2026-12-09T20:00:00Z",
-   "home": "Dortmund",
-   "away": "Inter",
-   "atg": "https://www.atg.se/sport#event/1028943177",
-   "started": true,
-   "markets": [
-    {
-     "market": "h2h",
-     "point": 0.0,
-     "rows": [
-      {
-       "sel": "1",
-       "label": "Dortmund",
-       "odds": 2.75,
-       "fair_p": 0.3401907417570193,
-       "model_p": 0.4425119488128881,
-       "edge": -0.06447546016819694,
-       "model_edge": 0.2169078592354423,
-       "signal": null,
-       "stake": 0
-      },
-      {
-       "sel": "X",
-       "label": "Oavgjort",
-       "odds": 3.85,
-       "fair_p": 0.259666869373044,
-       "model_p": 0.2119764212712205,
-       "edge": -0.0002825529137805427,
-       "model_edge": -0.18389077810580112,
-       "signal": null,
-       "stake": 0
-      },
-      {
-       "sel": "2",
-       "label": "Inter",
-       "odds": 2.5,
-       "fair_p": 0.40014238886993664,
-       "model_p": 0.34551162991589146,
-       "edge": 0.00035597217484162336,
-       "model_edge": -0.1362209252102713,
-       "signal": null,
-       "stake": 0
-      }
-     ]
-    },
-    {
-     "market": "totals",
-     "point": 3.5,
-     "rows": [
-      {
-       "sel": "Over",
-       "label": "Över 3,5 mål",
-       "odds": 2.18,
-       "fair_p": 0.4257721201444371,
-       "model_p": 0.46420891988949525,
-       "edge": -0.0718167780851271,
-       "model_edge": 0.011975445359099668,
-       "signal": null,
-       "stake": 0
-      },
-      {
-       "sel": "Under",
-       "label": "Under 3,5 mål",
-       "odds": 1.7,
-       "fair_p": 0.5742278798555629,
-       "model_p": 0.5357910801105048,
-       "edge": -0.0238126042455431,
-       "model_edge": -0.08915516381214184,
-       "signal": null,
-       "stake": 0
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "1acb765b628f5ee04071df556d5fe842",
-   "comp": "CL",
-   "kickoff": "2026-12-09T20:00:00Z",
-   "home": "LASK",
-   "away": "Fenerbahce",
-   "atg": "https://www.atg.se/sport#event/1028943179",
-   "started": true,
-   "markets": [
-    {
-     "market": "h2h",
-     "point": 0.0,
-     "rows": [
-      {
-       "sel": "1",
-       "label": "LASK",
-       "odds": 2.95,
-       "fair_p": 0.32950705046031925,
-       "model_p": 0.3627853033368384,
-       "edge": -0.027954201142058155,
-       "model_edge": 0.0702166448436734,
-       "signal": null,
-       "stake": 0
-      },
-      {
-       "sel": "X",
-       "label": "Oavgjort",
-       "odds": 3.95,
-       "fair_p": 0.2500874024006526,
-       "model_p": 0.21014557242563336,
-       "edge": -0.012154760517422258,
-       "model_edge": -0.1699249889187482,
-       "signal": null,
-       "stake": 0
-      },
-      {
-       "sel": "2",
-       "label": "Fenerbahce",
-       "odds": 2.32,
-       "fair_p": 0.42040554713902806,
-       "model_p": 0.4270691242375283,
-       "edge": -0.02465913063745495,
-       "model_edge": -0.009199631768934458,
-       "signal": null,
-       "stake": 0
-      }
-     ]
-    },
-    {
-     "market": "totals",
-     "point": 3.5,
-     "rows": [
-      {
-       "sel": "Over",
-       "label": "Över 3,5 mål",
-       "odds": 2.16,
-       "fair_p": 0.45371205875706744,
-       "model_p": 0.4827575461339327,
-       "edge": -0.019981953084734272,
-       "model_edge": 0.04275629964929473,
-       "signal": null,
-       "stake": 0
-      },
-      {
-       "sel": "Under",
-       "label": "Under 3,5 mål",
-       "odds": 1.71,
-       "fair_p": 0.5462879412429326,
-       "model_p": 0.5172424538660674,
-       "edge": -0.06584762047458537,
-       "model_edge": -0.11551540388902481,
-       "signal": null,
-       "stake": 0
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "2de9daab886f1298c62e23c7439b5a81",
-   "comp": "CL",
-   "kickoff": "2026-12-09T20:00:00Z",
-   "home": "Stuttgart",
-   "away": "Lille",
-   "atg": "https://www.atg.se/sport#event/1028943191",
-   "started": true,
-   "markets": [
-    {
-     "market": "h2h",
-     "point": 0.0,
-     "rows": [
-      {
-       "sel": "1",
-       "label": "Stuttgart",
-       "odds": 2.0,
-       "fair_p": 0.4595715953362119,
-       "model_p": 0.3701620935339412,
-       "edge": -0.08085680932757622,
-       "model_edge": -0.2596758129321176,
-       "signal": null,
-       "stake": 0
-      },
-      {
-       "sel": "X",
-       "label": "Oavgjort",
-       "odds": 4.0,
-       "fair_p": 0.2504606123683212,
-       "model_p": 0.24588295069534966,
-       "edge": 0.001842449473284713,
-       "model_edge": -0.016468197218601377,
-       "signal": null,
-       "stake": 0
-      },
-      {
-       "sel": "2",
-       "label": "Lille",
-       "odds": 3.55,
-       "fair_p": 0.28996779229546704,
-       "model_p": 0.38395495577070915,
-       "edge": 0.029385662648907962,
-       "model_edge": 0.36304009298601736,
-       "signal": "svag",
-       "stake": 0.0014404736592601942
-      }
-     ]
-    },
-    {
-     "market": "totals",
-     "point": 3.5,
-     "rows": [
-      {
-       "sel": "Over",
-       "label": "Över 3,5 mål",
-       "odds": 2.12,
-       "fair_p": 0.43386523356885864,
-       "model_p": 0.28597900062661635,
-       "edge": -0.08020570483401968,
-       "model_edge": -0.3937245186715733,
-       "signal": null,
-       "stake": 0
-      },
-      {
-       "sel": "Under",
-       "label": "Under 3,5 mål",
-       "odds": 1.73,
-       "fair_p": 0.5661347664311414,
-       "model_p": 0.7140209993733837,
-       "edge": -0.020586854074125416,
-       "model_edge": 0.23525632891595372,
-       "signal": null,
-       "stake": 0
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "d4ac366d8f949adc772695474ea5487e",
-   "comp": "CL",
-   "kickoff": "2026-12-09T20:00:00Z",
-   "home": "Liverpool",
-   "away": "Porto",
-   "atg": "https://www.atg.se/sport#event/1028943174",
-   "started": true,
-   "markets": [
-    {
-     "market": "h2h",
-     "point": 0.0,
-     "rows": [
-      {
-       "sel": "1",
-       "label": "Liverpool",
-       "odds": 1.63,
-       "fair_p": 0.5922195814090284,
-       "model_p": 0.48460246989017824,
-       "edge": -0.034682082303283734,
-       "model_edge": -0.21009797407900954,
-       "signal": null,
-       "stake": 0
-      },
-      {
-       "sel": "X",
-       "label": "Oavgjort",
-       "odds": 4.4,
-       "fair_p": 0.22363536640620654,
-       "model_p": 0.22682665395304183,
-       "edge": -0.01600438781269109,
-       "model_edge": -0.0019627226066158965,
-       "signal": null,
-       "stake": 0
-      },
-      {
-       "sel": "2",
-       "label": "Porto",
-       "odds": 5.5,
-       "fair_p": 0.18414505218476507,
-       "model_p": 0.28857087615677984,
-       "edge": 0.012797787016207929,
-       "model_edge": 0.5871398188622892,
-       "signal": null,
-       "stake": 0
-      }
-     ]
-    },
-    {
-     "market": "totals",
-     "point": 3.5,
-     "rows": [
-      {
-       "sel": "Over",
-       "label": "Över 3,5 mål",
-       "odds": 2.33,
-       "fair_p": 0.4142530798460151,
-       "model_p": 0.3456832967831735,
-       "edge": -0.034790323958784786,
-       "model_edge": -0.19455791849520576,
-       "signal": null,
-       "stake": 0
-      },
-      {
-       "sel": "Under",
-       "label": "Under 3,5 mål",
-       "odds": 1.62,
-       "fair_p": 0.5857469201539849,
-       "model_p": 0.6543167032168264,
-       "edge": -0.05108998935054443,
-       "model_edge": 0.05999305921125897,
-       "signal": null,
-       "stake": 0
-      }
-     ]
-    }
-   ]
-  },
   {
    "id": "29b7977e60b22e9a6f53559a55d5c4e9",
    "comp": "EL",
@@ -592,10 +18,10 @@
        "sel": "1",
        "label": "AZ Alkmaar",
        "odds": 1.44,
-       "fair_p": 0.6676228731890496,
-       "model_p": 0.5973005008071295,
-       "edge": -0.03862306260776871,
-       "model_edge": -0.13988727883773355,
+       "fair_p": 0.674032971055032,
+       "model_p": 0.5973000159004592,
+       "edge": -0.029392521680753902,
+       "model_edge": -0.13988797710333878,
        "signal": null,
        "stake": 0
       },
@@ -603,10 +29,10 @@
        "sel": "X",
        "label": "Oavgjort",
        "odds": 5.2,
-       "fair_p": 0.1903716707707389,
-       "model_p": 0.211550469355802,
-       "edge": -0.010067311992157602,
-       "model_edge": 0.10006244065017045,
+       "fair_p": 0.1835937425921325,
+       "model_p": 0.2115496398476765,
+       "edge": -0.045312538520910994,
+       "model_edge": 0.10005812720791774,
        "signal": null,
        "stake": 0
       },
@@ -614,10 +40,10 @@
        "sel": "2",
        "label": "Sturm Graz",
        "odds": 7.0,
-       "fair_p": 0.14200545604021145,
-       "model_p": 0.19114902983706844,
-       "edge": -0.00596180771851984,
-       "model_edge": 0.33804320885947914,
+       "fair_p": 0.14237328635283542,
+       "model_p": 0.19115034425186422,
+       "edge": -0.0033869955301520926,
+       "model_edge": 0.3380524097630495,
        "signal": null,
        "stake": 0
       }
@@ -631,10 +57,10 @@
        "sel": "Over",
        "label": "Över 3,5 mål",
        "odds": 2.18,
-       "fair_p": 0.41522421843025514,
-       "model_p": 0.31344229353739494,
-       "edge": -0.09481120382204378,
-       "model_edge": -0.316695800088479,
+       "fair_p": 0.43268730502927166,
+       "model_p": 0.31344771655845943,
+       "edge": -0.056741675036187655,
+       "model_edge": -0.3166839779025584,
        "signal": null,
        "stake": 0
       },
@@ -642,10 +68,10 @@
        "sel": "Under",
        "label": "Under 3,5 mål",
        "odds": 1.7,
-       "fair_p": 0.5847757815697449,
-       "model_p": 0.686557706462605,
-       "edge": -0.005881171331433732,
-       "model_edge": 0.16714810098642863,
+       "fair_p": 0.5673126949707283,
+       "model_p": 0.6865522834415405,
+       "edge": -0.03556841854976189,
+       "model_edge": 0.16713888185061876,
        "signal": null,
        "stake": 0
       }
@@ -670,9 +96,9 @@
        "sel": "1",
        "label": "Anderlecht",
        "odds": 2.7,
-       "fair_p": 0.3654447641686475,
+       "fair_p": 0.3651336560724057,
        "model_p": null,
-       "edge": -0.013299136744651663,
+       "edge": -0.014139128604504503,
        "model_edge": null,
        "signal": null,
        "stake": 0
@@ -681,9 +107,9 @@
        "sel": "X",
        "label": "Oavgjort",
        "odds": 3.8,
-       "fair_p": 0.25322156887276365,
+       "fair_p": 0.2569459061250263,
        "model_p": null,
-       "edge": -0.03775803828349822,
+       "edge": -0.023605556724900056,
        "model_edge": null,
        "signal": null,
        "stake": 0
@@ -692,9 +118,9 @@
        "sel": "2",
        "label": "TSG Hoffenheim",
        "odds": 2.55,
-       "fair_p": 0.3813336669585888,
+       "fair_p": 0.37792043780256784,
        "model_p": null,
-       "edge": -0.0275991492555987,
+       "edge": -0.03630288360345202,
        "model_edge": null,
        "signal": null,
        "stake": 0
@@ -709,9 +135,9 @@
        "sel": "Over",
        "label": "Över 3,5 mål",
        "odds": 2.3,
-       "fair_p": 0.4175414941968436,
+       "fair_p": 0.42803073699735517,
        "model_p": null,
-       "edge": -0.03965456334725981,
+       "edge": -0.015529304906083174,
        "model_edge": null,
        "signal": null,
        "stake": 0
@@ -720,9 +146,9 @@
        "sel": "Under",
        "label": "Under 3,5 mål",
        "odds": 1.64,
-       "fair_p": 0.5824585058031564,
+       "fair_p": 0.5719692630026448,
        "model_p": null,
-       "edge": -0.04476805048282362,
+       "edge": -0.0619704086756625,
        "model_edge": null,
        "signal": null,
        "stake": 0
@@ -748,9 +174,9 @@
        "sel": "1",
        "label": "Marseille",
        "odds": 2.43,
-       "fair_p": 0.3961107556235399,
+       "fair_p": 0.41498248450552416,
        "model_p": null,
-       "edge": -0.0374508638347979,
+       "edge": 0.008407437348423752,
        "model_edge": null,
        "signal": null,
        "stake": 0
@@ -759,9 +185,9 @@
        "sel": "X",
        "label": "Oavgjort",
        "odds": 3.5,
-       "fair_p": 0.2680860086402411,
+       "fair_p": 0.2697386149285907,
        "model_p": null,
-       "edge": -0.06169896975915612,
+       "edge": -0.055914847749932606,
        "model_edge": null,
        "signal": null,
        "stake": 0
@@ -770,12 +196,12 @@
        "sel": "2",
        "label": "Celta Vigo",
        "odds": 3.1,
-       "fair_p": 0.33580323573621895,
+       "fair_p": 0.3152789005658852,
        "model_p": null,
-       "edge": 0.04099003078227881,
+       "edge": -0.022635408245755828,
        "model_edge": null,
-       "signal": "svag",
-       "stake": 0.002439882784659453
+       "signal": null,
+       "stake": 0
       }
      ]
     },
@@ -786,10 +212,10 @@
       {
        "sel": "Over",
        "label": "Över 2,5 mål",
-       "odds": 1.89,
-       "fair_p": 0.5380622687413102,
+       "odds": 1.93,
+       "fair_p": 0.5244215938303342,
        "model_p": null,
-       "edge": 0.016937687921076305,
+       "edge": 0.012133676092544787,
        "model_edge": null,
        "signal": null,
        "stake": 0
@@ -797,10 +223,10 @@
       {
        "sel": "Under",
        "label": "Under 2,5 mål",
-       "odds": 1.93,
-       "fair_p": 0.46193773125868975,
+       "odds": 1.88,
+       "fair_p": 0.47557840616966585,
        "model_p": null,
-       "edge": -0.10846017867072877,
+       "edge": -0.10591259640102824,
        "model_edge": null,
        "signal": null,
        "stake": 0
@@ -826,9 +252,9 @@
        "sel": "1",
        "label": "Omonoia FC",
        "odds": 3.25,
-       "fair_p": 0.2995707903880405,
+       "fair_p": 0.3029112374129644,
        "model_p": null,
-       "edge": -0.02639493123886827,
+       "edge": -0.015538478407865708,
        "model_edge": null,
        "signal": null,
        "stake": 0
@@ -837,9 +263,9 @@
        "sel": "X",
        "label": "Oavgjort",
        "odds": 3.9,
-       "fair_p": 0.25384682764460276,
+       "fair_p": 0.2584842559257296,
        "model_p": null,
-       "edge": -0.009997372186049236,
+       "edge": 0.008088598110345346,
        "model_edge": null,
        "signal": null,
        "stake": 0
@@ -848,9 +274,9 @@
        "sel": "2",
        "label": "Celtic",
        "odds": 2.2,
-       "fair_p": 0.4465823819673567,
+       "fair_p": 0.4386045066613059,
        "model_p": null,
-       "edge": -0.017518759671815154,
+       "edge": -0.0350700853451269,
        "model_edge": null,
        "signal": null,
        "stake": 0
@@ -865,9 +291,9 @@
        "sel": "Over",
        "label": "Över 2,5 mål",
        "odds": 1.55,
-       "fair_p": 0.6086275596020507,
+       "fair_p": 0.6066923998935889,
        "model_p": null,
-       "edge": -0.05662728261682137,
+       "edge": -0.059626780164937165,
        "model_edge": null,
        "signal": null,
        "stake": 0
@@ -876,9 +302,9 @@
        "sel": "Under",
        "label": "Under 2,5 mål",
        "odds": 2.5,
-       "fair_p": 0.3913724403979493,
+       "fair_p": 0.3933076001064111,
        "model_p": null,
-       "edge": -0.021568899005126818,
+       "edge": -0.016730999733972296,
        "model_edge": null,
        "signal": null,
        "stake": 0
@@ -893,9 +319,9 @@
        "sel": "Over",
        "label": "Över 3,5 mål",
        "odds": 2.38,
-       "fair_p": 0.3853513259302884,
+       "fair_p": 0.3833251737077712,
        "model_p": null,
-       "edge": -0.08286384428591365,
+       "edge": -0.08768608657550458,
        "model_edge": null,
        "signal": null,
        "stake": 0
@@ -904,9 +330,9 @@
        "sel": "Under",
        "label": "Under 3,5 mål",
        "odds": 1.6,
-       "fair_p": 0.6146486740697116,
+       "fair_p": 0.6166748262922288,
        "model_p": null,
-       "edge": -0.01656212148846148,
+       "edge": -0.013320277932433844,
        "model_edge": null,
        "signal": null,
        "stake": 0
@@ -932,31 +358,31 @@
        "sel": "1",
        "label": "Jagiellonia Białystok",
        "odds": 4.9,
-       "fair_p": 0.21076233183856505,
+       "fair_p": 0.21418820372206987,
        "model_p": null,
-       "edge": 0.03273542600896873,
+       "edge": 0.04952219823814241,
        "model_edge": null,
        "signal": "svag",
-       "stake": 0.001049212372082331
+       "stake": 0.0015872499435302054
       },
       {
        "sel": "X",
        "label": "Oavgjort",
        "odds": 4.5,
-       "fair_p": 0.22720478325859492,
+       "fair_p": 0.22941485327577152,
        "model_p": null,
-       "edge": 0.022421524663677195,
+       "edge": 0.032366839740971765,
        "model_edge": null,
        "signal": "svag",
-       "stake": 0.0008007687379884712
+       "stake": 0.001155958562177563
       },
       {
        "sel": "2",
        "label": "Crystal Palace",
        "odds": 1.68,
-       "fair_p": 0.5620328849028401,
+       "fair_p": 0.5563969430021585,
        "model_p": null,
-       "edge": -0.055784753363228634,
+       "edge": -0.06525313575637381,
        "model_edge": null,
        "signal": null,
        "stake": 0
@@ -971,9 +397,9 @@
        "sel": "Over",
        "label": "Över 3,5 mål",
        "odds": 2.35,
-       "fair_p": 0.3884365078409089,
+       "fair_p": 0.3863841579404904,
        "model_p": null,
-       "edge": -0.0871742065738641,
+       "edge": -0.09199722883984751,
        "model_edge": null,
        "signal": null,
        "stake": 0
@@ -982,9 +408,9 @@
        "sel": "Under",
        "label": "Under 3,5 mål",
        "odds": 1.61,
-       "fair_p": 0.6115634921590911,
+       "fair_p": 0.6136158420595096,
        "model_p": null,
-       "edge": -0.015382777623863197,
+       "edge": -0.0120784942841895,
        "model_edge": null,
        "signal": null,
        "stake": 0
@@ -1010,10 +436,10 @@
        "sel": "1",
        "label": "Rennes",
        "odds": 1.81,
-       "fair_p": 0.5462622753690961,
-       "model_p": 0.5533703593728577,
-       "edge": -0.01126528158193607,
-       "model_edge": 0.001600350464872502,
+       "fair_p": 0.5382757169262303,
+       "model_p": 0.5533702135974004,
+       "edge": -0.02572095236352312,
+       "model_edge": 0.0016000866112946266,
        "signal": null,
        "stake": 0
       },
@@ -1021,10 +447,10 @@
        "sel": "X",
        "label": "Oavgjort",
        "odds": 4.1,
-       "fair_p": 0.23622152448393344,
-       "model_p": 0.20662023721651862,
-       "edge": -0.03149174961587298,
-       "model_edge": -0.1528570274122737,
+       "fair_p": 0.24101897772816283,
+       "model_p": 0.20661949549240932,
+       "edge": -0.011822191314532438,
+       "model_edge": -0.15286006848112188,
        "signal": null,
        "stake": 0
       },
@@ -1032,10 +458,10 @@
        "sel": "2",
        "label": "Dinamo Zagreb",
        "odds": 4.4,
-       "fair_p": 0.2175162001469704,
-       "model_p": 0.24000940341062368,
-       "edge": -0.0429287193533302,
-       "model_edge": 0.05604137500674433,
+       "fair_p": 0.22070530534560695,
+       "model_p": 0.24001029091019033,
+       "edge": -0.028896656479329375,
+       "model_edge": 0.05604528000483744,
        "signal": null,
        "stake": 0
       }
@@ -1049,10 +475,10 @@
        "sel": "Over",
        "label": "Över 2,5 mål",
        "odds": 1.68,
-       "fair_p": 0.5939071123089751,
-       "model_p": 0.6277644471155708,
-       "edge": -0.0022360513209218613,
-       "model_edge": 0.05464427115415882,
+       "fair_p": 0.5988659165964818,
+       "model_p": 0.6277694553228101,
+       "edge": 0.006094739882089417,
+       "model_edge": 0.054652684942321006,
        "signal": null,
        "stake": 0
       },
@@ -1060,10 +486,10 @@
        "sel": "Under",
        "label": "Under 2,5 mål",
        "odds": 2.23,
-       "fair_p": 0.4060928876910249,
-       "model_p": 0.3722355528844292,
-       "edge": -0.09441286044901442,
-       "model_edge": -0.16991471706772288,
+       "fair_p": 0.4011340834035182,
+       "model_p": 0.37223054467718986,
+       "edge": -0.10547099401015447,
+       "model_edge": -0.16992588536986664,
        "signal": null,
        "stake": 0
       }
@@ -1088,31 +514,31 @@
        "sel": "1",
        "label": "FC Ararat-Armenia",
        "odds": 7.0,
-       "fair_p": 0.15908087060418366,
+       "fair_p": 0.15559087447435516,
        "model_p": null,
-       "edge": 0.11356609422928554,
+       "edge": 0.08913612132048598,
        "model_edge": null,
        "signal": "svag",
-       "stake": 0.0023659602964434486
+       "stake": 0.0018570025275101247
       },
       {
        "sel": "X",
        "label": "Oavgjort",
-       "odds": 5.8,
-       "fair_p": 0.17826502012045814,
+       "odds": 5.75,
+       "fair_p": 0.19050693685639547,
        "model_p": null,
-       "edge": 0.03393711669865729,
+       "edge": 0.09541488692427391,
        "model_edge": null,
        "signal": "svag",
-       "stake": 0.0008837790806942002
+       "stake": 0.002510918076954577
       },
       {
        "sel": "2",
        "label": "NEC Nijmegen",
        "odds": 1.41,
-       "fair_p": 0.6626541092753582,
+       "fair_p": 0.6539021886692493,
        "model_p": null,
-       "edge": -0.06565770592174502,
+       "edge": -0.07799791397635847,
        "model_edge": null,
        "signal": null,
        "stake": 0
@@ -1126,10 +552,10 @@
       {
        "sel": "Over",
        "label": "Över 3,5 mål",
-       "odds": 1.96,
+       "odds": 2.02,
        "fair_p": 0.47409326424870474,
        "model_p": null,
-       "edge": -0.07077720207253868,
+       "edge": -0.042331606217616446,
        "model_edge": null,
        "signal": null,
        "stake": 0
@@ -1137,10 +563,10 @@
       {
        "sel": "Under",
        "label": "Under 3,5 mål",
-       "odds": 1.85,
+       "odds": 1.81,
        "fair_p": 0.5259067357512953,
        "model_p": null,
-       "edge": -0.027072538860103634,
+       "edge": -0.0481088082901554,
        "model_edge": null,
        "signal": null,
        "stake": 0
@@ -1166,32 +592,32 @@
        "sel": "1",
        "label": "Hapoel Be'er Sheva",
        "odds": 10.0,
-       "fair_p": 0.09777821078675718,
-       "model_p": 0.14099441012522998,
-       "edge": -0.022217892132428196,
-       "model_edge": 0.40994410125229974,
+       "fair_p": 0.0927752005049591,
+       "model_p": 0.14099692912406045,
+       "edge": -0.0722479949504089,
+       "model_edge": 0.40996929124060455,
        "signal": null,
        "stake": 0
       },
       {
        "sel": "X",
        "label": "Oavgjort",
-       "odds": 6.5,
-       "fair_p": 0.1401725591132782,
-       "model_p": 0.2041845560361473,
-       "edge": -0.08887836576369179,
-       "model_edge": 0.32719961423495736,
+       "odds": 6.4,
+       "fair_p": 0.14602984732049454,
+       "model_p": 0.20418422355381724,
+       "edge": -0.06540897714883487,
+       "model_edge": 0.30677903074443047,
        "signal": null,
        "stake": 0
       },
       {
        "sel": "2",
        "label": "Juventus",
-       "odds": 1.28,
-       "fair_p": 0.7620492300999646,
-       "model_p": 0.6548210338386227,
-       "edge": -0.024576985472045232,
-       "model_edge": -0.161829076686563,
+       "odds": 1.3,
+       "fair_p": 0.7611949521745462,
+       "model_p": 0.6548188473221224,
+       "edge": -0.010446562173089813,
+       "model_edge": -0.1487354984812409,
        "signal": null,
        "stake": 0
       }
@@ -1204,22 +630,22 @@
       {
        "sel": "Over",
        "label": "Över 3,5 mål",
-       "odds": 1.94,
-       "fair_p": 0.4420540413564721,
-       "model_p": 0.26446738477721904,
-       "edge": -0.1424151597684442,
-       "model_edge": -0.48693327353219507,
+       "odds": 2.0,
+       "fair_p": 0.43618139839798387,
+       "model_p": 0.2644726813183581,
+       "edge": -0.12763720320403227,
+       "model_edge": -0.4710546373632838,
        "signal": null,
        "stake": 0
       },
       {
        "sel": "Under",
        "label": "Under 3,5 mål",
-       "odds": 1.82,
-       "fair_p": 0.5579459586435279,
-       "model_p": 0.735532615222781,
-       "edge": 0.015461644731220803,
-       "model_edge": 0.3386693597054615,
+       "odds": 1.78,
+       "fair_p": 0.5638186016020161,
+       "model_p": 0.7355273186816419,
+       "edge": 0.0035971108515886474,
+       "model_edge": 0.3092386272533225,
        "signal": null,
        "stake": 0
       }
@@ -1244,9 +670,9 @@
        "sel": "1",
        "label": "NK Celje",
        "odds": 6.1,
-       "fair_p": 0.15455503440295887,
+       "fair_p": 0.15099337748344369,
        "model_p": null,
-       "edge": -0.05721429014195101,
+       "edge": -0.07894039735099356,
        "model_edge": null,
        "signal": null,
        "stake": 0
@@ -1255,9 +681,9 @@
        "sel": "X",
        "label": "Oavgjort",
        "odds": 4.5,
-       "fair_p": 0.21813335537326695,
+       "fair_p": 0.21225165562913906,
        "model_p": null,
-       "edge": -0.018399900820298742,
+       "edge": -0.044867549668874185,
        "model_edge": null,
        "signal": null,
        "stake": 0
@@ -1266,9 +692,9 @@
        "sel": "2",
        "label": "Olympiakos Piraeus",
        "odds": 1.57,
-       "fair_p": 0.6273116102237742,
+       "fair_p": 0.6367549668874172,
        "model_p": null,
-       "edge": -0.01512077194867445,
+       "edge": -0.00029470198675496384,
        "model_edge": null,
        "signal": null,
        "stake": 0
@@ -1283,9 +709,9 @@
        "sel": "Over",
        "label": "Över 2,5 mål",
        "odds": 1.64,
-       "fair_p": 0.5777531380998213,
+       "fair_p": 0.5776777089549718,
        "model_p": null,
-       "edge": -0.05248485351629306,
+       "edge": -0.05260855731384628,
        "model_edge": null,
        "signal": null,
        "stake": 0
@@ -1294,9 +720,9 @@
        "sel": "Under",
        "label": "Under 2,5 mål",
        "odds": 2.28,
-       "fair_p": 0.4222468619001787,
+       "fair_p": 0.42232229104502816,
        "model_p": null,
-       "edge": -0.03727715486759264,
+       "edge": -0.037105176417335906,
        "model_edge": null,
        "signal": null,
        "stake": 0
@@ -1321,33 +747,33 @@
       {
        "sel": "1",
        "label": "Milan",
-       "odds": 1.83,
-       "fair_p": 0.5438507204421147,
-       "model_p": 0.539982602001203,
-       "edge": -0.004753181590930078,
-       "model_edge": -0.01183183833779855,
+       "odds": 1.8,
+       "fair_p": 0.5294818619345422,
+       "model_p": 0.539979268881143,
+       "edge": -0.04693264851782408,
+       "model_edge": -0.028037316013942548,
        "signal": null,
        "stake": 0
       },
       {
        "sel": "X",
        "label": "Oavgjort",
-       "odds": 3.8,
-       "fair_p": 0.24885714200179024,
-       "model_p": 0.24210299351307052,
-       "edge": -0.054342860393197134,
-       "model_edge": -0.0800086246503321,
+       "odds": 3.85,
+       "fair_p": 0.26258856567485434,
+       "model_p": 0.24210234896199403,
+       "edge": 0.010965977848189201,
+       "model_edge": -0.06790595649632292,
        "signal": null,
        "stake": 0
       },
       {
        "sel": "2",
        "label": "Sunderland",
-       "odds": 4.7,
-       "fair_p": 0.2072921375560951,
-       "model_p": 0.21791440448572652,
-       "edge": -0.02572695348635301,
-       "model_edge": 0.024197701082914636,
+       "odds": 4.8,
+       "fair_p": 0.2079295723906035,
+       "model_p": 0.21791838215686296,
+       "edge": -0.001938052525103262,
+       "model_edge": 0.04600823435294221,
        "signal": null,
        "stake": 0
       }
@@ -1360,22 +786,22 @@
       {
        "sel": "Over",
        "label": "Över 2,5 mål",
-       "odds": 1.95,
+       "odds": 1.94,
        "fair_p": 0.502577319587629,
-       "model_p": 0.4428686306528182,
-       "edge": -0.01997422680412353,
-       "model_edge": -0.13640617022700463,
+       "model_p": 0.44287493535993205,
+       "edge": -0.0249999999999998,
+       "model_edge": -0.14082262540173185,
        "signal": null,
        "stake": 0
       },
       {
        "sel": "Under",
        "label": "Under 2,5 mål",
-       "odds": 1.87,
+       "odds": 1.88,
        "fair_p": 0.4974226804123712,
-       "model_p": 0.5571313693471818,
-       "edge": -0.06981958762886575,
-       "model_edge": 0.04183566067923006,
+       "model_p": 0.557125064640068,
+       "edge": -0.06484536082474224,
+       "model_edge": 0.0473951215233277,
        "signal": null,
        "stake": 0
       }
@@ -1399,10 +825,10 @@
       {
        "sel": "1",
        "label": "Leverkusen",
-       "odds": 1.5,
-       "fair_p": 0.649085915372071,
+       "odds": 1.48,
+       "fair_p": 0.6722824403840199,
        "model_p": null,
-       "edge": -0.026371126941893364,
+       "edge": -0.005021988231650676,
        "model_edge": null,
        "signal": null,
        "stake": 0
@@ -1410,10 +836,10 @@
       {
        "sel": "X",
        "label": "Oavgjort",
-       "odds": 5.1,
-       "fair_p": 0.19212943095013305,
+       "odds": 5.2,
+       "fair_p": 0.17935893465469183,
        "model_p": null,
-       "edge": -0.020139902154321487,
+       "edge": -0.06733353979560253,
        "model_edge": null,
        "signal": null,
        "stake": 0
@@ -1421,10 +847,10 @@
       {
        "sel": "2",
        "label": "Besiktas JK",
-       "odds": 6.25,
-       "fair_p": 0.1587846536777959,
+       "odds": 6.4,
+       "fair_p": 0.1483586249612883,
        "model_p": null,
-       "edge": -0.0075959145137756146,
+       "edge": -0.05050480024775483,
        "model_edge": null,
        "signal": null,
        "stake": 0
@@ -1438,10 +864,10 @@
       {
        "sel": "Over",
        "label": "Över 3,5 mål",
-       "odds": 1.96,
-       "fair_p": 0.4780361757105944,
+       "odds": 1.94,
+       "fair_p": 0.5116279069767442,
        "model_p": null,
-       "edge": -0.06304909560723493,
+       "edge": -0.007441860465116301,
        "model_edge": null,
        "signal": null,
        "stake": 0
@@ -1449,10 +875,10 @@
       {
        "sel": "Under",
        "label": "Under 3,5 mål",
-       "odds": 1.85,
-       "fair_p": 0.5219638242894057,
+       "odds": 1.87,
+       "fair_p": 0.4883720930232558,
        "model_p": null,
-       "edge": -0.034366925064599485,
+       "edge": -0.08674418604651157,
        "model_edge": null,
        "signal": null,
        "stake": 0
@@ -1477,11 +903,11 @@
       {
        "sel": "1",
        "label": "Benfica",
-       "odds": 1.15,
-       "fair_p": 0.8481309330686454,
-       "model_p": 0.824302114105238,
-       "edge": -0.024649426971057875,
-       "model_edge": -0.05205256877897635,
+       "odds": 1.14,
+       "fair_p": 0.8618595320691145,
+       "model_p": 0.8243011581682387,
+       "edge": -0.017480133441209578,
+       "model_edge": -0.060296679688207955,
        "signal": null,
        "stake": 0
       },
@@ -1489,10 +915,10 @@
        "sel": "X",
        "label": "Oavgjort",
        "odds": 10.0,
-       "fair_p": 0.09620589688539857,
-       "model_p": 0.11543022461554302,
-       "edge": -0.037941031146014215,
-       "model_edge": 0.1543022461554302,
+       "fair_p": 0.09123654781828056,
+       "model_p": 0.11543024614990345,
+       "edge": -0.08763452181719444,
+       "model_edge": 0.15430246149903448,
        "signal": null,
        "stake": 0
       },
@@ -1500,12 +926,12 @@
        "sel": "2",
        "label": "OFI Crete",
        "odds": 20.0,
-       "fair_p": 0.055663170045955994,
-       "model_p": 0.06026766127921906,
-       "edge": 0.1132634009191198,
-       "model_edge": 0.20535322558438107,
-       "signal": "stark",
-       "stake": 0.0014903079068305236
+       "fair_p": 0.04690392011260487,
+       "model_p": 0.06026859568185788,
+       "edge": -0.061921597747902624,
+       "model_edge": 0.20537191363715745,
+       "signal": null,
+       "stake": 0
       }
      ]
     },
@@ -1516,11 +942,11 @@
       {
        "sel": "Over",
        "label": "Över 3,5 mål",
-       "odds": 1.64,
-       "fair_p": 0.5793797936152771,
-       "model_p": 0.4380162289448608,
-       "edge": -0.0498171384709456,
-       "model_edge": -0.2816533845304283,
+       "odds": 1.65,
+       "fair_p": 0.5804557080600082,
+       "model_p": 0.4380215568733872,
+       "edge": -0.042248081700986484,
+       "model_edge": -0.2772644311589112,
        "signal": null,
        "stake": 0
       },
@@ -1528,10 +954,10 @@
        "sel": "Under",
        "label": "Under 3,5 mål",
        "odds": 2.28,
-       "fair_p": 0.42062020638472286,
-       "model_p": 0.5619837710551392,
-       "edge": -0.04098592944283197,
-       "model_edge": 0.28132299800571725,
+       "fair_p": 0.41954429193999176,
+       "model_p": 0.5619784431266128,
+       "edge": -0.04343901437681885,
+       "model_edge": 0.2813108503286772,
        "signal": null,
        "stake": 0
       }
@@ -1555,35 +981,35 @@
       {
        "sel": "1",
        "label": "Bournemouth",
-       "odds": 1.24,
-       "fair_p": 0.7728308963155007,
-       "model_p": 0.7142260230083681,
-       "edge": -0.04168968856877908,
-       "model_edge": -0.11435973146962353,
+       "odds": 1.27,
+       "fair_p": 0.7578703032061512,
+       "model_p": 0.7142265852880871,
+       "edge": -0.037504714928187965,
+       "model_edge": -0.09293223668412931,
        "signal": null,
        "stake": 0
       },
       {
        "sel": "X",
        "label": "Oavgjort",
-       "odds": 7.5,
-       "fair_p": 0.13949203950963912,
-       "model_p": 0.17791901306607086,
-       "edge": 0.04619029632229332,
-       "model_edge": 0.33439259799553134,
-       "signal": "svag",
-       "stake": 0.0008882749292748716
+       "odds": 6.75,
+       "fair_p": 0.14739590889307994,
+       "model_p": 0.1779179507564376,
+       "edge": -0.005077614971710442,
+       "model_edge": 0.20094616760595385,
+       "signal": null,
+       "stake": 0
       },
       {
        "sel": "2",
        "label": "Plzen",
-       "odds": 13.0,
-       "fair_p": 0.0876770641748601,
-       "model_p": 0.10785496392556106,
-       "edge": 0.13980183427318127,
-       "model_edge": 0.4021145310322938,
+       "odds": 12.0,
+       "fair_p": 0.0947337879007689,
+       "model_p": 0.10785546395547527,
+       "edge": 0.1368054548092268,
+       "model_edge": 0.2942655674657031,
        "signal": "stark",
-       "stake": 0.0029125382140246098
+       "stake": 0.0031092148820278816
       }
      ]
     },
@@ -1594,22 +1020,22 @@
       {
        "sel": "Over",
        "label": "Över 3,5 mål",
-       "odds": 1.93,
+       "odds": 2.02,
        "fair_p": 0.4857881136950904,
-       "model_p": 0.29580217327700364,
-       "edge": -0.06242894056847559,
-       "model_edge": -0.429101805575383,
+       "model_p": 0.2958075627001495,
+       "edge": -0.018708010335917402,
+       "model_edge": -0.40246872334569794,
        "signal": null,
        "stake": 0
       },
       {
        "sel": "Under",
        "label": "Under 3,5 mål",
-       "odds": 1.88,
+       "odds": 1.82,
        "fair_p": 0.5142118863049095,
-       "model_p": 0.7041978267229964,
-       "edge": -0.03328165374677006,
-       "model_edge": 0.32389191423923314,
+       "model_p": 0.7041924372998505,
+       "edge": -0.06413436692506458,
+       "model_edge": 0.2816302358857279,
        "signal": null,
        "stake": 0
       }
@@ -1633,10 +1059,10 @@
       {
        "sel": "1",
        "label": "Lech Poznań",
-       "odds": 2.7,
-       "fair_p": 0.3411234554123583,
+       "odds": 2.85,
+       "fair_p": 0.34565497096359143,
        "model_p": null,
-       "edge": -0.07896667038663263,
+       "edge": -0.014883332753764411,
        "model_edge": null,
        "signal": null,
        "stake": 0
@@ -1644,10 +1070,10 @@
       {
        "sel": "X",
        "label": "Oavgjort",
-       "odds": 3.7,
-       "fair_p": 0.2711739828137567,
+       "odds": 3.65,
+       "fair_p": 0.27165559689814656,
        "model_p": null,
-       "edge": 0.0033437364108999112,
+       "edge": -0.008457071321765097,
        "model_edge": null,
        "signal": null,
        "stake": 0
@@ -1655,10 +1081,10 @@
       {
        "sel": "2",
        "label": "Ferencváros TC",
-       "odds": 2.63,
-       "fair_p": 0.387702561773885,
+       "odds": 2.5,
+       "fair_p": 0.38268943213826195,
        "model_p": null,
-       "edge": 0.019657737465317515,
+       "edge": -0.043276419654345144,
        "model_edge": null,
        "signal": null,
        "stake": 0
@@ -1672,10 +1098,10 @@
       {
        "sel": "Over",
        "label": "Över 2,5 mål",
-       "odds": 1.7,
-       "fair_p": 0.5630318468267558,
+       "odds": 1.71,
+       "fair_p": 0.5653093129374764,
        "model_p": null,
-       "edge": -0.04284586039451521,
+       "edge": -0.03332107487691527,
        "model_edge": null,
        "signal": null,
        "stake": 0
@@ -1683,10 +1109,10 @@
       {
        "sel": "Under",
        "label": "Under 2,5 mål",
-       "odds": 2.18,
-       "fair_p": 0.4369681531732442,
+       "odds": 2.17,
+       "fair_p": 0.43469068706252356,
        "model_p": null,
-       "edge": -0.047409426082327566,
+       "edge": -0.056721209074323875,
        "model_edge": null,
        "signal": null,
        "stake": 0
@@ -1712,9 +1138,9 @@
        "sel": "1",
        "label": "PFC Levski Sofia",
        "odds": 1.75,
-       "fair_p": 0.558021374759096,
+       "fair_p": 0.546304530705444,
        "model_p": null,
-       "edge": -0.02346259417158203,
+       "edge": -0.043967071265472946,
        "model_edge": null,
        "signal": null,
        "stake": 0
@@ -1723,9 +1149,9 @@
        "sel": "X",
        "label": "Oavgjort",
        "odds": 4.0,
-       "fair_p": 0.24610173450913975,
+       "fair_p": 0.2517005167648119,
        "model_p": null,
-       "edge": -0.015593061963441013,
+       "edge": 0.006802067059247685,
        "model_edge": null,
        "signal": null,
        "stake": 0
@@ -1734,9 +1160,9 @@
        "sel": "2",
        "label": "Lillestrom",
        "odds": 5.0,
-       "fair_p": 0.19587689073176426,
+       "fair_p": 0.20199495252974403,
        "model_p": null,
-       "edge": -0.02061554634117868,
+       "edge": 0.009974762648720104,
        "model_edge": null,
        "signal": null,
        "stake": 0
@@ -1751,9 +1177,9 @@
        "sel": "Over",
        "label": "Över 2,5 mål",
        "odds": 1.82,
-       "fair_p": 0.5090439276485788,
+       "fair_p": 0.49612403100775193,
        "model_p": null,
-       "edge": -0.07354005167958666,
+       "edge": -0.09705426356589142,
        "model_edge": null,
        "signal": null,
        "stake": 0
@@ -1762,9 +1188,9 @@
        "sel": "Under",
        "label": "Under 2,5 mål",
        "odds": 2.0,
-       "fair_p": 0.49095607235142114,
+       "fair_p": 0.5038759689922481,
        "model_p": null,
-       "edge": -0.01808785529715773,
+       "edge": 0.007751937984496138,
        "model_edge": null,
        "signal": null,
        "stake": 0
@@ -1789,10 +1215,10 @@
       {
        "sel": "1",
        "label": "Lyon",
-       "odds": 2.3,
-       "fair_p": 0.38789522760023726,
+       "odds": 2.38,
+       "fair_p": 0.40186628777696715,
        "model_p": null,
-       "edge": -0.10784097651945435,
+       "edge": -0.04355823509081824,
        "model_edge": null,
        "signal": null,
        "stake": 0
@@ -1800,10 +1226,10 @@
       {
        "sel": "X",
        "label": "Oavgjort",
-       "odds": 3.65,
-       "fair_p": 0.2743917945240315,
+       "odds": 3.6,
+       "fair_p": 0.2755654544756346,
        "model_p": null,
-       "edge": 0.0015300500127148897,
+       "edge": -0.007964363887715487,
        "model_edge": null,
        "signal": null,
        "stake": 0
@@ -1811,13 +1237,13 @@
       {
        "sel": "2",
        "label": "Union Saint-Gilloise",
-       "odds": 3.15,
-       "fair_p": 0.3377129778757311,
+       "odds": 3.05,
+       "fair_p": 0.32256825774739833,
        "model_p": null,
-       "edge": 0.06379588030855299,
+       "edge": -0.01616681387043517,
        "model_edge": null,
-       "signal": "svag",
-       "stake": 0.0037090628086368016
+       "signal": null,
+       "stake": 0
       }
      ]
     },
@@ -1828,10 +1254,10 @@
       {
        "sel": "Over",
        "label": "Över 2,5 mål",
-       "odds": 1.81,
-       "fair_p": 0.5154639175257731,
+       "odds": 1.82,
+       "fair_p": 0.5231958762886597,
        "model_p": null,
-       "edge": -0.06701030927835061,
+       "edge": -0.04778350515463925,
        "model_edge": null,
        "signal": null,
        "stake": 0
@@ -1839,10 +1265,10 @@
       {
        "sel": "Under",
        "label": "Under 2,5 mål",
-       "odds": 2.02,
-       "fair_p": 0.4845360824742268,
+       "odds": 2.0,
+       "fair_p": 0.47680412371134023,
        "model_p": null,
-       "edge": -0.021237113402061802,
+       "edge": -0.046391752577319534,
        "model_edge": null,
        "signal": null,
        "stake": 0
@@ -1868,9 +1294,9 @@
        "sel": "1",
        "label": "Real Sociedad",
        "odds": 1.17,
-       "fair_p": 0.8492671964115832,
+       "fair_p": 0.845647644081358,
        "model_p": null,
-       "edge": -0.006357380198447671,
+       "edge": -0.010592256424811208,
        "model_edge": null,
        "signal": null,
        "stake": 0
@@ -1879,9 +1305,9 @@
        "sel": "X",
        "label": "Oavgjort",
        "odds": 9.0,
-       "fair_p": 0.10001700453607489,
+       "fair_p": 0.10422035829759438,
        "model_p": null,
-       "edge": -0.09984695917532604,
+       "edge": -0.06201677532165062,
        "model_edge": null,
        "signal": null,
        "stake": 0
@@ -1890,9 +1316,9 @@
        "sel": "2",
        "label": "Torreense",
        "odds": 18.0,
-       "fair_p": 0.050715799052341796,
+       "fair_p": 0.05013199762104773,
        "model_p": null,
-       "edge": -0.08711561705784765,
+       "edge": -0.09762404282114079,
        "model_edge": null,
        "signal": null,
        "stake": 0
@@ -1906,10 +1332,10 @@
       {
        "sel": "Over",
        "label": "Över 3,5 mål",
-       "odds": 1.79,
-       "fair_p": 0.5343334251725703,
+       "odds": 1.81,
+       "fair_p": 0.5308876418097879,
        "model_p": null,
-       "edge": -0.04354316894109911,
+       "edge": -0.039093368324283895,
        "model_edge": null,
        "signal": null,
        "stake": 0
@@ -1917,10 +1343,10 @@
       {
        "sel": "Under",
        "label": "Under 3,5 mål",
-       "odds": 2.05,
-       "fair_p": 0.4656665748274297,
+       "odds": 2.02,
+       "fair_p": 0.46911235819021213,
        "model_p": null,
-       "edge": -0.04538352160376924,
+       "edge": -0.052393036455771536,
        "model_edge": null,
        "signal": null,
        "stake": 0
@@ -1945,10 +1371,10 @@
       {
        "sel": "1",
        "label": "Salzburg",
-       "odds": 2.05,
-       "fair_p": 0.48640514522479433,
+       "odds": 2.02,
+       "fair_p": 0.4840401410961607,
        "model_p": null,
-       "edge": -0.002869452289171681,
+       "edge": -0.022238914985755365,
        "model_edge": null,
        "signal": null,
        "stake": 0
@@ -1957,20 +1383,20 @@
        "sel": "X",
        "label": "Oavgjort",
        "odds": 4.2,
-       "fair_p": 0.23604955577085607,
+       "fair_p": 0.24385819766616704,
        "model_p": null,
-       "edge": -0.00859186576240445,
+       "edge": 0.02420443019790164,
        "model_edge": null,
-       "signal": null,
-       "stake": 0
+       "signal": "svag",
+       "stake": 0.0009454855546055328
       },
       {
        "sel": "2",
        "label": "Sparta Prague",
-       "odds": 3.4,
-       "fair_p": 0.2775452990043495,
+       "odds": 3.45,
+       "fair_p": 0.2721016612376723,
        "model_p": null,
-       "edge": -0.056345983385211795,
+       "edge": -0.06124926873003045,
        "model_edge": null,
        "signal": null,
        "stake": 0
@@ -1984,10 +1410,10 @@
       {
        "sel": "Over",
        "label": "Över 3,5 mål",
-       "odds": 2.32,
-       "fair_p": 0.4060717838659629,
+       "odds": 2.28,
+       "fair_p": 0.41125116792285166,
        "model_p": null,
-       "edge": -0.05791346143096621,
+       "edge": -0.06234733713589835,
        "model_edge": null,
        "signal": null,
        "stake": 0
@@ -1995,10 +1421,10 @@
       {
        "sel": "Under",
        "label": "Under 3,5 mål",
-       "odds": 1.63,
-       "fair_p": 0.5939282161340371,
+       "odds": 1.64,
+       "fair_p": 0.5887488320771483,
        "model_p": null,
-       "edge": -0.0318970077015196,
+       "edge": -0.034451915393476806,
        "model_edge": null,
        "signal": null,
        "stake": 0
