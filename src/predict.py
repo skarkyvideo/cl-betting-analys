@@ -234,10 +234,10 @@ def build(con, now=None):
 
     history = []
     for r in con.execute(
-            "SELECT p.kickoff, p.comp, p.home, p.away, p.market, p.selection, p.point, p.odds, p.signal, "
+            "SELECT p.event_id, p.kickoff, p.comp, p.home, p.away, p.market, p.selection, p.point, p.odds, p.signal, "
             "p.stake, p.close_fair_p, r.home_goals, r.away_goals FROM picks p JOIN results r USING (event_id) "
             "WHERE r.home_goals IS NOT NULL ORDER BY p.kickoff DESC"):
-        ko, comp, h, a, mk, s_, pt, o, sig, st, cfp, hg, ag = r
+        eid, ko, comp, h, a, mk, s_, pt, o, sig, st, cfp, hg, ag = r
         if mk == "h2h":
             won = s_ == ("1" if hg > ag else "2" if hg < ag else "X")
         elif mk == "totals":
@@ -245,7 +245,7 @@ def build(con, now=None):
         else:
             won = (hg > 0 and ag > 0) == (s_ == "Yes")
         clv = o * cfp - 1 if cfp else None
-        history.append({"kickoff": ko, "comp": comp, "home": h, "away": a,
+        history.append({"id": eid, "kickoff": ko, "comp": comp, "home": h, "away": a,
                         "label": sel_label({"home": h, "away": a}, mk, s_, pt), "odds": o, "signal": sig,
                         "score": f"{hg}-{ag}", "won": won, "profit": (o - 1) if won else -1.0, "clv": clv})
     return {"generated": now.isoformat(), "matches": matches, "history": history, "duel": duel(con),
@@ -424,13 +424,14 @@ def render(data):
                      f'<p class="got">{got}</p></div>')
         cards.append(
             f'<article class="ticket {COMP_CLASS[m["comp"]]}" id="m{i}" data-comp="{m["comp"]}" data-state="{state}" '
-            f'data-ko="{int(ko.timestamp() * 1000)}">'
+            f'data-ko="{int(ko.timestamp() * 1000)}" data-eid="{esc(m["id"])}">'
             f'<div class="stub"><span class="day">{day}</span><span class="time">{ko:%H:%M}</span>'
             f'<span class="comp">{COMP_SHORT[m["comp"]]}</span></div>'
             f'<div class="body"><div class="row1"><h3>{esc(m["home"])} <span class="vs">–</span> {esc(m["away"])}</h3>'
             f'{badge}</div>{btns}{slip}<p class="why">{explain(m, best)}</p>'
             f'<a class="atg" href="{esc(m.get("atg") or ATG_FALLBACK)}" target="_blank" rel="noopener">'
             f'{"Spela på ATG" if best else "Öppna matchen på ATG"} <span aria-hidden="true">↗</span></a>'
+            f'<button class="mine" type="button" aria-pressed="false">Markera som spelad</button>'
             f'</div></article>')
         if len(fids) < 8:
             sig = ("stark" if best["signal"] == "stark" else "svag") if best else ""
@@ -451,7 +452,7 @@ def render(data):
     roi = f"{profit / n * 100:+.1f} %".replace(".", ",") if n else "–"
     clv_share = f"{sum(c > 0 for c in clvs)}/{len(clvs)}" if clvs else "–"
     hrows = "".join(
-        f'<tr><td>{h["kickoff"][5:10].replace("-", "/")}</td><td>{esc(h["home"])} – {esc(h["away"])}</td>'
+        f'<tr data-eid="{esc(h["id"])}" data-pk="{h["profit"]:.4f}"><td>{h["kickoff"][5:10].replace("-", "/")}</td><td>{esc(h["home"])} – {esc(h["away"])}</td>'
         f'<td>{esc(h["label"])} @ {sv(h["odds"])}</td><td class="num">{h["score"]}</td>'
         f'<td>{"–" if h["clv"] is None else ("✓" if h["clv"] > 0 else "✗")}</td>'
         f'<td class="num {"pos" if h["won"] else "neg"}">{h["profit"]:+.2f}</td></tr>' for h in hist)
@@ -484,7 +485,8 @@ def render(data):
         duel_html += ('<p class="fine"><b>Självträning:</b> varje måndag provar modellen ett 20-tal justerade versioner '
                       'av sig själv på gamla matcher. En ny version tar bara över om den är bättre både på matcher den '
                       'tränats på och på matcher den inte sett.</p>')
-    filters = '<button class="chip on" data-f="all">Alla</button><button class="chip" data-f="value">Med värde</button>'
+    filters = ('<button class="chip on" data-f="all">Alla</button><button class="chip" data-f="value">Med värde</button>'
+               '<button class="chip" data-f="mine">Mina spel</button>')
     filters += "".join(f'<button class="chip" data-f="{c}">{COMP_NAME[c]}</button>' for c in comps_present)
     out = TEMPLATE
     for k, v in {
@@ -586,6 +588,12 @@ main.wrap{padding-top:18px;padding-bottom:48px}
 .stake{font-size:15px}.stake b{white-space:nowrap}
 .slip .mo{margin:6px 0 0;font-size:14px}.slip .got{margin:2px 0 0;font-size:12px;color:var(--mute)}
 .slip.gone{border-color:var(--line);background:transparent}.slip.gone .price{text-decoration:line-through;color:var(--mute)}
+.mine{margin:12px 0 0 8px;min-height:44px;padding:9px 16px;border-radius:999px;border:1.5px solid var(--line);
+ background:transparent;color:var(--ink);font:600 15px Barlow,sans-serif;cursor:pointer}
+.mine[aria-pressed="true"]{background:var(--goodbg);border-color:var(--good);color:var(--good)}
+.ticket.played{box-shadow:0 0 0 2px var(--good)}
+tr.played td:first-child{box-shadow:inset 4px 0 0 var(--good)}
+.mysum{margin:0 0 10px}.mysum .pos{color:var(--good)}.mysum .neg{color:var(--bad)}
 .why{margin:10px 0 0;font-size:15px;color:var(--ink)}
 .atg{display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:9px 16px;border-radius:999px;font-weight:700;font-size:15px;
  text-decoration:none;background:var(--ink);color:var(--card);min-height:44px}
@@ -700,6 +708,7 @@ footer{border-top:1px solid var(--line);margin-top:36px;padding:18px 0 32px;font
 <div><b>%%ROI%%</b><span>resultat med 1 kr per spel</span></div>
 <div><b>%%CLV%%</b><span>slog slutoddset, det bästa tecknet på att förslagen håller</span></div>
 </div>
+<p class="mysum" id="mysum" aria-live="polite"></p>
 %%HISTORY%%
 
 <h2>Modellen mot Pinnacle</h2>
@@ -744,6 +753,45 @@ footer{border-top:1px solid var(--line);margin-top:36px;padding:18px 0 32px;font
   inp.addEventListener('input', () => { try { localStorage.setItem('bank', inp.value); } catch (e) {} draw(); });
   draw();
 
+  // Mina spel: sparas i den här webbläsaren (localStorage)
+  let mine = {};
+  try { mine = JSON.parse(localStorage.getItem('mine') || '{}'); } catch (e) {}
+  const saveMine = () => { try { localStorage.setItem('mine', JSON.stringify(mine)); } catch (e) {} };
+  const stakeOf = (t) => {
+    const el = t.querySelector('.stake b');
+    const v = el ? parseInt(el.textContent.replace(/\D/g, ''), 10) : NaN;
+    return v > 0 ? v : MIN;
+  };
+  const drawMine = () => {
+    for (const t of document.querySelectorAll('.ticket')) {
+      const m = mine[t.dataset.eid], b = t.querySelector('.mine');
+      t.classList.toggle('played', !!m);
+      b.setAttribute('aria-pressed', m ? 'true' : 'false');
+      b.textContent = m ? '✓ Spelad (' + kr(m.kr) + ')' : 'Markera som spelad';
+    }
+    let n = 0, st = 0, res = 0;
+    const seen = new Set();
+    for (const tr of document.querySelectorAll('tr[data-eid]')) {
+      const m = mine[tr.dataset.eid], first = !seen.has(tr.dataset.eid);
+      seen.add(tr.dataset.eid);
+      tr.classList.toggle('played', !!m && first);
+      if (m && first) { n++; st += m.kr; res += m.kr * parseFloat(tr.dataset.pk); }
+    }
+    const open = Object.keys(mine).length - n;
+    const el = document.getElementById('mysum');
+    el.innerHTML = n ? '<b>Dina spel:</b> ' + n + ' rättade, insats ' + kr(st) + ', resultat <b class="' +
+      (res >= 0 ? 'pos' : 'neg') + '">' + (res >= 0 ? '+' : '') + kr(res) + '</b>' + (open > 0 ? ', ' + open + ' ospelade än.' : '.') :
+      (open > 0 ? '<b>Dina spel:</b> ' + open + ' markerade, väntar på resultat.' : '');
+  };
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('.mine'); if (!b) return;
+    const t = b.closest('.ticket'), id = t.dataset.eid;
+    if (mine[id]) delete mine[id]; else mine[id] = {kr: stakeOf(t), t: Date.now()};
+    saveMine(); drawMine(); apply();
+  });
+  drawMine();
+  inp.addEventListener('input', drawMine);
+
   const chips = document.getElementById('chips');
   const cards = [...document.querySelectorAll('.ticket')];
   const none = document.getElementById('nomatch');
@@ -753,7 +801,8 @@ footer{border-top:1px solid var(--line);margin-top:36px;padding:18px 0 32px;font
     let shown = 0;
     for (const c of chips.querySelectorAll('.chip')) c.classList.toggle('on', c.dataset.f === f);
     for (const t of cards) {
-      const ok = f === 'all' || (f === 'value' ? t.dataset.state === 'value' : t.dataset.comp === f);
+      const ok = f === 'all' || (f === 'value' ? t.dataset.state === 'value' :
+        f === 'mine' ? !!mine[t.dataset.eid] : t.dataset.comp === f);
       t.classList.toggle('hidden', !ok); shown += ok;
     }
     none.classList.toggle('hidden', shown > 0 || !cards.length);

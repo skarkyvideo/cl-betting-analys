@@ -1,8 +1,9 @@
 {
- "generated": "2026-12-10T22:15:20.476994+00:00",
+ "generated": "2026-12-10T22:35:32.056696+00:00",
  "matches": [],
  "history": [
   {
+   "id": "b6223a8630a2bb549b8b0b92db3a673d",
    "kickoff": "2026-12-10T17:45:00Z",
    "comp": "EL",
    "home": "Omonoia FC",
@@ -16,6 +17,7 @@
    "clv": -0.006029887267325118
   },
   {
+   "id": "7a3ee787c3b9e721e3198a75f1c73f6c",
    "kickoff": "2026-12-10T17:45:00Z",
    "comp": "EL",
    "home": "Jagiellonia Białystok",
@@ -29,6 +31,7 @@
    "clv": 0.065289614329048
   },
   {
+   "id": "7a3ee787c3b9e721e3198a75f1c73f6c",
    "kickoff": "2026-12-10T17:45:00Z",
    "comp": "EL",
    "home": "Jagiellonia Białystok",
@@ -42,6 +45,7 @@
    "clv": 0.053940281876147855
   },
   {
+   "id": "edbdd61fe8779811320eb3fccbaa7c04",
    "kickoff": "2026-12-10T17:45:00Z",
    "comp": "EL",
    "home": "FC Ararat-Armenia",
@@ -55,6 +59,7 @@
    "clv": 0.17170357071613807
   },
   {
+   "id": "2e5ea90c709ce99730ba75eede871274",
    "kickoff": "2026-12-10T17:45:00Z",
    "comp": "EL",
    "home": "Marseille",
@@ -68,6 +73,7 @@
    "clv": -0.06401549731691558
   },
   {
+   "id": "edbdd61fe8779811320eb3fccbaa7c04",
    "kickoff": "2026-12-10T17:45:00Z",
    "comp": "EL",
    "home": "FC Ararat-Armenia",
@@ -81,6 +87,7 @@
    "clv": 0.10410765343440365
   },
   {
+   "id": "2e5ea90c709ce99730ba75eede871274",
    "kickoff": "2026-12-10T17:45:00Z",
    "comp": "EL",
    "home": "Marseille",
@@ -94,6 +101,7 @@
    "clv": 0.029235599296386194
   },
   {
+   "id": "a0b196dc9126e2ff5b24e07f0b7cbad1",
    "kickoff": "2026-12-09T20:00:00Z",
    "comp": "CL",
    "home": "Lens",
@@ -107,6 +115,7 @@
    "clv": -0.02491841663747496
   },
   {
+   "id": "2de9daab886f1298c62e23c7439b5a81",
    "kickoff": "2026-12-09T20:00:00Z",
    "comp": "CL",
    "home": "Stuttgart",
@@ -120,6 +129,7 @@
    "clv": 0.14537277956709493
   },
   {
+   "id": "90941f0ac4b961cf3e119d5dce65ccfa",
    "kickoff": "2026-12-09T20:00:00Z",
    "comp": "CL",
    "home": "Arsenal",
@@ -133,6 +143,7 @@
    "clv": 0.03735228704437765
   },
   {
+   "id": "d4ac366d8f949adc772695474ea5487e",
    "kickoff": "2026-12-09T20:00:00Z",
    "comp": "CL",
    "home": "Liverpool",
@@ -146,6 +157,7 @@
    "clv": 0.17852833398249657
   },
   {
+   "id": "30e99708798a975dc6d3c7ae8f72062f",
    "kickoff": "2026-12-09T20:00:00Z",
    "comp": "CL",
    "home": "PSV Eindhoven",
@@ -159,6 +171,7 @@
    "clv": 0.031608413980644734
   },
   {
+   "id": "8742d72bd33f03a724809542a766f7d4",
    "kickoff": "2026-12-09T17:45:00Z",
    "comp": "CL",
    "home": "Betis",
@@ -172,6 +185,7 @@
    "clv": 0.03487413299704145
   },
   {
+   "id": "02ef18ded1d7ed2c53c83802f1b260a4",
    "kickoff": "2026-12-09T17:45:00Z",
    "comp": "CL",
    "home": "Slovan Bratislava",
