@@ -33,6 +33,7 @@ MAX_STAKE = 0.03      # aldrig mer än 3 % av spelkassan på ett spel
 MIN_STAKE_KR = 10     # minsta insats i kronor (räknas i webbläsaren)
 COMP_NAME = {"CL": "Champions League", "EL": "Europa League", "ECL": "Conference League",
              "NL": "Eredivisie", "BE": "Belgiska ligan"}
+MATCH_MIN = 115  # en match är slut ungefär så här många minuter efter avspark
 ATG_FALLBACK = "https://www.atg.se/sport/football"
 COMP_LEAGUE = {"NL": "N1", "BE": "B1"}  # ligakod hos football-data.co.uk
 SITE = os.path.join(ROOT, "site", "index.html")
@@ -158,7 +159,7 @@ def build(con, now=None):
     matches = []
     for ev in sorted(events.values(), key=lambda x: x["kickoff"]):
         ko = datetime.fromisoformat(ev["kickoff"].replace("Z", "+00:00"))
-        if ko < now - timedelta(hours=3) or ko > now + timedelta(days=8):
+        if ko < now - timedelta(minutes=MATCH_MIN) or ko > now + timedelta(days=8):
             continue
         started = ko <= now
         markets = []
@@ -206,20 +207,29 @@ def build(con, now=None):
                     con.execute("UPDATE picks SET close_odds=?, close_fair_p=?, last_seen=? WHERE event_id=? "
                                 "AND market=? AND selection=? AND point=?",
                                 (o, fp[i], now.isoformat(), ev["id"], mk, s_, pt))
-                    if sig:
-                        con.execute("""INSERT OR IGNORE INTO picks (event_id, comp, kickoff, home, away, market,
-                            selection, point, odds, fair_p, model_p, edge, signal, stake, first_seen,
-                            close_odds, close_fair_p, last_seen) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
-                                    (ev["id"], ev["comp"], ev["kickoff"], ev["home"], ev["away"], mk, s_, pt,
-                                     o, fp[i], mp, edge, sig, rows[-1]["stake"], now.isoformat(),
-                                     o, fp[i], now.isoformat()))
-                        # uppgradera till stark om den blivit det
-                        if sig == "stark":
-                            con.execute("UPDATE picks SET signal='stark' WHERE event_id=? AND market=? "
-                                        "AND selection=? AND point=?", (ev["id"], mk, s_, pt))
+                    if sig == "stark":  # uppgradera ett loggat förslag om det blivit starkt
+                        con.execute("UPDATE picks SET signal='stark' WHERE event_id=? AND market=? "
+                                    "AND selection=? AND point=?", (ev["id"], mk, s_, pt))
             markets.append({"market": mk, "point": pt, "rows": rows})
-        if markets:
-            matches.append(dict(ev, started=started, markets=markets))
+        if not markets:
+            continue
+        pick = con.execute("SELECT market, selection, point FROM picks WHERE event_id=? ORDER BY first_seen "
+                           "LIMIT 1", (ev["id"],)).fetchone()
+        if pick is None and not started:
+            # Ett förslag per match: det bästa över alla spelformer (stark före svag, sedan störst värde)
+            cands = [(mk_["market"], mk_["point"], r) for mk_ in markets for r in mk_["rows"] if r["signal"]]
+            if cands:
+                mk, pt, r = min(cands, key=lambda c: (c[2]["signal"] != "stark", -c[2]["edge"]))
+                con.execute("""INSERT OR IGNORE INTO picks (event_id, comp, kickoff, home, away, market,
+                    selection, point, odds, fair_p, model_p, edge, signal, stake, first_seen,
+                    close_odds, close_fair_p, last_seen) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
+                            (ev["id"], ev["comp"], ev["kickoff"], ev["home"], ev["away"], mk, r["sel"], pt,
+                             r["odds"], r["fair_p"], r["model_p"], r["edge"], r["signal"], r["stake"],
+                             now.isoformat(), r["odds"], r["fair_p"], now.isoformat()))
+                pick = (mk, r["sel"], pt)
+        fetched = con.execute("SELECT MAX(fetched) FROM prices WHERE event_id=? AND bookmaker=?",
+                              (ev["id"], BOOK)).fetchone()[0]
+        matches.append(dict(ev, started=started, markets=markets, pick=pick, fetched=fetched))
     con.commit()
 
     history = []
@@ -354,10 +364,13 @@ def render(data):
     comps_present, fids = [], []
     for i, m in enumerate(sorted(data["matches"], key=lambda x: x["kickoff"])):
         ko = datetime.fromisoformat(m["kickoff"].replace("Z", "+00:00")).astimezone(TZ)
-        allrows = [dict(r, market=mk["market"]) for mk in m["markets"] for r in mk["rows"]]
-        sig_rows = [] if m["started"] else sorted((r for r in allrows if r["signal"]),
-                                                  key=lambda r: (r["signal"] != "stark", -r["edge"]))
-        best = sig_rows[0] if sig_rows else None
+        allrows = [dict(r, market=mk["market"], point=mk["point"]) for mk in m["markets"] for r in mk["rows"]]
+        # Ett förslag per match: det loggade (första bästa) spelet, med dagens odds
+        pk = m.get("pick")
+        prow = None if m["started"] or not pk else next(
+            (r for r in allrows if r["market"] == pk[0] and r["sel"] == pk[1] and r["point"] == pk[2]), None)
+        gone = prow is not None and not prow["signal"]
+        best = prow if prow is not None and not gone else None
         if not m["started"]:
             n_upcoming += 1
             n_value += bool(best)
@@ -366,6 +379,8 @@ def render(data):
             comps_present.append(m["comp"])
         if m["started"]:
             badge, state = '<span class="badge live">Har startat</span>', "started"
+        elif gone:
+            badge, state = '<span class="badge none">Värdet borta</span>', "none"
         elif best:
             strong = best["signal"] == "stark"
             badge = f'<span class="badge {"strong" if strong else "weak"}">{"Stark" if strong else "Svag"} signal</span>'
@@ -377,7 +392,7 @@ def render(data):
         btns = ""
         if h2h:
             for r in h2h["rows"]:
-                hot = r["signal"] and not m["started"]
+                hot = best is not None and best["market"] == "h2h" and best["sel"] == r["sel"]
                 short = {"1": "1", "X": "X", "2": "2"}[r["sel"]]
                 btns += (f'<div class="pick{" hot" if hot else ""}"><span class="k">{short}</span>'
                          f'<span class="odd">{sv(r["odds"])}</span>'
@@ -385,7 +400,16 @@ def render(data):
                          f'<span class="ch">{pct(r["fair_p"])}</span></div>')
             btns = f'<div class="picks">{btns}</div>'
         slip = ""
-        for r in sig_rows:
+        got = ""
+        if m.get("fetched"):
+            ft = datetime.fromisoformat(m["fetched"].replace("Z", "+00:00")).astimezone(TZ)
+            got = f'ATG-odds hämtade {"idag" if ft.date() == today else f"{ft:%d/%m}"} {ft:%H:%M}'
+        if gone:
+            slip = (f'<div class="slip gone"><div class="slip-top"><span class="what">{esc(prow["label"])}</span>'
+                    f'<span class="price">{sv(prow["odds"])}</span></div><p class="mo">Oddsen har ändrats sedan förslaget, så '
+                    f'värdet är borta. Spela inte om oddset inte är minst '
+                    f'<b>{sv((1 + MIN_EDGE) / prow["fair_p"])}</b>.</p><p class="got">{got}</p></div>')
+        for r in [best] if best else []:
             fair_odds = 1 / r["fair_p"]
             meter = min(100, round(r["edge"] / 0.10 * 100))
             slip += (f'<div class="slip {r["signal"]}"><div class="slip-top"><span class="what">{esc(r["label"])}</span>'
@@ -395,9 +419,12 @@ def render(data):
                      f'<span class="edge">+{r["edge"] * 100:.1f} %</span>'
                      f'<span class="track"><i style="width:{meter}%"></i></span></div>'
                      f'<div class="stake" data-p="{r["stake"]:.4f}" data-o="{r["odds"]:.2f}">'
-                     f'Insats {sv(r["stake"] * 100)[:-1]} % av kassan</div></div>')
+                     f'Insats {sv(r["stake"] * 100)[:-1]} % av kassan</div>'
+                     f'<p class="mo">Spela bara om ATG:s odds fortfarande är minst <b>{sv((1 + MIN_EDGE) / r["fair_p"])}</b>.</p>'
+                     f'<p class="got">{got}</p></div>')
         cards.append(
-            f'<article class="ticket {COMP_CLASS[m["comp"]]}" id="m{i}" data-comp="{m["comp"]}" data-state="{state}">'
+            f'<article class="ticket {COMP_CLASS[m["comp"]]}" id="m{i}" data-comp="{m["comp"]}" data-state="{state}" '
+            f'data-ko="{int(ko.timestamp() * 1000)}">'
             f'<div class="stub"><span class="day">{day}</span><span class="time">{ko:%H:%M}</span>'
             f'<span class="comp">{COMP_SHORT[m["comp"]]}</span></div>'
             f'<div class="body"><div class="row1"><h3>{esc(m["home"])} <span class="vs">–</span> {esc(m["away"])}</h3>'
@@ -468,7 +495,7 @@ def render(data):
         "FLAPS": "".join(fids) or '<p class="fempty">Inga matcher de närmaste dagarna.</p>',
         "CARDS": "".join(cards) or '<p class="empty">Inga matcher de närmaste dagarna.</p>',
         "HISTORY": hist_html, "DUEL": duel_html, "EDGE": str(round(MIN_EDGE * 100)), "STRONG": str(round(STRONG_EDGE * 100)),
-        "MAXST": str(round(MAX_STAKE * 100)), "MINKR": str(MIN_STAKE_KR),
+        "MAXST": str(round(MAX_STAKE * 100)), "MATCHMIN": str(MATCH_MIN), "MINKR": str(MIN_STAKE_KR),
     }.items():
         out = out.replace("%%" + k + "%%", v)
     return out
@@ -557,6 +584,8 @@ main.wrap{padding-top:18px;padding-bottom:48px}
 .meter .track{grid-column:1/-1;height:6px;border-radius:3px;background:var(--line);overflow:hidden}
 .meter .track i{display:block;height:100%;background:var(--good)}.slip.svag .meter .track i{background:var(--weak)}
 .stake{font-size:15px}.stake b{white-space:nowrap}
+.slip .mo{margin:6px 0 0;font-size:14px}.slip .got{margin:2px 0 0;font-size:12px;color:var(--mute)}
+.slip.gone{border-color:var(--line);background:transparent}.slip.gone .price{text-decoration:line-through;color:var(--mute)}
 .why{margin:10px 0 0;font-size:15px;color:var(--ink)}
 .atg{display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:9px 16px;border-radius:999px;font-weight:700;font-size:15px;
  text-decoration:none;background:var(--ink);color:var(--card);min-height:44px}
@@ -612,6 +641,7 @@ footer{border-top:1px solid var(--line);margin-top:36px;padding:18px 0 32px;font
 .frow .fcd{text-align:right;font-variant-numeric:tabular-nums;color:#fff}
 .frow.soon .fcd{color:#ffd166}.frow.live .fcd{color:#ff8a80}
 .fcd .d{display:inline-block}
+.frow.done,.ticket.done{display:none}
 .fempty{color:#bfd8ca;margin:6px 8px}
 @media(max-width:640px){.fcols{display:none}
  .frow{grid-template-columns:4.6em minmax(0,1fr) 5.4em;grid-template-areas:"t m c" "t s c";row-gap:0;font-size:15px}
@@ -746,13 +776,17 @@ footer{border-top:1px solid var(--line);margin-top:36px;padding:18px 0 32px;font
     const s = Math.floor(ms / 1000), d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60);
     return d > 0 ? d + 'd ' + two(h) + 'h ' + two(m) + 'm' : two(h) + ':' + two(m) + ':' + two(s % 60);
   };
+  const END = %%MATCHMIN%% * 60e3;
   const tick = () => {
     const now = Date.now();
+    for (const t of document.querySelectorAll('.ticket[data-ko]'))
+      t.classList.toggle('done', now - parseInt(t.dataset.ko, 10) > END);
     clock.textContent = new Date(now).toLocaleTimeString('sv-SE', {timeZone: 'Europe/Stockholm'});
     for (const r of rows) {
       const left = parseInt(r.dataset.ko, 10) - now, el = r.querySelector('.fcd');
       let txt;
-      if (left <= 0) { txt = left > -2 * 3600e3 ? 'PÅGÅR' : 'SLUT'; r.classList.add('live'); }
+      if (left < -END) { r.classList.add('done'); continue; }
+      if (left <= 0) { txt = 'PÅGÅR'; r.classList.add('live'); }
       else { txt = fmt(left); r.classList.toggle('soon', left < 3 * 3600e3); }
       if (el.dataset.t === txt) continue;
       const old = el.dataset.t || '';

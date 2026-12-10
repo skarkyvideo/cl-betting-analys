@@ -1,0 +1,35 @@
+name: Matchvakt (odds före avspark)
+on:
+  workflow_dispatch:
+    inputs:
+      minutes:
+        description: "Hur länge vakten ska vara igång (minuter)"
+        default: "335"
+  schedule:
+    # Startar några timmar i förväg (GitHub kan vara sen) och väntar själv in varje avspark
+    - cron: "30 14 * * *"     # 15:30 svensk tid: kvällsmatcher varje dag
+    - cron: "30 8 * * 6,0"    # 09:30 svensk tid lör-sön: tidiga ligamatcher
+concurrency:
+  group: data
+  cancel-in-progress: false
+permissions:
+  contents: write
+  actions: write
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+      - run: python src/watch.py
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+          GH_TOKEN: ${{ github.token }}
+          WATCH_MINUTES: ${{ inputs.minutes || '335' }}

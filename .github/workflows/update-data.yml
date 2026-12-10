@@ -7,16 +7,12 @@ on:
         type: boolean
         default: false
   schedule:
-    - cron: "0 5 * * *"   # varje dag 06:00 svensk tid (vintertid)
-    # CL-dagar (tis-tor): ca 1 h före avsparkarna 18:45 och 21:00 (efter laguppställningarna),
-    # och efter kvällens matcher så att resultaten kommer in direkt.
-    # GitHub kan starta schemalagda körningar 5-30 min sent.
-    - cron: "45 16 * * 2,3,4"  # 17:45 svensk tid
-    - cron: "0 19 * * 2,3,4"   # 20:00 svensk tid
-    - cron: "30 22 * * 2,3,4"  # 23:30 svensk tid
-    # Eredivisie och belgiska ligan (mest fre-sön): förmiddag och eftermiddag
-    - cron: "30 10 * * 5,6,0"  # 11:30 svensk tid
-    - cron: "0 15 * * 5,6,0"   # 16:00 svensk tid
+    - cron: "0 5 * * *"   # varje dag 06:00 svensk tid (vintertid): resultat, ny data, självträning på måndagar
+    - cron: "30 22 * * 2,3,4"  # 23:30 svensk tid: kvällens CL/EL/ECL-resultat in direkt
+    # Odds nära avspark hämtas av matchvakten (watch.yml)
+concurrency:
+  group: data
+  cancel-in-progress: false
 permissions:
   contents: write
 jobs:
