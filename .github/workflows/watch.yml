@@ -1,14 +1,26 @@
-name: Matchvakt (odds före avspark)
+name: Matchvakt
 on:
   workflow_dispatch:
     inputs:
       minutes:
         description: "Hur länge vakten ska vara igång (minuter)"
-        default: "335"
+        default: "330"
+      full:
+        description: "Kör dagens stora uppdatering direkt"
+        type: boolean
+        default: false
+      selfimprove:
+        description: "Kör självträningen (med full)"
+        type: boolean
+        default: false
+      chain:
+        description: "Starta nästa vakt när den här slutar"
+        type: boolean
+        default: true
   schedule:
-    # Startar några timmar i förväg (GitHub kan vara sen) och väntar själv in varje avspark
-    - cron: "30 14 * * *"     # 15:30 svensk tid: kvällsmatcher varje dag
-    - cron: "30 8 * * 6,0"    # 09:30 svensk tid lör-sön: tidiga ligamatcher
+    # Reserv: vakten startar själv nästa vakt, men om kedjan brutits startar GitHub en ny.
+    # Står en vakt redan igång väntar den nya i kön (bara en i taget).
+    - cron: "10 */2 * * *"
 concurrency:
   group: data
   cancel-in-progress: false
@@ -18,7 +30,7 @@ permissions:
 jobs:
   watch:
     runs-on: ubuntu-latest
-    timeout-minutes: 350
+    timeout-minutes: 355
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -32,4 +44,7 @@ jobs:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
           SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
           GH_TOKEN: ${{ github.token }}
-          WATCH_MINUTES: ${{ inputs.minutes || '335' }}
+          WATCH_MINUTES: ${{ inputs.minutes || '330' }}
+          WATCH_FULL: ${{ inputs.full || 'false' }}
+          WATCH_SELFIMPROVE: ${{ inputs.selfimprove || 'false' }}
+          WATCH_CHAIN: ${{ (github.event_name == 'schedule' || inputs.chain) && '1' || '0' }}

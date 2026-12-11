@@ -23,15 +23,18 @@ def main():
       event_id TEXT PRIMARY KEY, home_goals INTEGER, away_goals INTEGER)""")
     now = datetime.now(timezone.utc)
     since = (now - timedelta(days=2)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    only = set(sys.argv[1:])  # t.ex. "CL EL": bara dessa turneringar
     for comp, sport in SPORTS.items():
-        # Ligaresultat behövs bara för facit: hämtas i morgonkörningen (sparar krediter)
-        if comp in LEAGUE_COUNTRY and now.hour >= 9 and os.environ.get("GITHUB_EVENT_NAME") != "workflow_dispatch":
+        if only and comp not in only:
             continue
+        # Ligor: bara matcher vi haft odds på (övriga ligaresultat kommer från football-data.co.uk)
+        need_odds = ("AND EXISTS (SELECT 1 FROM prices p WHERE p.event_id=e.event_id)"
+                     if comp in LEAGUE_COUNTRY else "")
         try:
             n_open = con.execute(
                 "SELECT COUNT(*) FROM events e LEFT JOIN results r USING (event_id) "
-                "WHERE e.comp=? AND e.kickoff BETWEEN ? AND ? AND r.event_id IS NULL",
-                (comp, since, now.strftime("%Y-%m-%dT%H:%M:%SZ"))).fetchone()[0]
+                "WHERE e.comp=? AND e.kickoff BETWEEN ? AND ? AND r.event_id IS NULL " + need_odds,
+                (comp, since, (now - timedelta(minutes=110)).strftime("%Y-%m-%dT%H:%M:%SZ"))).fetchone()[0]
         except sqlite3.OperationalError:
             n_open = 1
         if not n_open:
