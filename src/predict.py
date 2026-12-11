@@ -212,6 +212,10 @@ def build(con, now=None):
                                     "AND selection=? AND point=?", (ev["id"], mk, s_, pt))
             markets.append({"market": mk, "point": pt, "rows": rows})
         if not markets:
+            # Inga odds än (de hämtas ca 25 min före avspark): visa matchen med modellens chans
+            if not started and ko <= now + timedelta(days=3):
+                mp = model.predict(ev["home"], ev["away"], league=COMP_LEAGUE.get(ev["comp"]))
+                matches.append(dict(ev, started=False, markets=[], preview=mp, pick=None, fetched=None))
             continue
         pick = con.execute("SELECT market, selection, point FROM picks WHERE event_id=? ORDER BY first_seen "
                            "LIMIT 1", (ev["id"],)).fetchone()
@@ -323,6 +327,9 @@ def notify(con, data):
 
 
 def explain(m, best):
+    if m.get("markets") == [] and not m["started"]:
+        return ("ATG-odds hämtas ca 25 minuter före avspark, och då visas om det finns ett spel med värde. "
+                + ("Siffrorna ovan är vår modells chans." if m.get("preview") else ""))
     h2h = next((mk for mk in m["markets"] if mk["market"] == "h2h"), None)
     fav_txt = ""
     if h2h:
@@ -377,7 +384,9 @@ def render(data):
             n_strong += bool(best and best["signal"] == "stark")
         if m["comp"] not in comps_present:
             comps_present.append(m["comp"])
-        if m["started"]:
+        if m.get("markets") == [] and not m["started"]:
+            badge, state = '<span class="badge none">Odds kommer</span>', "none"
+        elif m["started"]:
             badge, state = '<span class="badge live">Har startat</span>', "started"
         elif gone:
             badge, state = '<span class="badge none">Värdet borta</span>', "none"
@@ -398,6 +407,12 @@ def render(data):
                          f'<span class="odd">{sv(r["odds"])}</span>'
                          f'<span class="bar"><i style="width:{max(2, round(r["fair_p"] * 100))}%"></i></span>'
                          f'<span class="ch">{pct(r["fair_p"])}</span></div>')
+            btns = f'<div class="picks">{btns}</div>'
+        elif m.get("preview"):
+            for k, p_ in zip("1X2", m["preview"]):
+                btns += (f'<div class="pick"><span class="k">{k}</span><span class="odd">–</span>'
+                         f'<span class="bar"><i style="width:{max(2, round(p_ * 100))}%"></i></span>'
+                         f'<span class="ch">{pct(p_)}</span></div>')
             btns = f'<div class="picks">{btns}</div>'
         slip = ""
         got = ""
@@ -435,7 +450,8 @@ def render(data):
             f'</div></article>')
         if len(fids) < 8:
             sig = ("stark" if best["signal"] == "stark" else "svag") if best else ""
-            tip = esc(best["label"]) + " @ " + sv(best["odds"]) if best else ("Pågår" if m["started"] else "Inget spel")
+            tip = esc(best["label"]) + " @ " + sv(best["odds"]) if best else ("Pågår" if m["started"] else
+                  "Odds 25 min före" if m.get("markets") == [] else "Inget spel")
             ms = int(ko.timestamp() * 1000)
             fids.append(
                 f'<a class="frow {sig or ("live" if m["started"] else "")}" href="#m{i}" data-ko="{ms}">'

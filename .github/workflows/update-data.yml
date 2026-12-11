@@ -8,6 +8,7 @@ on:
         default: false
   schedule:
     - cron: "0 5 * * *"   # varje dag 06:00 svensk tid (vintertid): resultat, ny data, självträning på måndagar
+    - cron: "15 7 * * *"  # reserv 08:15 (GitHub hoppar ibland över eller försenar körningar); dubbelhämtning av odds stoppas
     - cron: "30 22 * * 2,3,4"  # 23:30 svensk tid: kvällens CL/EL/ECL-resultat in direkt
     # Odds nära avspark hämtas av matchvakten (watch.yml)
 concurrency:

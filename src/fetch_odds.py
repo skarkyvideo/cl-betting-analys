@@ -113,7 +113,16 @@ def main():
                 datetime.fromisoformat(e["commence_time"].replace("Z", "+00:00")) <= now + timedelta(
                     hours=LEAGUE_WINDOW_H if comp in LEAGUE_COUNTRY else WINDOW_H)]
         print(f"{comp}: {len(events)} kommande matcher, {len(soon)} inom {WINDOW_H} h")
+        # spara matchlistan (gratis) så att sidan visar kommande matcher även innan oddsen hämtats
+        store(con, comp, [e for e in events if datetime.fromisoformat(
+            e["commence_time"].replace("Z", "+00:00")) <= now + timedelta(days=3)], now)
         if not soon:
+            continue
+        last = con.execute("SELECT MAX(p.fetched) FROM prices p JOIN events e USING (event_id) "
+                           "WHERE e.comp=? AND p.bookmaker='atg_se'", (comp,)).fetchone()[0]
+        if last and datetime.fromisoformat(last) > now - timedelta(hours=3) and os.environ.get(
+                "GITHUB_EVENT_NAME") == "schedule":
+            print(f"  odds hämtade {last[11:16]} UTC, hoppar över (extra schemalagd körning)")
             continue
         if comp in LEAGUE_COUNTRY and left is not None and int(float(left)) < MIN_CREDITS_LEAGUES:
             print(f"  hoppar över ({left} krediter kvar)")
