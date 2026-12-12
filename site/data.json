@@ -1,86 +1,6 @@
 {
- "generated": "2026-12-12T17:21:34.836172+00:00",
+ "generated": "2026-12-12T17:37:00.500159+00:00",
  "matches": [
-  {
-   "id": "934a2ba8a412b331d1802edeeda65293",
-   "comp": "NL",
-   "kickoff": "2026-12-12T15:32:00Z",
-   "home": "Utrecht",
-   "away": "For Sittard",
-   "atg": "https://www.atg.se/sport#event/1027976517",
-   "started": true,
-   "markets": [
-    {
-     "market": "h2h",
-     "point": 0.0,
-     "rows": [
-      {
-       "sel": "1",
-       "label": "Utrecht",
-       "odds": 1.07,
-       "fair_p": 0.5496128817745689,
-       "model_p": 0.48296642470547874,
-       "edge": -0.4119142165012112,
-       "model_edge": -0.48322592556513777,
-       "signal": null,
-       "stake": 0
-      },
-      {
-       "sel": "X",
-       "label": "Oavgjort",
-       "odds": 9.0,
-       "fair_p": 0.23825583052296587,
-       "model_p": 0.21566444558209244,
-       "edge": 1.1443024747066928,
-       "model_edge": 0.9409800102388319,
-       "signal": "stark",
-       "stake": 0.03
-      },
-      {
-       "sel": "2",
-       "label": "For Sittard",
-       "odds": 91.0,
-       "fair_p": 0.2121312877024652,
-       "model_p": 0.30136912971242874,
-       "edge": 18.303947180924332,
-       "model_edge": 26.424590803831016,
-       "signal": "stark",
-       "stake": 0.03
-      }
-     ]
-    },
-    {
-     "market": "totals",
-     "point": 3.5,
-     "rows": [
-      {
-       "sel": "Over",
-       "label": "Över 3,5 mål",
-       "odds": 2.43,
-       "fair_p": 0.36912208754970477,
-       "model_p": 0.41528101902534814,
-       "edge": -0.10303332725421732,
-       "model_edge": 0.009132876231596088,
-       "signal": null,
-       "stake": 0
-      },
-      {
-       "sel": "Under",
-       "label": "Under 3,5 mål",
-       "odds": 1.56,
-       "fair_p": 0.6308779124502952,
-       "model_p": 0.5847189809746518,
-       "edge": -0.015830456577539453,
-       "model_edge": -0.08783838967954316,
-       "signal": null,
-       "stake": 0
-      }
-     ]
-    }
-   ],
-   "pick": null,
-   "fetched": "2026-12-12T17:20:01.221254+00:00"
-  },
   {
    "id": "073009a259dd97c1800dafabf4533cde",
    "comp": "BE",
@@ -1637,11 +1557,11 @@
   }
  ],
  "duel": {
-  "n": 8,
+  "n": 9,
   "model_wins": 4,
-  "model": 0.9397532460624517,
-  "pin": 0.9443050318934678,
-  "blend": 0.9426854191992333
+  "model": 0.9162037900347472,
+  "pin": 0.9058868172268846,
+  "blend": 0.9064867797685605
  },
  "improve": {
   "last": {
