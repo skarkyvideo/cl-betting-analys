@@ -1,90 +1,6 @@
 {
- "generated": "2026-12-12T19:20:12.636799+00:00",
+ "generated": "2026-12-12T19:53:00.645640+00:00",
  "matches": [
-  {
-   "id": "8c0641fec0c62f210b271f1014121057",
-   "comp": "NL",
-   "kickoff": "2026-12-12T17:48:00Z",
-   "home": "Heerenveen",
-   "away": "Go Ahead Eagles",
-   "atg": "https://www.atg.se/sport#event/1027976516",
-   "started": true,
-   "markets": [
-    {
-     "market": "h2h",
-     "point": 0.0,
-     "rows": [
-      {
-       "sel": "1",
-       "label": "Heerenveen",
-       "odds": 1.23,
-       "fair_p": 0.7809918470057946,
-       "model_p": 0.5443809823951986,
-       "edge": -0.03938002818287267,
-       "model_edge": -0.33041139165390576,
-       "signal": null,
-       "stake": 0
-      },
-      {
-       "sel": "X",
-       "label": "Oavgjort",
-       "odds": 4.75,
-       "fair_p": 0.17677366481392756,
-       "model_p": 0.2022315453438206,
-       "edge": -0.16032509213384405,
-       "model_edge": -0.03940015961685217,
-       "signal": null,
-       "stake": 0
-      },
-      {
-       "sel": "2",
-       "label": "Go Ahead Eagles",
-       "odds": 18.0,
-       "fair_p": 0.042234488180277904,
-       "model_p": 0.25338747226098085,
-       "edge": -0.2397792127549977,
-       "model_edge": 3.5609745006976556,
-       "signal": null,
-       "stake": 0
-      }
-     ]
-    },
-    {
-     "market": "totals",
-     "point": 3.5,
-     "rows": [
-      {
-       "sel": "Over",
-       "label": "Över 3,5 mål",
-       "odds": 2.02,
-       "fair_p": 0.48195876288659806,
-       "model_p": 0.4496371978710649,
-       "edge": -0.026443298969071938,
-       "model_edge": -0.09173286030044892,
-       "signal": null,
-       "stake": 0
-      },
-      {
-       "sel": "Under",
-       "label": "Under 3,5 mål",
-       "odds": 1.81,
-       "fair_p": 0.518041237113402,
-       "model_p": 0.5503628021289351,
-       "edge": -0.0623453608247424,
-       "model_edge": -0.003843328146627467,
-       "signal": null,
-       "stake": 0
-      }
-     ]
-    }
-   ],
-   "pick": [
-    "h2h",
-    "2",
-    0.0
-   ],
-   "fetched": "2026-12-12T19:20:12.073781+00:00"
-  },
   {
    "id": "1eaa9a7388d0e7809f17dbf061004640",
    "comp": "BE",
@@ -92,7 +8,7 @@
    "home": "Beveren",
    "away": "Cercle Brugge",
    "atg": "https://www.atg.se/sport#event/1028157098",
-   "started": false,
+   "started": true,
    "markets": [
     {
      "market": "h2h",
@@ -176,7 +92,7 @@
    "home": "Waregem",
    "away": "Standard",
    "atg": "https://www.atg.se/sport#event/1028157153",
-   "started": false,
+   "started": true,
    "markets": [
     {
      "market": "h2h",
@@ -1256,6 +1172,20 @@
  ],
  "history": [
   {
+   "id": "8c0641fec0c62f210b271f1014121057",
+   "kickoff": "2026-12-12T17:45:00Z",
+   "comp": "NL",
+   "home": "Heerenveen",
+   "away": "Go Ahead Eagles",
+   "label": "Go Ahead Eagles",
+   "odds": 5.1,
+   "signal": "stark",
+   "score": "3-0",
+   "won": false,
+   "profit": -1.0,
+   "clv": 0.03586920144642414
+  },
+  {
    "id": "791f49b8897864f4d083046534acf4c8",
    "kickoff": "2026-12-11T19:45:00Z",
    "comp": "BE",
@@ -1593,11 +1523,11 @@
   }
  ],
  "duel": {
-  "n": 10,
+  "n": 11,
   "model_wins": 4,
-  "model": 0.9662693460116717,
-  "pin": 0.9377152178610958,
-  "blend": 0.9409192757421199
+  "model": 0.9337090365525398,
+  "pin": 0.9019662870393717,
+  "blend": 0.9057236173362483
  },
  "improve": {
   "last": {
