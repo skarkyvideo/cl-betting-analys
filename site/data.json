@@ -1,86 +1,6 @@
 {
- "generated": "2026-12-12T17:37:00.500159+00:00",
+ "generated": "2026-12-12T19:20:04.991820+00:00",
  "matches": [
-  {
-   "id": "073009a259dd97c1800dafabf4533cde",
-   "comp": "BE",
-   "kickoff": "2026-12-12T17:15:00Z",
-   "home": "RAAL La Louviere",
-   "away": "Antwerp",
-   "atg": "https://www.atg.se/sport#event/1028157152",
-   "started": true,
-   "markets": [
-    {
-     "market": "h2h",
-     "point": 0.0,
-     "rows": [
-      {
-       "sel": "1",
-       "label": "RAAL La Louviere",
-       "odds": 2.43,
-       "fair_p": 0.41110362219512747,
-       "model_p": 0.37281238865240884,
-       "edge": -0.0010181980658401368,
-       "model_edge": -0.0940658955746464,
-       "signal": null,
-       "stake": 0
-      },
-      {
-       "sel": "X",
-       "label": "Oavgjort",
-       "odds": 3.45,
-       "fair_p": 0.2940013782971215,
-       "model_p": 0.24247434941584578,
-       "edge": 0.014304755125069235,
-       "model_edge": -0.16346349451533204,
-       "signal": null,
-       "stake": 0
-      },
-      {
-       "sel": "2",
-       "label": "Antwerp",
-       "odds": 3.0,
-       "fair_p": 0.294894999507751,
-       "model_p": 0.38471326193174527,
-       "edge": -0.115315001476747,
-       "model_edge": 0.1541397857952358,
-       "signal": null,
-       "stake": 0
-      }
-     ]
-    },
-    {
-     "market": "totals",
-     "point": 2.5,
-     "rows": [
-      {
-       "sel": "Over",
-       "label": "Över 2,5 mål",
-       "odds": 1.87,
-       "fair_p": 0.5038759689922481,
-       "model_p": 0.522708998524337,
-       "edge": -0.05775193798449607,
-       "model_edge": -0.022534172759489657,
-       "signal": null,
-       "stake": 0
-      },
-      {
-       "sel": "Under",
-       "label": "Under 2,5 mål",
-       "odds": 1.89,
-       "fair_p": 0.49612403100775193,
-       "model_p": 0.47729100147566295,
-       "edge": -0.06232558139534894,
-       "model_edge": -0.09792000721099703,
-       "signal": null,
-       "stake": 0
-      }
-     ]
-    }
-   ],
-   "pick": null,
-   "fetched": "2026-12-12T16:50:01.021656+00:00"
-  },
   {
    "id": "8c0641fec0c62f210b271f1014121057",
    "comp": "NL",
@@ -88,7 +8,7 @@
    "home": "Heerenveen",
    "away": "Go Ahead Eagles",
    "atg": "https://www.atg.se/sport#event/1027976516",
-   "started": false,
+   "started": true,
    "markets": [
     {
      "market": "h2h",
@@ -1557,11 +1477,11 @@
   }
  ],
  "duel": {
-  "n": 9,
+  "n": 10,
   "model_wins": 4,
-  "model": 0.9162037900347472,
-  "pin": 0.9058868172268846,
-  "blend": 0.9064867797685605
+  "model": 0.9662693460116717,
+  "pin": 0.9377152178610958,
+  "blend": 0.9409192757421199
  },
  "improve": {
   "last": {
