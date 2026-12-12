@@ -57,9 +57,7 @@ def publish():
         sh("python", "src/predict.py")
         sh("git", "add", "data/", "site/")
         sh("git", "commit", "-q", "--amend", "--no-edit")
-    repo = os.environ.get("GITHUB_REPOSITORY")
-    if repo:  # starta publiceringen (sidan på GitHub Pages)
-        sh("gh", "api", "-X", "POST", f"repos/{repo}/actions/workflows/deploy.yml/dispatches", "-f", "ref=main")
+    # Sidan publiceras av Cloudflare Pages automatiskt vid varje push till main.
 
 
 def meta(con, key, value=None):

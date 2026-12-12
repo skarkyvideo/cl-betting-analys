@@ -1,4 +1,4 @@
-name: Publicera sidan
+name: GitHub Pages (bara hänvisning)
 on:
   workflow_dispatch:
 concurrency:
@@ -6,7 +6,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   deploy:
-    # Publicerar site/ på GitHub Pages (kräver att Pages är på med källan "GitHub Actions")
+    # Den riktiga sidan ligger på Cloudflare Pages bakom inloggning. GitHub Pages visar bara en hänvisning dit.
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -22,7 +22,7 @@ jobs:
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:
-          path: site
+          path: .github/pages-redirect
       - run: sleep 20  # GitHub behöver ibland en stund innan artefakten syns
       - id: deploy1
         uses: actions/deploy-pages@v4
