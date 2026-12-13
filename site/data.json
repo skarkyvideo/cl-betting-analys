@@ -1,90 +1,6 @@
 {
- "generated": "2026-12-13T18:35:01.657293+00:00",
+ "generated": "2026-12-13T19:35:00.777939+00:00",
  "matches": [
-  {
-   "id": "ff430a02af6a0844b8c5c71d4aef6e46",
-   "comp": "BE",
-   "kickoff": "2026-12-13T17:30:00Z",
-   "home": "Mechelen",
-   "away": "St. Gilloise",
-   "atg": "https://www.atg.se/sport#event/1028157193",
-   "started": true,
-   "markets": [
-    {
-     "market": "h2h",
-     "point": 0.0,
-     "rows": [
-      {
-       "sel": "1",
-       "label": "Mechelen",
-       "odds": 7.0,
-       "fair_p": 0.12519748871281736,
-       "model_p": 0.16114957477494105,
-       "edge": -0.12361757901027848,
-       "model_edge": 0.1280470234245874,
-       "signal": null,
-       "stake": 0
-      },
-      {
-       "sel": "X",
-       "label": "Oavgjort",
-       "odds": 4.4,
-       "fair_p": 0.21090315212696084,
-       "model_p": 0.19451840568061352,
-       "edge": -0.0720261306413722,
-       "model_edge": -0.14411901500530044,
-       "signal": null,
-       "stake": 0
-      },
-      {
-       "sel": "2",
-       "label": "St. Gilloise",
-       "odds": 1.41,
-       "fair_p": 0.6638993591602218,
-       "model_p": 0.6443320195444455,
-       "edge": -0.06390190358408732,
-       "model_edge": -0.09149185244233182,
-       "signal": null,
-       "stake": 0
-      }
-     ]
-    },
-    {
-     "market": "totals",
-     "point": 2.5,
-     "rows": [
-      {
-       "sel": "Over",
-       "label": "Över 2,5 mål",
-       "odds": 1.56,
-       "fair_p": 0.5939071123089751,
-       "model_p": 0.5636196627103206,
-       "edge": -0.07350490479799887,
-       "model_edge": -0.12075332617189982,
-       "signal": null,
-       "stake": 0
-      },
-      {
-       "sel": "Under",
-       "label": "Under 2,5 mål",
-       "odds": 2.35,
-       "fair_p": 0.4060928876910249,
-       "model_p": 0.4363803372896794,
-       "edge": -0.04568171392609144,
-       "model_edge": 0.02549379263074658,
-       "signal": null,
-       "stake": 0
-      }
-     ]
-    }
-   ],
-   "pick": [
-    "h2h",
-    "1",
-    0.0
-   ],
-   "fetched": "2026-12-13T17:50:06.659866+00:00"
-  },
   {
    "id": "89533f5c0243ef5cd9c3ed2d00809591",
    "comp": "BE",
@@ -176,7 +92,7 @@
    "home": "Ajax",
    "away": "Cambuur",
    "atg": "https://www.atg.se/sport#event/1027976532",
-   "started": false,
+   "started": true,
    "markets": [
     {
      "market": "h2h",
@@ -1048,6 +964,20 @@
  ],
  "history": [
   {
+   "id": "ff430a02af6a0844b8c5c71d4aef6e46",
+   "kickoff": "2026-12-13T17:30:00Z",
+   "comp": "BE",
+   "home": "Mechelen",
+   "away": "St. Gilloise",
+   "label": "Mechelen",
+   "odds": 7.5,
+   "signal": "stark",
+   "score": "0-4",
+   "won": false,
+   "profit": -1.0,
+   "clv": -0.04170684667309543
+  },
+  {
    "id": "3d8e4e5f6b6a90c79e1e86e54903c972",
    "kickoff": "2026-12-13T15:45:00Z",
    "comp": "NL",
@@ -1511,11 +1441,11 @@
   }
  ],
  "duel": {
-  "n": 20,
+  "n": 21,
   "model_wins": 7,
-  "model": 0.9481045947698876,
-  "pin": 0.9170527727307525,
-  "blend": 0.9193470111138323
+  "model": 0.923887286801487,
+  "pin": 0.8910552887546699,
+  "blend": 0.8937151109936026
  },
  "improve": {
   "last": {
