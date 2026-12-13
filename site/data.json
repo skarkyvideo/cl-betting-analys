@@ -1,90 +1,6 @@
 {
- "generated": "2026-12-13T19:35:00.777939+00:00",
+ "generated": "2026-12-13T20:20:00.874689+00:00",
  "matches": [
-  {
-   "id": "89533f5c0243ef5cd9c3ed2d00809591",
-   "comp": "BE",
-   "kickoff": "2026-12-13T18:15:00Z",
-   "home": "Gent",
-   "away": "St Truiden",
-   "atg": "https://www.atg.se/sport#event/1028157095",
-   "started": true,
-   "markets": [
-    {
-     "market": "h2h",
-     "point": 0.0,
-     "rows": [
-      {
-       "sel": "1",
-       "label": "Gent",
-       "odds": 2.28,
-       "fair_p": 0.40786214891711015,
-       "model_p": 0.45279287761918363,
-       "edge": -0.07007430046898899,
-       "model_edge": 0.032367760971738546,
-       "signal": null,
-       "stake": 0
-      },
-      {
-       "sel": "X",
-       "label": "Oavgjort",
-       "odds": 3.55,
-       "fair_p": 0.26964219845075615,
-       "model_p": 0.22677270421173382,
-       "edge": -0.042770195499815755,
-       "model_edge": -0.19495690004834498,
-       "signal": null,
-       "stake": 0
-      },
-      {
-       "sel": "2",
-       "label": "St Truiden",
-       "odds": 3.2,
-       "fair_p": 0.3224956526321336,
-       "model_p": 0.3204344181690826,
-       "edge": 0.031986088422827574,
-       "model_edge": 0.02539013814106439,
-       "signal": "svag",
-       "stake": 0.0018173913876606575
-      }
-     ]
-    },
-    {
-     "market": "totals",
-     "point": 2.5,
-     "rows": [
-      {
-       "sel": "Over",
-       "label": "Över 2,5 mål",
-       "odds": 1.73,
-       "fair_p": 0.5641679561264831,
-       "model_p": 0.5883964561528892,
-       "edge": -0.023989435901184297,
-       "model_edge": 0.01792586914449834,
-       "signal": null,
-       "stake": 0
-      },
-      {
-       "sel": "Under",
-       "label": "Under 2,5 mål",
-       "odds": 2.07,
-       "fair_p": 0.43583204387351693,
-       "model_p": 0.41160354384711084,
-       "edge": -0.09782766918182006,
-       "model_edge": -0.1479806642364806,
-       "signal": null,
-       "stake": 0
-      }
-     ]
-    }
-   ],
-   "pick": [
-    "h2h",
-    "2",
-    0.0
-   ],
-   "fetched": "2026-12-13T17:50:06.659866+00:00"
-  },
   {
    "id": "0fd25d85589a571a7fa15bd76f9f6c2a",
    "comp": "NL",
@@ -964,6 +880,20 @@
  ],
  "history": [
   {
+   "id": "89533f5c0243ef5cd9c3ed2d00809591",
+   "kickoff": "2026-12-13T18:15:00Z",
+   "comp": "BE",
+   "home": "Gent",
+   "away": "St Truiden",
+   "label": "St Truiden",
+   "odds": 3.3,
+   "signal": "stark",
+   "score": "2-2",
+   "won": false,
+   "profit": -1.0,
+   "clv": 0.0642356536860409
+  },
+  {
    "id": "ff430a02af6a0844b8c5c71d4aef6e46",
    "kickoff": "2026-12-13T17:30:00Z",
    "comp": "BE",
@@ -1441,11 +1371,11 @@
   }
  ],
  "duel": {
-  "n": 21,
+  "n": 22,
   "model_wins": 7,
-  "model": 0.923887286801487,
-  "pin": 0.8910552887546699,
-  "blend": 0.8937151109936026
+  "model": 0.949338185863761,
+  "pin": 0.9101282024362253,
+  "blend": 0.9137642580071922
  },
  "improve": {
   "last": {
