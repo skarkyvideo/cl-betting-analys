@@ -1,90 +1,6 @@
 {
- "generated": "2026-12-13T20:20:00.874689+00:00",
+ "generated": "2026-12-13T21:05:01.267210+00:00",
  "matches": [
-  {
-   "id": "0fd25d85589a571a7fa15bd76f9f6c2a",
-   "comp": "NL",
-   "kickoff": "2026-12-13T19:00:00Z",
-   "home": "Ajax",
-   "away": "Cambuur",
-   "atg": "https://www.atg.se/sport#event/1027976532",
-   "started": true,
-   "markets": [
-    {
-     "market": "h2h",
-     "point": 0.0,
-     "rows": [
-      {
-       "sel": "1",
-       "label": "Ajax",
-       "odds": 1.3,
-       "fair_p": 0.749526767247157,
-       "model_p": 0.6075300218922803,
-       "edge": -0.02561520257869576,
-       "model_edge": -0.21021097154003554,
-       "signal": null,
-       "stake": 0
-      },
-      {
-       "sel": "X",
-       "label": "Oavgjort",
-       "odds": 6.5,
-       "fair_p": 0.1425548680648382,
-       "model_p": 0.18138753381472209,
-       "edge": -0.0733933575785517,
-       "model_edge": 0.17901896979569365,
-       "signal": null,
-       "stake": 0
-      },
-      {
-       "sel": "2",
-       "label": "Cambuur",
-       "odds": 9.5,
-       "fair_p": 0.1079183646880046,
-       "model_p": 0.2110824442929976,
-       "edge": 0.025224464536043767,
-       "model_edge": 1.0052832207834772,
-       "signal": "svag",
-       "stake": 0.00037094800788299657
-      }
-     ]
-    },
-    {
-     "market": "totals",
-     "point": 3.5,
-     "rows": [
-      {
-       "sel": "Over",
-       "label": "Över 3,5 mål",
-       "odds": 1.75,
-       "fair_p": 0.5622324168779728,
-       "model_p": 0.5205470805064204,
-       "edge": -0.016093270463547693,
-       "model_edge": -0.08904260911376427,
-       "signal": null,
-       "stake": 0
-      },
-      {
-       "sel": "Under",
-       "label": "Under 3,5 mål",
-       "odds": 2.1,
-       "fair_p": 0.43776758312202724,
-       "model_p": 0.4794529194935796,
-       "edge": -0.08068807544374279,
-       "model_edge": 0.006851130936517125,
-       "signal": null,
-       "stake": 0
-      }
-     ]
-    }
-   ],
-   "pick": [
-    "h2h",
-    "2",
-    0.0
-   ],
-   "fetched": "2026-12-13T18:35:01.298497+00:00"
-  },
   {
    "id": "986482be02b11ae3818dd624e2463771",
    "comp": "NL",
@@ -880,6 +796,20 @@
  ],
  "history": [
   {
+   "id": "0fd25d85589a571a7fa15bd76f9f6c2a",
+   "kickoff": "2026-12-13T19:00:00Z",
+   "comp": "NL",
+   "home": "Ajax",
+   "away": "Cambuur",
+   "label": "Cambuur",
+   "odds": 8.0,
+   "signal": "stark",
+   "score": "2-1",
+   "won": false,
+   "profit": -1.0,
+   "clv": -0.1366530824959632
+  },
+  {
    "id": "89533f5c0243ef5cd9c3ed2d00809591",
    "kickoff": "2026-12-13T18:15:00Z",
    "comp": "BE",
@@ -1371,11 +1301,11 @@
   }
  ],
  "duel": {
-  "n": 22,
+  "n": 23,
   "model_wins": 7,
-  "model": 0.949338185863761,
-  "pin": 0.9101282024362253,
-  "blend": 0.9137642580071922
+  "model": 0.9297301641408052,
+  "pin": 0.8830927696609693,
+  "blend": 0.8878241648515401
  },
  "improve": {
   "last": {
