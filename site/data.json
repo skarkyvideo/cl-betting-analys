@@ -1,90 +1,6 @@
 {
- "generated": "2026-12-13T17:05:07.286466+00:00",
+ "generated": "2026-12-13T17:50:00.769896+00:00",
  "matches": [
-  {
-   "id": "3d8e4e5f6b6a90c79e1e86e54903c972",
-   "comp": "NL",
-   "kickoff": "2026-12-13T15:45:00Z",
-   "home": "AZ Alkmaar",
-   "away": "Nijmegen",
-   "atg": "https://www.atg.se/sport#event/1027976527",
-   "started": true,
-   "markets": [
-    {
-     "market": "h2h",
-     "point": 0.0,
-     "rows": [
-      {
-       "sel": "1",
-       "label": "AZ Alkmaar",
-       "odds": 1.57,
-       "fair_p": 0.6108422214410902,
-       "model_p": 0.49982298095150884,
-       "edge": -0.04097771233748826,
-       "model_edge": -0.2152779199061311,
-       "signal": null,
-       "stake": 0
-      },
-      {
-       "sel": "X",
-       "label": "Oavgjort",
-       "odds": 4.7,
-       "fair_p": 0.21399794010574782,
-       "model_p": 0.20886408603281076,
-       "edge": 0.005790318497014724,
-       "model_edge": -0.01833879564578944,
-       "signal": null,
-       "stake": 0
-      },
-      {
-       "sel": "2",
-       "label": "Nijmegen",
-       "odds": 5.5,
-       "fair_p": 0.17515983845316202,
-       "model_p": 0.29131293301568045,
-       "edge": -0.03662088850760892,
-       "model_edge": 0.6022211315862425,
-       "signal": null,
-       "stake": 0
-      }
-     ]
-    },
-    {
-     "market": "totals",
-     "point": 3.5,
-     "rows": [
-      {
-       "sel": "Over",
-       "label": "Över 3,5 mål",
-       "odds": 2.16,
-       "fair_p": 0.42450997602373386,
-       "model_p": 0.4489999785705467,
-       "edge": -0.08305845178873483,
-       "model_edge": -0.030160046287619147,
-       "signal": null,
-       "stake": 0
-      },
-      {
-       "sel": "Under",
-       "label": "Under 3,5 mål",
-       "odds": 1.72,
-       "fair_p": 0.5754900239762661,
-       "model_p": 0.5510000214294533,
-       "edge": -0.010157158760822238,
-       "model_edge": -0.052279963141340424,
-       "signal": null,
-       "stake": 0
-      }
-     ]
-    }
-   ],
-   "pick": [
-    "h2h",
-    "2",
-    0.0
-   ],
-   "fetched": "2026-12-13T15:20:01.037776+00:00"
-  },
   {
    "id": "ff430a02af6a0844b8c5c71d4aef6e46",
    "comp": "BE",
@@ -92,7 +8,7 @@
    "home": "Mechelen",
    "away": "St. Gilloise",
    "atg": "https://www.atg.se/sport#event/1028157193",
-   "started": false,
+   "started": true,
    "markets": [
     {
      "market": "h2h",
@@ -1024,6 +940,20 @@
  ],
  "history": [
   {
+   "id": "3d8e4e5f6b6a90c79e1e86e54903c972",
+   "kickoff": "2026-12-13T15:45:00Z",
+   "comp": "NL",
+   "home": "AZ Alkmaar",
+   "away": "Nijmegen",
+   "label": "Nijmegen",
+   "odds": 5.2,
+   "signal": "stark",
+   "score": "0-1",
+   "won": true,
+   "profit": 4.2,
+   "clv": -0.08916884004355752
+  },
+  {
    "id": "71e8d55ba1d608a285e814bdff609a12",
    "kickoff": "2026-12-13T15:00:00Z",
    "comp": "BE",
@@ -1473,11 +1403,11 @@
   }
  ],
  "duel": {
-  "n": 19,
-  "model_wins": 6,
-  "model": 0.9330912987882954,
-  "pin": 0.8736315313307434,
-  "blend": 0.8810374288478293
+  "n": 20,
+  "model_wins": 7,
+  "model": 0.9481045947698876,
+  "pin": 0.9170527727307525,
+  "blend": 0.9193470111138323
  },
  "improve": {
   "last": {
