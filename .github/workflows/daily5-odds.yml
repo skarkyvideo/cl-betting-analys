@@ -1,0 +1,22 @@
+name: daily5-odds
+on:
+  push:
+    branches: [claude/project-thread-hgr7wj]
+jobs:
+  odds:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          K: ${{ secrets.ODDS_API_KEY }}
+        run: |
+          for s in soccer_epl soccer_spain_la_liga; do
+            curl -s "https://api.the-odds-api.com/v4/sports/$s/odds?apiKey=$K&regions=eu,se&markets=h2h,totals&bookmakers=pinnacle,atg_se&oddsFormat=decimal" | python3 -c '
+          import json,sys
+          for e in json.load(sys.stdin):
+            if not e["commence_time"].startswith("2026-12-13"): continue
+            print("##",e["home_team"],"-",e["away_team"])
+            for b in e["bookmakers"]:
+              for m in b["markets"]:
+                print(b["key"],m["key"],[(o["name"],o.get("point"),o["price"]) for o in m["outcomes"]])
+          '
+          done
