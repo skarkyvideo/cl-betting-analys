@@ -1,90 +1,6 @@
 {
- "generated": "2026-12-13T15:35:00.907351+00:00",
+ "generated": "2026-12-13T17:05:00.985413+00:00",
  "matches": [
-  {
-   "id": "71e8d55ba1d608a285e814bdff609a12",
-   "comp": "BE",
-   "kickoff": "2026-12-13T15:00:00Z",
-   "home": "Club Brugge",
-   "away": "Westerlo",
-   "atg": "https://www.atg.se/sport#event/1028157171",
-   "started": true,
-   "markets": [
-    {
-     "market": "h2h",
-     "point": 0.0,
-     "rows": [
-      {
-       "sel": "1",
-       "label": "Club Brugge",
-       "odds": 1.18,
-       "fair_p": 0.8233936826838293,
-       "model_p": 0.6459060290568679,
-       "edge": -0.028395454433081446,
-       "model_edge": -0.2378308857128959,
-       "signal": null,
-       "stake": 0
-      },
-      {
-       "sel": "X",
-       "label": "Oavgjort",
-       "odds": 9.0,
-       "fair_p": 0.10204451623004722,
-       "model_p": 0.1668719100338661,
-       "edge": -0.08159935392957507,
-       "model_edge": 0.5018471903047947,
-       "signal": null,
-       "stake": 0
-      },
-      {
-       "sel": "2",
-       "label": "Westerlo",
-       "odds": 14.0,
-       "fair_p": 0.0745618010861235,
-       "model_p": 0.18722206090926605,
-       "edge": 0.043865215205728836,
-       "model_edge": 1.6211088527297246,
-       "signal": "svag",
-       "stake": 0.00042178091543970035
-      }
-     ]
-    },
-    {
-     "market": "totals",
-     "point": 3.5,
-     "rows": [
-      {
-       "sel": "Over",
-       "label": "Över 3,5 mål",
-       "odds": 1.45,
-       "fair_p": 0.6157854031716785,
-       "model_p": 0.5739455354874299,
-       "edge": -0.10711116540106613,
-       "model_edge": -0.16777897354322668,
-       "signal": null,
-       "stake": 0
-      },
-      {
-       "sel": "Under",
-       "label": "Under 3,5 mål",
-       "odds": 2.65,
-       "fair_p": 0.3842145968283215,
-       "model_p": 0.4260544645125701,
-       "edge": 0.018168681595051916,
-       "model_edge": 0.1290443309583107,
-       "signal": null,
-       "stake": 0
-      }
-     ]
-    }
-   ],
-   "pick": [
-    "h2h",
-    "2",
-    0.0
-   ],
-   "fetched": "2026-12-13T14:35:07.334417+00:00"
-  },
   {
    "id": "3d8e4e5f6b6a90c79e1e86e54903c972",
    "comp": "NL",
@@ -92,7 +8,7 @@
    "home": "AZ Alkmaar",
    "away": "Nijmegen",
    "atg": "https://www.atg.se/sport#event/1027976527",
-   "started": false,
+   "started": true,
    "markets": [
     {
      "market": "h2h",
@@ -1108,6 +1024,20 @@
  ],
  "history": [
   {
+   "id": "71e8d55ba1d608a285e814bdff609a12",
+   "kickoff": "2026-12-13T15:00:00Z",
+   "comp": "BE",
+   "home": "Club Brugge",
+   "away": "Westerlo",
+   "label": "Westerlo",
+   "odds": 11.5,
+   "signal": "stark",
+   "score": "2-1",
+   "won": false,
+   "profit": -1.0,
+   "clv": -0.14253928750957978
+  },
+  {
    "id": "98c234aac7b1dda0450f78a892f1e986",
    "kickoff": "2026-12-13T13:30:00Z",
    "comp": "NL",
@@ -1543,11 +1473,11 @@
   }
  ],
  "duel": {
-  "n": 18,
+  "n": 19,
   "model_wins": 6,
-  "model": 0.9606463014078138,
-  "pin": 0.9113710140764414,
-  "blend": 0.917362366394139
+  "model": 0.9330912987882954,
+  "pin": 0.8736315313307434,
+  "blend": 0.8810374288478293
  },
  "improve": {
   "last": {
