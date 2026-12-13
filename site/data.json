@@ -1,90 +1,6 @@
 {
- "generated": "2026-12-13T13:05:01.550815+00:00",
+ "generated": "2026-12-13T13:22:00.698829+00:00",
  "matches": [
-  {
-   "id": "1f18c4cf2536a1408b75cb4b177fdd8b",
-   "comp": "NL",
-   "kickoff": "2026-12-13T11:17:00Z",
-   "home": "PSV Eindhoven",
-   "away": "Telstar",
-   "atg": "https://www.atg.se/sport#event/1027976515",
-   "started": true,
-   "markets": [
-    {
-     "market": "h2h",
-     "point": 0.0,
-     "rows": [
-      {
-       "sel": "1",
-       "label": "PSV Eindhoven",
-       "odds": 1.14,
-       "fair_p": 0.8279609263642428,
-       "model_p": 0.6984975449481917,
-       "edge": -0.056124543944763294,
-       "model_edge": -0.20371279875906156,
-       "signal": null,
-       "stake": 0
-      },
-      {
-       "sel": "X",
-       "label": "Oavgjort",
-       "odds": 11.0,
-       "fair_p": 0.10150906879732186,
-       "model_p": 0.14806939488570547,
-       "edge": 0.11659975677054035,
-       "model_edge": 0.6287633437427602,
-       "signal": "stark",
-       "stake": 0.002914993919263509
-      },
-      {
-       "sel": "2",
-       "label": "Telstar",
-       "odds": 16.0,
-       "fair_p": 0.07053000483843548,
-       "model_p": 0.1534330601661027,
-       "edge": 0.1284800774149677,
-       "model_edge": 1.4549289626576432,
-       "signal": "stark",
-       "stake": 0.002141334623582795
-      }
-     ]
-    },
-    {
-     "market": "totals",
-     "point": 4.5,
-     "rows": [
-      {
-       "sel": "Over",
-       "label": "Över 4,5 mål",
-       "odds": 2.12,
-       "fair_p": 0.4421008956034276,
-       "model_p": 0.4305971918728093,
-       "edge": -0.06274610132073344,
-       "model_edge": -0.08713395322964423,
-       "signal": null,
-       "stake": 0
-      },
-      {
-       "sel": "Under",
-       "label": "Under 4,5 mål",
-       "odds": 1.74,
-       "fair_p": 0.5578991043965724,
-       "model_p": 0.5694028081271907,
-       "edge": -0.02925555834996396,
-       "model_edge": -0.009239113858688253,
-       "signal": null,
-       "stake": 0
-      }
-     ]
-    }
-   ],
-   "pick": [
-    "h2h",
-    "2",
-    0.0
-   ],
-   "fetched": "2026-12-13T10:50:01.115507+00:00"
-  },
   {
    "id": "4e0f105a9b0a1ec0b2f15c0fc07597de",
    "comp": "BE",
@@ -1224,6 +1140,20 @@
  ],
  "history": [
   {
+   "id": "1f18c4cf2536a1408b75cb4b177fdd8b",
+   "kickoff": "2026-12-13T11:15:00Z",
+   "comp": "NL",
+   "home": "PSV Eindhoven",
+   "away": "Telstar",
+   "label": "Telstar",
+   "odds": 21.0,
+   "signal": "stark",
+   "score": "4-1",
+   "won": false,
+   "profit": -1.0,
+   "clv": 0.4811301016071452
+  },
+  {
    "id": "95b2d56301ee4e365a9b5f96542a9c80",
    "kickoff": "2026-12-12T20:00:00Z",
    "comp": "NL",
@@ -1617,11 +1547,11 @@
   }
  ],
  "duel": {
-  "n": 14,
+  "n": 15,
   "model_wins": 5,
-  "model": 0.9480988465926611,
-  "pin": 0.9194015448052355,
-  "blend": 0.922791353673783
+  "model": 0.9088138311558017,
+  "pin": 0.8706940628910016,
+  "blend": 0.8754401548723401
  },
  "improve": {
   "last": {
