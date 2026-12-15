@@ -1,6 +1,294 @@
 {
- "generated": "2026-12-14T05:03:52.643160+00:00",
+ "generated": "2026-12-15T05:04:17.129436+00:00",
  "matches": [
+  {
+   "id": "1bd7aa1e3f60563a1a32de29f80587e9",
+   "comp": "ECL",
+   "kickoff": "2026-12-17T20:00:00Z",
+   "home": "Inter Club d'Escaldes",
+   "away": "AGF Aarhus",
+   "started": false,
+   "markets": [],
+   "preview": [
+    0.43100054721531844,
+    0.24162341149757238,
+    0.3273760412871092
+   ],
+   "pick": null,
+   "fetched": null
+  },
+  {
+   "id": "ed54680a77b530cac7b71cd152fb638d",
+   "comp": "ECL",
+   "kickoff": "2026-12-17T20:00:00Z",
+   "home": "AS Monaco",
+   "away": "Lincoln Red Imps FC",
+   "started": false,
+   "markets": [],
+   "preview": [
+    0.5358395951157444,
+    0.22727222701406774,
+    0.23688817787018787
+   ],
+   "pick": null,
+   "fetched": null
+  },
+  {
+   "id": "227b2860f45200bd1ffd98bf92f1b785",
+   "comp": "ECL",
+   "kickoff": "2026-12-17T20:00:00Z",
+   "home": "Ajax",
+   "away": "Getafe",
+   "started": false,
+   "markets": [],
+   "preview": [
+    0.43829269396022286,
+    0.26911150845926624,
+    0.2925957975805109
+   ],
+   "pick": null,
+   "fetched": null
+  },
+  {
+   "id": "6dc9acb91f2df51f94f63a8ddc2a6b3f",
+   "comp": "ECL",
+   "kickoff": "2026-12-17T20:00:00Z",
+   "home": "Atalanta",
+   "away": "Mjällby AIF",
+   "started": false,
+   "markets": [],
+   "preview": [
+    0.8351514668983023,
+    0.11719132335637152,
+    0.04765720974532607
+   ],
+   "pick": null,
+   "fetched": null
+  },
+  {
+   "id": "51e2451bc77c91fa96dad326642e22a9",
+   "comp": "ECL",
+   "kickoff": "2026-12-17T20:00:00Z",
+   "home": "Panathinaikos FC",
+   "away": "Brighton and Hove Albion",
+   "started": false,
+   "markets": [],
+   "preview": [
+    0.45241471902460156,
+    0.23968737194315384,
+    0.30789790903224457
+   ],
+   "pick": null,
+   "fetched": null
+  },
+  {
+   "id": "250ed6ff49707e9c39e57916d695d6e7",
+   "comp": "ECL",
+   "kickoff": "2026-12-17T20:00:00Z",
+   "home": "Universitatea Craiova",
+   "away": "FC Copenhagen",
+   "started": false,
+   "markets": [],
+   "preview": [
+    0.36547500408526234,
+    0.23299695209030669,
+    0.4015280438244309
+   ],
+   "pick": null,
+   "fetched": null
+  },
+  {
+   "id": "a0238702c5db76bd4be4524c5416f7e3",
+   "comp": "ECL",
+   "kickoff": "2026-12-17T20:00:00Z",
+   "home": "FK Jablonec",
+   "away": "FC Iberia 1999",
+   "started": false,
+   "markets": [],
+   "preview": [
+    0.49399632514352687,
+    0.23913161952790052,
+    0.26687205532857267
+   ],
+   "pick": null,
+   "fetched": null
+  },
+  {
+   "id": "769ad7f91029eea484eeac72017fe866",
+   "comp": "ECL",
+   "kickoff": "2026-12-17T20:00:00Z",
+   "home": "FC Twente Enschede",
+   "away": "FC Kairat",
+   "started": false,
+   "markets": [],
+   "preview": [
+    0.5042994583486093,
+    0.23537074537244146,
+    0.2603297962789492
+   ],
+   "pick": null,
+   "fetched": null
+  },
+  {
+   "id": "3c1656f648edd2a10ed8707c55655af2",
+   "comp": "ECL",
+   "kickoff": "2026-12-17T20:00:00Z",
+   "home": "FC Lugano",
+   "away": "Sint Truiden",
+   "started": false,
+   "markets": [],
+   "preview": [
+    0.4240221974019863,
+    0.2444403174816592,
+    0.33153748511635445
+   ],
+   "pick": null,
+   "fetched": null
+  },
+  {
+   "id": "9ad4edc5fa3c819130b3664c02160aff",
+   "comp": "ECL",
+   "kickoff": "2026-12-17T20:00:00Z",
+   "home": "FC Midtjylland",
+   "away": "Hajduk Split",
+   "started": false,
+   "markets": [],
+   "preview": [
+    0.591749483790355,
+    0.2151595534648889,
+    0.19309096274475607
+   ],
+   "pick": null,
+   "fetched": null
+  },
+  {
+   "id": "10fd5c497504ede7ee05ca45e9a5beef",
+   "comp": "ECL",
+   "kickoff": "2026-12-17T20:00:00Z",
+   "home": "FC Nordsjaelland",
+   "away": "KuPS Kuopio",
+   "started": false,
+   "markets": [],
+   "preview": [
+    0.563184732605005,
+    0.22370871689434166,
+    0.2131065505006533
+   ],
+   "pick": null,
+   "fetched": null
+  },
+  {
+   "id": "e5a9bc88e18d49fd74c1336bb8f9ba01",
+   "comp": "ECL",
+   "kickoff": "2026-12-17T20:00:00Z",
+   "home": "PFC CSKA Sofia",
+   "away": "FC Thun",
+   "started": false,
+   "markets": [],
+   "preview": [
+    0.52312013380487,
+    0.23083678146039402,
+    0.24604308473473596
+   ],
+   "pick": null,
+   "fetched": null
+  },
+  {
+   "id": "c4529f036d46ff186e78e6caad4e0852",
+   "comp": "ECL",
+   "kickoff": "2026-12-17T20:00:00Z",
+   "home": "FK Borac Banja Luka",
+   "away": "Riga FC",
+   "started": false,
+   "markets": [],
+   "preview": [
+    0.47916606891309804,
+    0.23641726478827324,
+    0.2844166662986287
+   ],
+   "pick": null,
+   "fetched": null
+  },
+  {
+   "id": "85570e402012366d07aac06816743d91",
+   "comp": "ECL",
+   "kickoff": "2026-12-17T20:00:00Z",
+   "home": "FK Kauno Žalgiris",
+   "away": "SC Freiburg",
+   "started": false,
+   "markets": [],
+   "preview": [
+    0.4152406563204774,
+    0.2423192706022814,
+    0.3424400730772412
+   ],
+   "pick": null,
+   "fetched": null
+  },
+  {
+   "id": "1357e9782cf16f6d9cc532bd9ce260bf",
+   "comp": "ECL",
+   "kickoff": "2026-12-17T20:00:00Z",
+   "home": "Gent",
+   "away": "SK Brann",
+   "started": false,
+   "markets": [],
+   "preview": [
+    0.622704655725285,
+    0.21221223918515744,
+    0.1650831050895577
+   ],
+   "pick": null,
+   "fetched": null
+  },
+  {
+   "id": "41479351149319309a91b42fafd352b6",
+   "comp": "ECL",
+   "kickoff": "2026-12-17T20:00:00Z",
+   "home": "Pafos FC",
+   "away": "Hearts",
+   "started": false,
+   "markets": [],
+   "preview": [
+    0.3099401038432372,
+    0.2331177732947431,
+    0.45694212286201963
+   ],
+   "pick": null,
+   "fetched": null
+  },
+  {
+   "id": "1540d70c35405743fea662bf56aecd3b",
+   "comp": "ECL",
+   "kickoff": "2026-12-17T20:00:00Z",
+   "home": "SC Braga",
+   "away": "KF Egnatia",
+   "started": false,
+   "markets": [],
+   "preview": [
+    0.41465912879786665,
+    0.2438345703444007,
+    0.34150630085773265
+   ],
+   "pick": null,
+   "fetched": null
+  },
+  {
+   "id": "5d6ee5c808bd63367280e97a4d7c4c5a",
+   "comp": "ECL",
+   "kickoff": "2026-12-17T20:00:00Z",
+   "home": "Red Star Belgrade",
+   "away": "Trabzonspor",
+   "started": false,
+   "markets": [],
+   "preview": [
+    0.2753358254805423,
+    0.2303034089152494,
+    0.4943607656042083
+   ],
+   "pick": null,
+   "fetched": null
+  },
   {
    "id": "986482be02b11ae3818dd624e2463771",
    "comp": "NL",
@@ -19,9 +307,9 @@
        "label": "Telstar",
        "odds": 1.74,
        "fair_p": 0.562433148308708,
-       "model_p": 0.5242474150099884,
+       "model_p": 0.5288044409756626,
        "edge": -0.021366321942848043,
-       "model_edge": -0.08780949788262016,
+       "model_edge": -0.0798802727023471,
        "signal": null,
        "stake": 0
       },
@@ -30,9 +318,9 @@
        "label": "Oavgjort",
        "odds": 4.25,
        "fair_p": 0.2210493071259806,
-       "model_p": 0.21402304933482028,
+       "model_p": 0.2150228132607733,
        "edge": -0.06054044471458253,
-       "model_edge": -0.09040204032701382,
+       "model_edge": -0.0861530436417135,
        "signal": null,
        "stake": 0
       },
@@ -41,9 +329,9 @@
        "label": "Willem II",
        "odds": 4.75,
        "fair_p": 0.2165175445653113,
-       "model_p": 0.26172953565519136,
+       "model_p": 0.2561727457635641,
        "edge": 0.02845833668522868,
-       "model_edge": 0.24321529436215905,
+       "model_edge": 0.21682054237692938,
        "signal": "svag",
        "stake": 0.000948611222840956
       }
@@ -75,9 +363,9 @@
        "label": "Antwerp",
        "odds": 2.3,
        "fair_p": 0.39974730743748166,
-       "model_p": 0.4361037894303363,
+       "model_p": 0.416093422869077,
        "edge": -0.08058119289379229,
-       "model_edge": 0.003038715689773319,
+       "model_edge": -0.042985127401122925,
        "signal": null,
        "stake": 0
       },
@@ -86,9 +374,9 @@
        "label": "Oavgjort",
        "odds": 3.65,
        "fair_p": 0.254094698078612,
-       "model_p": 0.24908644382481174,
+       "model_p": 0.24899302586862493,
        "edge": -0.07255435201306615,
-       "model_edge": -0.09083448003943717,
+       "model_edge": -0.091175455579519,
        "signal": null,
        "stake": 0
       },
@@ -97,11 +385,11 @@
        "label": "Oud-Heverlee Leuven",
        "odds": 3.1,
        "fair_p": 0.3461579944839063,
-       "model_p": 0.31480976674485195,
+       "model_p": 0.3349135512622981,
        "edge": 0.07308978290010937,
-       "model_edge": -0.024089723090958914,
-       "signal": "svag",
-       "stake": 0.0043505823154827
+       "model_edge": 0.03823200891312406,
+       "signal": "stark",
+       "stake": 0.0087011646309654
       }
      ]
     },
@@ -114,9 +402,9 @@
        "label": "Över 2,5 mål",
        "odds": 1.68,
        "fair_p": 0.5891443048831759,
-       "model_p": 0.48048373306535885,
+       "model_p": 0.48714819863548303,
        "edge": -0.010237567796264502,
-       "model_edge": -0.1927873284501972,
+       "model_edge": -0.18159102629238855,
        "signal": null,
        "stake": 0
       },
@@ -125,9 +413,9 @@
        "label": "Under 2,5 mål",
        "odds": 2.12,
        "fair_p": 0.41085569511682407,
-       "model_p": 0.5195162669346411,
+       "model_p": 0.5128518013645169,
        "edge": -0.12898592635233297,
-       "model_edge": 0.10137448590143938,
+       "model_edge": 0.08724581889277583,
        "signal": null,
        "stake": 0
       }
@@ -159,9 +447,9 @@
        "label": "Excelsior",
        "odds": 5.1,
        "fair_p": 0.23288810730969833,
-       "model_p": 0.285201181219044,
+       "model_p": 0.3034308773744279,
        "edge": 0.18772934727946144,
-       "model_edge": 0.45452602421712407,
+       "model_edge": 0.5474974746095822,
        "signal": "stark",
        "stake": 0.011446911419479358
       },
@@ -170,9 +458,9 @@
        "label": "Oavgjort",
        "odds": 4.4,
        "fair_p": 0.22896931704246778,
-       "model_p": 0.20875402708269503,
+       "model_p": 0.21362336106705818,
        "edge": 0.007464994986858375,
-       "model_edge": -0.08148228083614184,
+       "model_edge": -0.0600572113049439,
        "signal": null,
        "stake": 0
       },
@@ -181,9 +469,9 @@
        "label": "AZ Alkmaar",
        "odds": 1.67,
        "fair_p": 0.538142575647834,
-       "model_p": 0.5060447916982609,
+       "model_p": 0.4829457615585138,
        "edge": -0.10130189866811734,
-       "model_edge": -0.15490519786390433,
+       "model_edge": -0.19348057819728193,
        "signal": null,
        "stake": 0
       }
@@ -215,9 +503,9 @@
        "label": "Cercle Brugge",
        "odds": 2.23,
        "fair_p": 0.46139976692539414,
-       "model_p": 0.45868447512525834,
+       "model_p": 0.43416207977838744,
        "edge": 0.02892148024362884,
-       "model_edge": 0.02286637952932602,
+       "model_edge": -0.03181856209419598,
        "signal": "svag",
        "stake": 0.002939174821506996
       },
@@ -226,9 +514,9 @@
        "label": "Oavgjort",
        "odds": 3.7,
        "fair_p": 0.2609556058840343,
-       "model_p": 0.21207908608392398,
+       "model_p": 0.21167835474990526,
        "edge": -0.03446425822907295,
-       "model_edge": -0.21530738148948125,
+       "model_edge": -0.21679008742535044,
        "signal": null,
        "stake": 0
       },
@@ -237,9 +525,9 @@
        "label": "Waregem",
        "odds": 3.2,
        "fair_p": 0.2776446271905715,
-       "model_p": 0.3292364387908177,
+       "model_p": 0.35415956547170735,
        "edge": -0.11153719299017117,
-       "model_edge": 0.0535566041306168,
+       "model_edge": 0.1333106095094636,
        "signal": null,
        "stake": 0
       }
@@ -254,9 +542,9 @@
        "label": "Över 2,5 mål",
        "odds": 1.68,
        "fair_p": 0.5744532646360931,
-       "model_p": 0.6725143929053929,
+       "model_p": 0.6843932885223629,
        "edge": -0.03491851541136359,
-       "model_edge": 0.12982418008106,
+       "model_edge": 0.14978072471756976,
        "signal": null,
        "stake": 0
       },
@@ -265,9 +553,9 @@
        "label": "Under 2,5 mål",
        "odds": 2.14,
        "fair_p": 0.42554673536390686,
-       "model_p": 0.32748560709460706,
+       "model_p": 0.3156067114776371,
        "edge": -0.08932998632123923,
-       "model_edge": -0.29918080081754084,
+       "model_edge": -0.32460163743785664,
        "signal": null,
        "stake": 0
       }
@@ -299,9 +587,9 @@
        "label": "For Sittard",
        "odds": 2.43,
        "fair_p": 0.3656815745768502,
-       "model_p": 0.4674446397434801,
+       "model_p": 0.45862856259146556,
        "edge": -0.11139377377825399,
-       "model_edge": 0.1358904745766567,
+       "model_edge": 0.11446740709726133,
        "signal": null,
        "stake": 0
       },
@@ -310,9 +598,9 @@
        "label": "Oavgjort",
        "odds": 3.85,
        "fair_p": 0.2643847395140108,
-       "model_p": 0.2253548447906057,
+       "model_p": 0.22800371680384843,
        "edge": 0.01788124712894157,
-       "model_edge": -0.13238384755616805,
+       "model_edge": -0.12218569030518356,
        "signal": null,
        "stake": 0
       },
@@ -321,9 +609,9 @@
        "label": "Sparta Rotterdam",
        "odds": 2.8,
        "fair_p": 0.3699336859091391,
-       "model_p": 0.3072005154659142,
+       "model_p": 0.31336772060468604,
        "edge": 0.03581432054558942,
-       "model_edge": -0.13983855669544032,
+       "model_edge": -0.12257038230687911,
        "signal": "svag",
        "stake": 0.00248710559344371
       }
@@ -338,9 +626,9 @@
        "label": "Över 3,5 mål",
        "odds": 2.3,
        "fair_p": 0.36989484798280503,
-       "model_p": 0.3649286651409712,
+       "model_p": 0.354591461756782,
        "edge": -0.14924184963954845,
-       "model_edge": -0.16066407017576623,
+       "model_edge": -0.18443963795940144,
        "signal": null,
        "stake": 0
       },
@@ -349,9 +637,9 @@
        "label": "Under 3,5 mål",
        "odds": 1.63,
        "fair_p": 0.630105152017195,
-       "model_p": 0.6350713348590288,
+       "model_p": 0.645408538243218,
        "edge": 0.027071397788027696,
-       "model_edge": 0.03516627582021692,
+       "model_edge": 0.05201591733644517,
        "signal": "svag",
        "stake": 0.005371309084926131
       }
@@ -383,9 +671,9 @@
        "label": "Charleroi",
        "odds": 2.4,
        "fair_p": 0.40464920420783396,
-       "model_p": 0.41875736718551143,
+       "model_p": 0.42364878396389904,
        "edge": -0.028841909901198504,
-       "model_edge": 0.00501768124522739,
+       "model_edge": 0.016757081513357752,
        "signal": null,
        "stake": 0
       },
@@ -394,9 +682,9 @@
        "label": "Oavgjort",
        "odds": 3.65,
        "fair_p": 0.2705303461559456,
-       "model_p": 0.23749016746344154,
+       "model_p": 0.2367206970227109,
        "edge": -0.012564236530798523,
-       "model_edge": -0.13316088875843846,
+       "model_edge": -0.1359694558671053,
        "signal": null,
        "stake": 0
       },
@@ -405,9 +693,9 @@
        "label": "Genk",
        "odds": 2.9,
        "fair_p": 0.3248204496362204,
-       "model_p": 0.34375246535104703,
+       "model_p": 0.3396305190133901,
        "edge": -0.05802069605496085,
-       "model_edge": -0.0031178504819636688,
+       "model_edge": -0.015071494861168766,
        "signal": null,
        "stake": 0
       }
@@ -435,9 +723,9 @@
        "label": "Lommel SK",
        "odds": 2.48,
        "fair_p": 0.40127304071078107,
-       "model_p": 0.45487878642508284,
+       "model_p": 0.4530185811820549,
        "edge": -0.004842859037263003,
-       "model_edge": 0.12809939033420537,
+       "model_edge": 0.12348608133149619,
        "signal": null,
        "stake": 0
       },
@@ -446,9 +734,9 @@
        "label": "Oavgjort",
        "odds": 3.55,
        "fair_p": 0.2682668081156345,
-       "model_p": 0.23700600327292246,
+       "model_p": 0.2359677852485097,
        "edge": -0.04765283118949748,
-       "model_edge": -0.15862868838112532,
+       "model_edge": -0.16231436236779062,
        "signal": null,
        "stake": 0
       },
@@ -457,9 +745,9 @@
        "label": "RAAL La Louviere",
        "odds": 2.88,
        "fair_p": 0.33046015117358435,
-       "model_p": 0.3081152103019947,
+       "model_p": 0.3110136335694353,
        "edge": -0.04827476462007707,
-       "model_edge": -0.1126281943302554,
+       "model_edge": -0.10428073532002635,
        "signal": null,
        "stake": 0
       }
@@ -474,9 +762,9 @@
        "label": "Över 2,5 mål",
        "odds": 1.76,
        "fair_p": 0.5756247184018848,
-       "model_p": 0.5319061578451018,
+       "model_p": 0.5382216805482946,
        "edge": 0.013099504387317218,
-       "model_edge": -0.06384516219262093,
+       "model_edge": -0.052729842235001545,
        "signal": null,
        "stake": 0
       },
@@ -485,9 +773,9 @@
        "label": "Under 2,5 mål",
        "odds": 2.02,
        "fair_p": 0.4243752815981152,
-       "model_p": 0.46809384215489824,
+       "model_p": 0.46177831945170544,
        "edge": -0.14276193117180724,
-       "model_edge": -0.05445043884710554,
+       "model_edge": -0.067207794707555,
        "signal": null,
        "stake": 0
       }
@@ -515,9 +803,9 @@
        "label": "Utrecht",
        "odds": 2.95,
        "fair_p": 0.3088951866745825,
-       "model_p": 0.3612538348140136,
+       "model_p": 0.36281619972604007,
        "edge": -0.08875919930998155,
-       "model_edge": 0.06569881270134004,
+       "model_edge": 0.07030778919181824,
        "signal": null,
        "stake": 0
       },
@@ -526,9 +814,9 @@
        "label": "Oavgjort",
        "odds": 3.95,
        "fair_p": 0.24921308794372318,
-       "model_p": 0.21342343729763497,
+       "model_p": 0.21520424695338336,
        "edge": -0.015608302622293402,
-       "model_edge": -0.1569774226743419,
+       "model_edge": -0.14994322453413567,
        "signal": null,
        "stake": 0
       },
@@ -537,9 +825,9 @@
        "label": "Heerenveen",
        "odds": 2.25,
        "fair_p": 0.4418917253816943,
-       "model_p": 0.4253227278883515,
+       "model_p": 0.4219795533205765,
        "edge": -0.005743617891187824,
-       "model_edge": -0.04302386225120913,
+       "model_edge": -0.05054600502870288,
        "signal": null,
        "stake": 0
       }
@@ -554,9 +842,9 @@
        "label": "Över 3,5 mål",
        "odds": 2.12,
        "fair_p": 0.4267171074895685,
-       "model_p": 0.4599162934888706,
+       "model_p": 0.44851593771349724,
        "edge": -0.0953597321221148,
-       "model_edge": -0.024977457803594283,
+       "model_edge": -0.049146212047385784,
        "signal": null,
        "stake": 0
       },
@@ -565,9 +853,9 @@
        "label": "Under 3,5 mål",
        "odds": 1.74,
        "fair_p": 0.5732828925104315,
-       "model_p": 0.5400837065111295,
+       "model_p": 0.5514840622865027,
        "edge": -0.002487767031849164,
-       "model_edge": -0.06025435067063478,
+       "model_edge": -0.04041773162148532,
        "signal": null,
        "stake": 0
       }
@@ -595,9 +883,9 @@
        "label": "Nijmegen",
        "odds": 1.55,
        "fair_p": 0.6472428765564406,
-       "model_p": 0.6384841850016806,
+       "model_p": 0.6434557187680493,
        "edge": 0.003226458662483056,
-       "model_edge": -0.010349513247395081,
+       "model_edge": -0.002643635909523545,
        "signal": null,
        "stake": 0
       },
@@ -606,9 +894,9 @@
        "label": "Oavgjort",
        "odds": 4.9,
        "fair_p": 0.19067074720199753,
-       "model_p": 0.18016830116417115,
+       "model_p": 0.18126642236497137,
        "edge": -0.06571333871021201,
-       "model_edge": -0.11717532429556132,
+       "model_edge": -0.11179453041164022,
        "signal": null,
        "stake": 0
       },
@@ -617,9 +905,9 @@
        "label": "Den Haag",
        "odds": 5.8,
        "fair_p": 0.1620863762415618,
-       "model_p": 0.18134751383414835,
+       "model_p": 0.17527785886697927,
        "edge": -0.05989901779894158,
-       "model_edge": 0.05181558023806043,
+       "model_edge": 0.016611581428479738,
        "signal": null,
        "stake": 0
       }
@@ -647,9 +935,9 @@
        "label": "Standard",
        "odds": 3.4,
        "fair_p": 0.2890545727268717,
-       "model_p": 0.4429178173397573,
+       "model_p": 0.41570506779794564,
        "edge": -0.01721445272863631,
-       "model_edge": 0.5059205789551748,
+       "model_edge": 0.41339723051301513,
        "signal": null,
        "stake": 0
       },
@@ -658,9 +946,9 @@
        "label": "Oavgjort",
        "odds": 3.8,
        "fair_p": 0.25234923015838007,
-       "model_p": 0.2530668744235119,
+       "model_p": 0.2512219974831728,
        "edge": -0.04107292539815577,
-       "model_edge": -0.03834587719065485,
+       "model_edge": -0.04535640956394338,
        "signal": null,
        "stake": 0
       },
@@ -669,9 +957,9 @@
        "label": "Anderlecht",
        "odds": 2.12,
        "fair_p": 0.4585961971147483,
-       "model_p": 0.30401530823673073,
+       "model_p": 0.3330729347188816,
        "edge": -0.027776062116733558,
-       "model_edge": -0.35548754653813086,
+       "model_edge": -0.29388537839597095,
        "signal": null,
        "stake": 0
       }
@@ -699,9 +987,9 @@
        "label": "Feyenoord",
        "odds": 2.2,
        "fair_p": 0.4066541953106171,
-       "model_p": 0.42965721822687136,
+       "model_p": 0.42369906389137074,
        "edge": -0.10536077031664237,
-       "model_edge": -0.05475411990088297,
+       "model_edge": -0.06786205943898427,
        "signal": null,
        "stake": 0
       },
@@ -710,9 +998,9 @@
        "label": "Oavgjort",
        "odds": 4.1,
        "fair_p": 0.25082345380051185,
-       "model_p": 0.20923899164250037,
+       "model_p": 0.20667217337728497,
        "edge": 0.028376160582098464,
-       "model_edge": -0.14212013426574854,
+       "model_edge": -0.15264408915313166,
        "signal": "svag",
        "stake": 0.0011442000234717124
       },
@@ -721,9 +1009,9 @@
        "label": "Twente",
        "odds": 3.1,
        "fair_p": 0.342522350888871,
-       "model_p": 0.36110379013062827,
+       "model_p": 0.3696287627313442,
        "edge": 0.06181928775550016,
-       "model_edge": 0.11942174940494765,
+       "model_edge": 0.14584916446716711,
        "signal": "stark",
        "stake": 0.0073594390185119235
       }
@@ -755,9 +1043,9 @@
        "label": "PSV Eindhoven",
        "odds": 1.13,
        "fair_p": 0.8514064015518915,
-       "model_p": 0.6974331931784356,
+       "model_p": 0.7108104685237171,
        "edge": -0.03791076624636269,
-       "model_edge": -0.2119004917083679,
+       "model_edge": -0.19678417056819975,
        "signal": null,
        "stake": 0
       },
@@ -766,9 +1054,9 @@
        "label": "Oavgjort",
        "odds": 11.5,
        "fair_p": 0.08962172647914647,
-       "model_p": 0.14948098089976192,
+       "model_p": 0.14575466647500152,
        "edge": 0.030649854510184316,
-       "model_edge": 0.719031280347262,
+       "model_edge": 0.6761786644625174,
        "signal": "svag",
        "stake": 0.0003648792203593371
       },
@@ -777,9 +1065,9 @@
        "label": "Zwolle",
        "odds": 20.0,
        "fair_p": 0.058971871968962176,
-       "model_p": 0.15308582592180248,
+       "model_p": 0.14343486500128141,
        "edge": 0.1794374393792435,
-       "model_edge": 2.0617165184360493,
+       "model_edge": 1.8686973000256284,
        "signal": "stark",
        "stake": 0.0023610189392005722
       }
