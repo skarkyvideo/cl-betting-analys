@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-16T05:04:47.566113+00:00",
+ "generated": "2026-12-17T05:03:59.768587+00:00",
  "matches": [
   {
    "id": "1bd7aa1e3f60563a1a32de29f80587e9",
@@ -428,6 +428,23 @@
     0.0
    ],
    "fetched": "2026-12-13T17:50:06.659866+00:00"
+  },
+  {
+   "id": "089edba61d74bf3780afc8a8ce44705e",
+   "comp": "BE",
+   "kickoff": "2026-12-19T15:00:00Z",
+   "home": "Beveren",
+   "away": "Mechelen",
+   "atg": "https://www.atg.se/sport#event/1028157195",
+   "started": false,
+   "markets": [],
+   "preview": [
+    0.435612825119966,
+    0.2245837314228885,
+    0.3398034434571454
+   ],
+   "pick": null,
+   "fetched": null
   },
   {
    "id": "4803af2228ffc2b4511612e2caea5f11",
