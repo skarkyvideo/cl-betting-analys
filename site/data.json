@@ -1,294 +1,6 @@
 {
- "generated": "2026-12-17T19:35:01.483448+00:00",
+ "generated": "2026-12-17T22:05:01.056378+00:00",
  "matches": [
-  {
-   "id": "1bd7aa1e3f60563a1a32de29f80587e9",
-   "comp": "ECL",
-   "kickoff": "2026-12-17T20:00:00Z",
-   "home": "Inter Club d'Escaldes",
-   "away": "AGF Aarhus",
-   "started": false,
-   "markets": [],
-   "preview": [
-    0.43100054721531844,
-    0.24162341149757238,
-    0.3273760412871092
-   ],
-   "pick": null,
-   "fetched": null
-  },
-  {
-   "id": "ed54680a77b530cac7b71cd152fb638d",
-   "comp": "ECL",
-   "kickoff": "2026-12-17T20:00:00Z",
-   "home": "AS Monaco",
-   "away": "Lincoln Red Imps FC",
-   "started": false,
-   "markets": [],
-   "preview": [
-    0.5358395951157444,
-    0.22727222701406774,
-    0.23688817787018787
-   ],
-   "pick": null,
-   "fetched": null
-  },
-  {
-   "id": "227b2860f45200bd1ffd98bf92f1b785",
-   "comp": "ECL",
-   "kickoff": "2026-12-17T20:00:00Z",
-   "home": "Ajax",
-   "away": "Getafe",
-   "started": false,
-   "markets": [],
-   "preview": [
-    0.43829269396022286,
-    0.26911150845926624,
-    0.2925957975805109
-   ],
-   "pick": null,
-   "fetched": null
-  },
-  {
-   "id": "6dc9acb91f2df51f94f63a8ddc2a6b3f",
-   "comp": "ECL",
-   "kickoff": "2026-12-17T20:00:00Z",
-   "home": "Atalanta",
-   "away": "Mjällby AIF",
-   "started": false,
-   "markets": [],
-   "preview": [
-    0.8351514668983023,
-    0.11719132335637152,
-    0.04765720974532607
-   ],
-   "pick": null,
-   "fetched": null
-  },
-  {
-   "id": "51e2451bc77c91fa96dad326642e22a9",
-   "comp": "ECL",
-   "kickoff": "2026-12-17T20:00:00Z",
-   "home": "Panathinaikos FC",
-   "away": "Brighton and Hove Albion",
-   "started": false,
-   "markets": [],
-   "preview": [
-    0.45241471902460156,
-    0.23968737194315384,
-    0.30789790903224457
-   ],
-   "pick": null,
-   "fetched": null
-  },
-  {
-   "id": "250ed6ff49707e9c39e57916d695d6e7",
-   "comp": "ECL",
-   "kickoff": "2026-12-17T20:00:00Z",
-   "home": "Universitatea Craiova",
-   "away": "FC Copenhagen",
-   "started": false,
-   "markets": [],
-   "preview": [
-    0.36547500408526234,
-    0.23299695209030669,
-    0.4015280438244309
-   ],
-   "pick": null,
-   "fetched": null
-  },
-  {
-   "id": "a0238702c5db76bd4be4524c5416f7e3",
-   "comp": "ECL",
-   "kickoff": "2026-12-17T20:00:00Z",
-   "home": "FK Jablonec",
-   "away": "FC Iberia 1999",
-   "started": false,
-   "markets": [],
-   "preview": [
-    0.49399632514352687,
-    0.23913161952790052,
-    0.26687205532857267
-   ],
-   "pick": null,
-   "fetched": null
-  },
-  {
-   "id": "769ad7f91029eea484eeac72017fe866",
-   "comp": "ECL",
-   "kickoff": "2026-12-17T20:00:00Z",
-   "home": "FC Twente Enschede",
-   "away": "FC Kairat",
-   "started": false,
-   "markets": [],
-   "preview": [
-    0.5042994583486093,
-    0.23537074537244146,
-    0.2603297962789492
-   ],
-   "pick": null,
-   "fetched": null
-  },
-  {
-   "id": "3c1656f648edd2a10ed8707c55655af2",
-   "comp": "ECL",
-   "kickoff": "2026-12-17T20:00:00Z",
-   "home": "FC Lugano",
-   "away": "Sint Truiden",
-   "started": false,
-   "markets": [],
-   "preview": [
-    0.4240221974019863,
-    0.2444403174816592,
-    0.33153748511635445
-   ],
-   "pick": null,
-   "fetched": null
-  },
-  {
-   "id": "9ad4edc5fa3c819130b3664c02160aff",
-   "comp": "ECL",
-   "kickoff": "2026-12-17T20:00:00Z",
-   "home": "FC Midtjylland",
-   "away": "Hajduk Split",
-   "started": false,
-   "markets": [],
-   "preview": [
-    0.591749483790355,
-    0.2151595534648889,
-    0.19309096274475607
-   ],
-   "pick": null,
-   "fetched": null
-  },
-  {
-   "id": "10fd5c497504ede7ee05ca45e9a5beef",
-   "comp": "ECL",
-   "kickoff": "2026-12-17T20:00:00Z",
-   "home": "FC Nordsjaelland",
-   "away": "KuPS Kuopio",
-   "started": false,
-   "markets": [],
-   "preview": [
-    0.563184732605005,
-    0.22370871689434166,
-    0.2131065505006533
-   ],
-   "pick": null,
-   "fetched": null
-  },
-  {
-   "id": "e5a9bc88e18d49fd74c1336bb8f9ba01",
-   "comp": "ECL",
-   "kickoff": "2026-12-17T20:00:00Z",
-   "home": "PFC CSKA Sofia",
-   "away": "FC Thun",
-   "started": false,
-   "markets": [],
-   "preview": [
-    0.52312013380487,
-    0.23083678146039402,
-    0.24604308473473596
-   ],
-   "pick": null,
-   "fetched": null
-  },
-  {
-   "id": "c4529f036d46ff186e78e6caad4e0852",
-   "comp": "ECL",
-   "kickoff": "2026-12-17T20:00:00Z",
-   "home": "FK Borac Banja Luka",
-   "away": "Riga FC",
-   "started": false,
-   "markets": [],
-   "preview": [
-    0.47916606891309804,
-    0.23641726478827324,
-    0.2844166662986287
-   ],
-   "pick": null,
-   "fetched": null
-  },
-  {
-   "id": "85570e402012366d07aac06816743d91",
-   "comp": "ECL",
-   "kickoff": "2026-12-17T20:00:00Z",
-   "home": "FK Kauno Žalgiris",
-   "away": "SC Freiburg",
-   "started": false,
-   "markets": [],
-   "preview": [
-    0.4152406563204774,
-    0.2423192706022814,
-    0.3424400730772412
-   ],
-   "pick": null,
-   "fetched": null
-  },
-  {
-   "id": "1357e9782cf16f6d9cc532bd9ce260bf",
-   "comp": "ECL",
-   "kickoff": "2026-12-17T20:00:00Z",
-   "home": "Gent",
-   "away": "SK Brann",
-   "started": false,
-   "markets": [],
-   "preview": [
-    0.622704655725285,
-    0.21221223918515744,
-    0.1650831050895577
-   ],
-   "pick": null,
-   "fetched": null
-  },
-  {
-   "id": "41479351149319309a91b42fafd352b6",
-   "comp": "ECL",
-   "kickoff": "2026-12-17T20:00:00Z",
-   "home": "Pafos FC",
-   "away": "Hearts",
-   "started": false,
-   "markets": [],
-   "preview": [
-    0.3099401038432372,
-    0.2331177732947431,
-    0.45694212286201963
-   ],
-   "pick": null,
-   "fetched": null
-  },
-  {
-   "id": "1540d70c35405743fea662bf56aecd3b",
-   "comp": "ECL",
-   "kickoff": "2026-12-17T20:00:00Z",
-   "home": "SC Braga",
-   "away": "KF Egnatia",
-   "started": false,
-   "markets": [],
-   "preview": [
-    0.41465912879786665,
-    0.2438345703444007,
-    0.34150630085773265
-   ],
-   "pick": null,
-   "fetched": null
-  },
-  {
-   "id": "5d6ee5c808bd63367280e97a4d7c4c5a",
-   "comp": "ECL",
-   "kickoff": "2026-12-17T20:00:00Z",
-   "home": "Red Star Belgrade",
-   "away": "Trabzonspor",
-   "started": false,
-   "markets": [],
-   "preview": [
-    0.2753358254805423,
-    0.2303034089152494,
-    0.4943607656042083
-   ],
-   "pick": null,
-   "fetched": null
-  },
   {
    "id": "986482be02b11ae3818dd624e2463771",
    "comp": "NL",
@@ -900,9 +612,9 @@
        "label": "Nijmegen",
        "odds": 1.55,
        "fair_p": 0.6472428765564406,
-       "model_p": 0.6434557187680493,
+       "model_p": 0.6434557187680492,
        "edge": 0.003226458662483056,
-       "model_edge": -0.002643635909523545,
+       "model_edge": -0.002643635909523767,
        "signal": null,
        "stake": 0
       },
@@ -911,9 +623,9 @@
        "label": "Oavgjort",
        "odds": 4.9,
        "fair_p": 0.19067074720199753,
-       "model_p": 0.18126642236497137,
+       "model_p": 0.1812664223649714,
        "edge": -0.06571333871021201,
-       "model_edge": -0.11179453041164022,
+       "model_edge": -0.11179453041164011,
        "signal": null,
        "stake": 0
       },
@@ -922,9 +634,9 @@
        "label": "Den Haag",
        "odds": 5.8,
        "fair_p": 0.1620863762415618,
-       "model_p": 0.17527785886697927,
+       "model_p": 0.1752778588669794,
        "edge": -0.05989901779894158,
-       "model_edge": 0.016611581428479738,
+       "model_edge": 0.016611581428480626,
        "signal": null,
        "stake": 0
       }
@@ -1086,9 +798,9 @@
    "started": false,
    "markets": [],
    "preview": [
-    0.32973130343912666,
-    0.20874101024334782,
-    0.46152768631752555
+    0.3544790814116034,
+    0.21009308759554,
+    0.43542783099285676
    ],
    "pick": null,
    "fetched": null
@@ -1103,9 +815,9 @@
    "started": false,
    "markets": [],
    "preview": [
-    0.47101655404240966,
-    0.2135476776073098,
-    0.31543576835028053
+    0.4710165540424098,
+    0.21354767760730978,
+    0.31543576835028037
    ],
    "pick": null,
    "fetched": null
