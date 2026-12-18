@@ -1,90 +1,6 @@
 {
- "generated": "2026-12-18T21:05:01.076143+00:00",
+ "generated": "2026-12-18T21:50:01.004712+00:00",
  "matches": [
-  {
-   "id": "c4d61bd41d982c8374fd5c258c6e4a31",
-   "comp": "BE",
-   "kickoff": "2026-12-18T19:45:00Z",
-   "home": "Antwerp",
-   "away": "Oud-Heverlee Leuven",
-   "atg": "https://www.atg.se/sport#event/1028157175",
-   "started": true,
-   "markets": [
-    {
-     "market": "h2h",
-     "point": 0.0,
-     "rows": [
-      {
-       "sel": "1",
-       "label": "Antwerp",
-       "odds": 2.6,
-       "fair_p": 0.3539634274290467,
-       "model_p": 0.416093422869077,
-       "edge": -0.07969508868447861,
-       "model_edge": 0.08184289945960033,
-       "signal": null,
-       "stake": 0
-      },
-      {
-       "sel": "X",
-       "label": "Oavgjort",
-       "odds": 3.6,
-       "fair_p": 0.2686592219267557,
-       "model_p": 0.24899302586862493,
-       "edge": -0.03282680106367952,
-       "model_edge": -0.10362510687295023,
-       "signal": null,
-       "stake": 0
-      },
-      {
-       "sel": "2",
-       "label": "Oud-Heverlee Leuven",
-       "odds": 2.7,
-       "fair_p": 0.37737735064419764,
-       "model_p": 0.3349135512622981,
-       "edge": 0.01891884673933375,
-       "model_edge": -0.09573341159179505,
-       "signal": null,
-       "stake": 0
-      }
-     ]
-    },
-    {
-     "market": "totals",
-     "point": 2.5,
-     "rows": [
-      {
-       "sel": "Over",
-       "label": "Över 2,5 mål",
-       "odds": 1.68,
-       "fair_p": 0.5891443048831759,
-       "model_p": 0.48714819863548303,
-       "edge": -0.010237567796264502,
-       "model_edge": -0.18159102629238855,
-       "signal": null,
-       "stake": 0
-      },
-      {
-       "sel": "Under",
-       "label": "Under 2,5 mål",
-       "odds": 2.12,
-       "fair_p": 0.41085569511682407,
-       "model_p": 0.5128518013645169,
-       "edge": -0.12898592635233297,
-       "model_edge": 0.08724581889277583,
-       "signal": null,
-       "stake": 0
-      }
-     ]
-    }
-   ],
-   "pick": [
-    "h2h",
-    "2",
-    0.0
-   ],
-   "fetched": "2026-12-18T19:20:02.096039+00:00"
-  },
   {
    "id": "089edba61d74bf3780afc8a8ce44705e",
    "comp": "BE",
@@ -1060,6 +976,20 @@
  ],
  "history": [
   {
+   "id": "c4d61bd41d982c8374fd5c258c6e4a31",
+   "kickoff": "2026-12-18T19:45:00Z",
+   "comp": "BE",
+   "home": "Antwerp",
+   "away": "Oud-Heverlee Leuven",
+   "label": "Oud-Heverlee Leuven",
+   "odds": 3.1,
+   "signal": "stark",
+   "score": "1-0",
+   "won": false,
+   "profit": -1.0,
+   "clv": 0.16986978699701272
+  },
+  {
    "id": "986482be02b11ae3818dd624e2463771",
    "kickoff": "2026-12-18T19:00:00Z",
    "comp": "NL",
@@ -1579,11 +1509,11 @@
   }
  ],
  "duel": {
-  "n": 24,
-  "model_wins": 7,
-  "model": 0.9175387653126773,
-  "pin": 0.8718492693676141,
-  "blend": 0.8765313147268546
+  "n": 25,
+  "model_wins": 8,
+  "model": 0.9159110334893452,
+  "pin": 0.8785177659342206,
+  "blend": 0.8819729955690079
  },
  "improve": {
   "last": {
