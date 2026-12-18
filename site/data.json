@@ -1,62 +1,6 @@
 {
- "generated": "2026-12-18T19:20:02.508954+00:00",
+ "generated": "2026-12-18T21:05:01.076143+00:00",
  "matches": [
-  {
-   "id": "986482be02b11ae3818dd624e2463771",
-   "comp": "NL",
-   "kickoff": "2026-12-18T19:00:00Z",
-   "home": "Telstar",
-   "away": "Willem II",
-   "atg": "https://www.atg.se/sport#event/1027976542",
-   "started": true,
-   "markets": [
-    {
-     "market": "h2h",
-     "point": 0.0,
-     "rows": [
-      {
-       "sel": "1",
-       "label": "Telstar",
-       "odds": 1.75,
-       "fair_p": 0.541588515365748,
-       "model_p": 0.5288044409756626,
-       "edge": -0.05222009810994099,
-       "model_edge": -0.07459222829259049,
-       "signal": null,
-       "stake": 0
-      },
-      {
-       "sel": "X",
-       "label": "Oavgjort",
-       "odds": 4.0,
-       "fair_p": 0.248575241667869,
-       "model_p": 0.2150228132607733,
-       "edge": -0.00569903332852395,
-       "model_edge": -0.1399087469569068,
-       "signal": null,
-       "stake": 0
-      },
-      {
-       "sel": "2",
-       "label": "Willem II",
-       "odds": 4.9,
-       "fair_p": 0.2098362429663829,
-       "model_p": 0.2561727457635641,
-       "edge": 0.028197590535276262,
-       "model_edge": 0.2552464542414641,
-       "signal": "svag",
-       "stake": 0.0009037689274127007
-      }
-     ]
-    }
-   ],
-   "pick": [
-    "h2h",
-    "1",
-    0.0
-   ],
-   "fetched": "2026-12-18T18:35:02.304968+00:00"
-  },
   {
    "id": "c4d61bd41d982c8374fd5c258c6e4a31",
    "comp": "BE",
@@ -64,7 +8,7 @@
    "home": "Antwerp",
    "away": "Oud-Heverlee Leuven",
    "atg": "https://www.atg.se/sport#event/1028157175",
-   "started": false,
+   "started": true,
    "markets": [
     {
      "market": "h2h",
@@ -1116,6 +1060,20 @@
  ],
  "history": [
   {
+   "id": "986482be02b11ae3818dd624e2463771",
+   "kickoff": "2026-12-18T19:00:00Z",
+   "comp": "NL",
+   "home": "Telstar",
+   "away": "Willem II",
+   "label": "Telstar",
+   "odds": 1.74,
+   "signal": "svag",
+   "score": "2-0",
+   "won": true,
+   "profit": 0.74,
+   "clv": -0.05763598326359842
+  },
+  {
    "id": "0fd25d85589a571a7fa15bd76f9f6c2a",
    "kickoff": "2026-12-13T19:00:00Z",
    "comp": "NL",
@@ -1621,11 +1579,11 @@
   }
  ],
  "duel": {
-  "n": 23,
+  "n": 24,
   "model_wins": 7,
-  "model": 0.9297301641408052,
-  "pin": 0.8830927696609693,
-  "blend": 0.8878241648515401
+  "model": 0.9175387653126773,
+  "pin": 0.8718492693676141,
+  "blend": 0.8765313147268546
  },
  "improve": {
   "last": {
