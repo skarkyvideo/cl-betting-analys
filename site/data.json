@@ -1,90 +1,6 @@
 {
- "generated": "2026-12-19T16:50:01.880145+00:00",
+ "generated": "2026-12-19T17:05:00.803497+00:00",
  "matches": [
-  {
-   "id": "089edba61d74bf3780afc8a8ce44705e",
-   "comp": "BE",
-   "kickoff": "2026-12-19T15:00:00Z",
-   "home": "Beveren",
-   "away": "Mechelen",
-   "atg": "https://www.atg.se/sport#event/1028157195",
-   "started": true,
-   "markets": [
-    {
-     "market": "h2h",
-     "point": 0.0,
-     "rows": [
-      {
-       "sel": "1",
-       "label": "Beveren",
-       "odds": 26.0,
-       "fair_p": 0.2721758820407397,
-       "model_p": 0.435612825119966,
-       "edge": 6.076572933059233,
-       "model_edge": 10.325933453119116,
-       "signal": "stark",
-       "stake": 0.03
-      },
-      {
-       "sel": "X",
-       "label": "Oavgjort",
-       "odds": 1.01,
-       "fair_p": 0.601560707440361,
-       "model_p": 0.2245837314228885,
-       "edge": -0.3924236854852353,
-       "model_edge": -0.7731704312628827,
-       "signal": null,
-       "stake": 0
-      },
-      {
-       "sel": "2",
-       "label": "Mechelen",
-       "odds": 36.0,
-       "fair_p": 0.1262634105188993,
-       "model_p": 0.3398034434571454,
-       "edge": 3.545482778680375,
-       "model_edge": 11.232923964457235,
-       "signal": "stark",
-       "stake": 0.02532487699057411
-      }
-     ]
-    },
-    {
-     "market": "totals",
-     "point": 2.5,
-     "rows": [
-      {
-       "sel": "Over",
-       "label": "Över 2,5 mål",
-       "odds": 1.66,
-       "fair_p": 0.5880946990509555,
-       "model_p": 0.6077551382075725,
-       "edge": -0.02376279957541394,
-       "model_edge": 0.008873529424570314,
-       "signal": null,
-       "stake": 0
-      },
-      {
-       "sel": "Under",
-       "label": "Under 2,5 mål",
-       "odds": 2.17,
-       "fair_p": 0.41190530094904454,
-       "model_p": 0.39224486179242746,
-       "edge": -0.10616549694057342,
-       "model_edge": -0.14882864991043243,
-       "signal": null,
-       "stake": 0
-      }
-     ]
-    }
-   ],
-   "pick": [
-    "h2h",
-    "1",
-    0.0
-   ],
-   "fetched": "2026-12-19T16:50:01.568841+00:00"
-  },
   {
    "id": "4803af2228ffc2b4511612e2caea5f11",
    "comp": "NL",
@@ -1348,6 +1264,20 @@
  ],
  "history": [
   {
+   "id": "089edba61d74bf3780afc8a8ce44705e",
+   "kickoff": "2026-12-19T15:00:00Z",
+   "comp": "BE",
+   "home": "Beveren",
+   "away": "Mechelen",
+   "label": "Beveren",
+   "odds": 1.88,
+   "signal": "svag",
+   "score": "1-1",
+   "won": false,
+   "profit": -1.0,
+   "clv": 0.033652235996624924
+  },
+  {
    "id": "c4d61bd41d982c8374fd5c258c6e4a31",
    "kickoff": "2026-12-18T19:45:00Z",
    "comp": "BE",
@@ -1881,11 +1811,11 @@
   }
  ],
  "duel": {
-  "n": 25,
+  "n": 26,
   "model_wins": 8,
-  "model": 0.9159110334893452,
-  "pin": 0.8785177659342206,
-  "blend": 0.8819729955690079
+  "model": 0.9381262503881843,
+  "pin": 0.8987301711063662,
+  "blend": 0.902549440218852
  },
  "improve": {
   "last": {
