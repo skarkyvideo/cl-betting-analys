@@ -1,166 +1,6 @@
 {
- "generated": "2026-12-19T19:58:53.198369+00:00",
+ "generated": "2026-12-19T21:50:01.012202+00:00",
  "matches": [
-  {
-   "id": "ef29c53573487986c2c2eebe3ae368a1",
-   "comp": "BE",
-   "kickoff": "2026-12-19T19:45:00Z",
-   "home": "Charleroi",
-   "away": "Genk",
-   "atg": "https://www.atg.se/sport#event/1028157177",
-   "started": true,
-   "markets": [
-    {
-     "market": "h2h",
-     "point": 0.0,
-     "rows": [
-      {
-       "sel": "1",
-       "label": "Charleroi",
-       "odds": 2.38,
-       "fair_p": 0.3913615634193749,
-       "model_p": 0.42364878396389904,
-       "edge": -0.06855947906188775,
-       "model_edge": 0.00828410583407968,
-       "signal": null,
-       "stake": 0
-      },
-      {
-       "sel": "X",
-       "label": "Oavgjort",
-       "odds": 3.7,
-       "fair_p": 0.2644623098855721,
-       "model_p": 0.2367206970227109,
-       "edge": -0.021489453423383154,
-       "model_edge": -0.12413342101596969,
-       "signal": null,
-       "stake": 0
-      },
-      {
-       "sel": "2",
-       "label": "Genk",
-       "odds": 2.95,
-       "fair_p": 0.3441761266950531,
-       "model_p": 0.3396305190133901,
-       "edge": 0.015319573750406601,
-       "model_edge": 0.00191003108950083,
-       "signal": null,
-       "stake": 0
-      }
-     ]
-    },
-    {
-     "market": "totals",
-     "point": 2.5,
-     "rows": [
-      {
-       "sel": "Over",
-       "label": "Över 2,5 mål",
-       "odds": 1.64,
-       "fair_p": 0.587044833287634,
-       "model_p": 0.545410277546461,
-       "edge": -0.037246473408280245,
-       "model_edge": -0.10552714482380399,
-       "signal": null,
-       "stake": 0
-      },
-      {
-       "sel": "Under",
-       "label": "Under 2,5 mål",
-       "odds": 2.2,
-       "fair_p": 0.412955166712366,
-       "model_p": 0.454589722453539,
-       "edge": -0.09149863323279472,
-       "model_edge": 9.738939778580757e-05,
-       "signal": null,
-       "stake": 0
-      }
-     ]
-    }
-   ],
-   "pick": null,
-   "fetched": "2026-12-19T19:20:06.441412+00:00"
-  },
-  {
-   "id": "ca9ff199a781912f8c0a2cd66b2d606a",
-   "comp": "BE",
-   "kickoff": "2026-12-19T19:45:00Z",
-   "home": "Lommel SK",
-   "away": "RAAL La Louviere",
-   "atg": "https://www.atg.se/sport#event/1028157166",
-   "started": true,
-   "markets": [
-    {
-     "market": "h2h",
-     "point": 0.0,
-     "rows": [
-      {
-       "sel": "1",
-       "label": "Lommel SK",
-       "odds": 2.55,
-       "fair_p": 0.3662063749822448,
-       "model_p": 0.4530185811820549,
-       "edge": -0.06617374379527585,
-       "model_edge": 0.15519738201423983,
-       "signal": null,
-       "stake": 0
-      },
-      {
-       "sel": "X",
-       "label": "Oavgjort",
-       "odds": 3.5,
-       "fair_p": 0.27569514025651953,
-       "model_p": 0.2359677852485097,
-       "edge": -0.035067009102181634,
-       "model_edge": -0.1741127516302161,
-       "signal": null,
-       "stake": 0
-      },
-      {
-       "sel": "2",
-       "label": "RAAL La Louviere",
-       "odds": 2.8,
-       "fair_p": 0.3580984847612356,
-       "model_p": 0.3110136335694353,
-       "edge": 0.0026757573314597494,
-       "model_edge": -0.12916182600558124,
-       "signal": null,
-       "stake": 0
-      }
-     ]
-    },
-    {
-     "market": "totals",
-     "point": 2.5,
-     "rows": [
-      {
-       "sel": "Over",
-       "label": "Över 2,5 mål",
-       "odds": 1.77,
-       "fair_p": 0.5379326845334185,
-       "model_p": 0.5382216805482946,
-       "edge": -0.04785914837584926,
-       "model_edge": -0.04734762542951865,
-       "signal": null,
-       "stake": 0
-      },
-      {
-       "sel": "Under",
-       "label": "Under 2,5 mål",
-       "odds": 2.0,
-       "fair_p": 0.46206731546658153,
-       "model_p": 0.46177831945170544,
-       "edge": -0.07586536906683694,
-       "model_edge": -0.07644336109658911,
-       "signal": null,
-       "stake": 0
-      }
-     ]
-    }
-   ],
-   "pick": null,
-   "fetched": "2026-12-19T19:20:06.441412+00:00"
-  },
   {
    "id": "17eac1300540c6ee370a04dc0f45d6e0",
    "comp": "NL",
@@ -168,7 +8,7 @@
    "home": "Utrecht",
    "away": "Heerenveen",
    "atg": "https://www.atg.se/sport#event/1027976568",
-   "started": false,
+   "started": true,
    "markets": [
     {
      "market": "h2h",
@@ -1573,11 +1413,11 @@
   }
  ],
  "duel": {
-  "n": 29,
+  "n": 31,
   "model_wins": 8,
-  "model": 0.9597309910146973,
-  "pin": 0.9072198247429976,
-  "blend": 0.9129872098810494
+  "model": 0.9792308286108591,
+  "pin": 0.924659234258327,
+  "blend": 0.9308233977061325
  },
  "improve": {
   "last": {
