@@ -1,90 +1,6 @@
 {
- "generated": "2026-12-19T21:50:01.012202+00:00",
+ "generated": "2026-12-19T22:10:00.822993+00:00",
  "matches": [
-  {
-   "id": "17eac1300540c6ee370a04dc0f45d6e0",
-   "comp": "NL",
-   "kickoff": "2026-12-19T20:05:00Z",
-   "home": "Utrecht",
-   "away": "Heerenveen",
-   "atg": "https://www.atg.se/sport#event/1027976568",
-   "started": true,
-   "markets": [
-    {
-     "market": "h2h",
-     "point": 0.0,
-     "rows": [
-      {
-       "sel": "1",
-       "label": "Utrecht",
-       "odds": 2.95,
-       "fair_p": 0.31317198254532363,
-       "model_p": 0.36281619972604007,
-       "edge": -0.07614265149129518,
-       "model_edge": 0.07030778919181824,
-       "signal": null,
-       "stake": 0
-      },
-      {
-       "sel": "X",
-       "label": "Oavgjort",
-       "odds": 3.7,
-       "fair_p": 0.2719420576724099,
-       "model_p": 0.21520424695338336,
-       "edge": 0.0061856133879167885,
-       "model_edge": -0.20374428627248153,
-       "signal": null,
-       "stake": 0
-      },
-      {
-       "sel": "2",
-       "label": "Heerenveen",
-       "odds": 2.4,
-       "fair_p": 0.4148859597822664,
-       "model_p": 0.4219795533205765,
-       "edge": -0.00427369652256071,
-       "model_edge": 0.012750927969383596,
-       "signal": null,
-       "stake": 0
-      }
-     ]
-    },
-    {
-     "market": "totals",
-     "point": 3.5,
-     "rows": [
-      {
-       "sel": "Over",
-       "label": "Över 3,5 mål",
-       "odds": 2.18,
-       "fair_p": 0.4267171074895685,
-       "model_p": 0.44851593771349724,
-       "edge": -0.06975670567274062,
-       "model_edge": -0.02223525578457597,
-       "signal": null,
-       "stake": 0
-      },
-      {
-       "sel": "Under",
-       "label": "Under 3,5 mål",
-       "odds": 1.7,
-       "fair_p": 0.5732828925104315,
-       "model_p": 0.5514840622865027,
-       "edge": -0.02541908273226645,
-       "model_edge": -0.06247709411294544,
-       "signal": null,
-       "stake": 0
-      }
-     ]
-    }
-   ],
-   "pick": [
-    "h2h",
-    "1",
-    0.0
-   ],
-   "fetched": "2026-12-19T19:58:52.973863+00:00"
-  },
   {
    "id": "cfd920b2d2ab74a4aca0d260556fd330",
    "comp": "NL",
@@ -824,6 +740,20 @@
  ],
  "history": [
   {
+   "id": "17eac1300540c6ee370a04dc0f45d6e0",
+   "kickoff": "2026-12-19T20:00:00Z",
+   "comp": "NL",
+   "home": "Utrecht",
+   "away": "Heerenveen",
+   "label": "Utrecht",
+   "odds": 3.25,
+   "signal": "svag",
+   "score": "0-0",
+   "won": false,
+   "profit": -1.0,
+   "clv": 0.01780894327230187
+  },
+  {
    "id": "f0f30a5f5ac0b01b1d2fdea1c2ab38b7",
    "kickoff": "2026-12-19T17:45:00Z",
    "comp": "NL",
@@ -1413,11 +1343,11 @@
   }
  ],
  "duel": {
-  "n": 31,
+  "n": 32,
   "model_wins": 8,
-  "model": 0.9792308286108591,
-  "pin": 0.924659234258327,
-  "blend": 0.9308233977061325
+  "model": 0.9966351063410118,
+  "pin": 0.9364563287703173,
+  "blend": 0.9434214896325395
  },
  "improve": {
   "last": {
