@@ -1,118 +1,6 @@
 {
- "generated": "2026-12-19T19:20:07.063636+00:00",
+ "generated": "2026-12-19T19:51:00.824928+00:00",
  "matches": [
-  {
-   "id": "f0f30a5f5ac0b01b1d2fdea1c2ab38b7",
-   "comp": "NL",
-   "kickoff": "2026-12-19T17:46:00Z",
-   "home": "For Sittard",
-   "away": "Sparta Rotterdam",
-   "atg": "https://www.atg.se/sport#event/1027976563",
-   "started": true,
-   "markets": [
-    {
-     "market": "h2h",
-     "point": 0.0,
-     "rows": [
-      {
-       "sel": "1",
-       "label": "For Sittard",
-       "odds": 4.8,
-       "fair_p": 0.205799812909261,
-       "model_p": 0.45862856259146556,
-       "edge": -0.012160898035547207,
-       "model_edge": 1.2014171004390346,
-       "signal": null,
-       "stake": 0
-      },
-      {
-       "sel": "X",
-       "label": "Oavgjort",
-       "odds": 1.63,
-       "fair_p": 0.5556594948550047,
-       "model_p": 0.22800371680384843,
-       "edge": -0.09427502338634253,
-       "model_edge": -0.628353941609727,
-       "signal": null,
-       "stake": 0
-      },
-      {
-       "sel": "2",
-       "label": "Sparta Rotterdam",
-       "odds": 3.8,
-       "fair_p": 0.23854069223573435,
-       "model_p": 0.31336772060468604,
-       "edge": -0.09354536950420955,
-       "model_edge": 0.19079733829780698,
-       "signal": null,
-       "stake": 0
-      }
-     ]
-    },
-    {
-     "market": "totals",
-     "point": 2.5,
-     "rows": [
-      {
-       "sel": "Over",
-       "label": "Över 2,5 mål",
-       "odds": 1.63,
-       "fair_p": 0.5687060987658574,
-       "model_p": 0.5786311837934052,
-       "edge": -0.07300905901165244,
-       "model_edge": -0.05683117041674968,
-       "signal": null,
-       "stake": 0
-      },
-      {
-       "sel": "Under",
-       "label": "Under 2,5 mål",
-       "odds": 2.32,
-       "fair_p": 0.4312939012341426,
-       "model_p": 0.42136881620659483,
-       "edge": 0.000601850863210629,
-       "model_edge": -0.022424346400700013,
-       "signal": null,
-       "stake": 0
-      }
-     ]
-    },
-    {
-     "market": "totals",
-     "point": 3.5,
-     "rows": [
-      {
-       "sel": "Over",
-       "label": "Över 3,5 mål",
-       "odds": 2.3,
-       "fair_p": 0.36989484798280503,
-       "model_p": 0.354591461756782,
-       "edge": -0.14924184963954845,
-       "model_edge": -0.18443963795940144,
-       "signal": null,
-       "stake": 0
-      },
-      {
-       "sel": "Under",
-       "label": "Under 3,5 mål",
-       "odds": 1.63,
-       "fair_p": 0.630105152017195,
-       "model_p": 0.645408538243218,
-       "edge": 0.027071397788027696,
-       "model_edge": 0.05201591733644517,
-       "signal": "svag",
-       "stake": 0.005371309084926131
-      }
-     ]
-    }
-   ],
-   "pick": [
-    "h2h",
-    "X",
-    0.0
-   ],
-   "fetched": "2026-12-19T19:20:06.828623+00:00"
-  },
   {
    "id": "ef29c53573487986c2c2eebe3ae368a1",
    "comp": "BE",
@@ -120,7 +8,7 @@
    "home": "Charleroi",
    "away": "Genk",
    "atg": "https://www.atg.se/sport#event/1028157177",
-   "started": false,
+   "started": true,
    "markets": [
     {
      "market": "h2h",
@@ -200,7 +88,7 @@
    "home": "Lommel SK",
    "away": "RAAL La Louviere",
    "atg": "https://www.atg.se/sport#event/1028157166",
-   "started": false,
+   "started": true,
    "markets": [
     {
      "market": "h2h",
@@ -1096,6 +984,20 @@
  ],
  "history": [
   {
+   "id": "f0f30a5f5ac0b01b1d2fdea1c2ab38b7",
+   "kickoff": "2026-12-19T17:45:00Z",
+   "comp": "NL",
+   "home": "For Sittard",
+   "away": "Sparta Rotterdam",
+   "label": "Oavgjort",
+   "odds": 3.9,
+   "signal": "svag",
+   "score": "1-2",
+   "won": false,
+   "profit": -1.0,
+   "clv": 0.07164063479043481
+  },
+  {
    "id": "4637f4f5a05e4894dfe3abf3f9fdfdff",
    "kickoff": "2026-12-19T17:15:00Z",
    "comp": "BE",
@@ -1671,11 +1573,11 @@
   }
  ],
  "duel": {
-  "n": 28,
+  "n": 29,
   "model_wins": 8,
-  "model": 0.9525650281296073,
-  "pin": 0.9069685526033774,
-  "blend": 0.9117535762003625
+  "model": 0.9597309910146973,
+  "pin": 0.9072198247429976,
+  "blend": 0.9129872098810494
  },
  "improve": {
   "last": {
