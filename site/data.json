@@ -1,90 +1,6 @@
 {
- "generated": "2026-12-19T17:35:01.219153+00:00",
+ "generated": "2026-12-19T19:20:01.057228+00:00",
  "matches": [
-  {
-   "id": "4637f4f5a05e4894dfe3abf3f9fdfdff",
-   "comp": "BE",
-   "kickoff": "2026-12-19T17:15:00Z",
-   "home": "Cercle Brugge",
-   "away": "Waregem",
-   "atg": "https://www.atg.se/sport#event/1028157190",
-   "started": true,
-   "markets": [
-    {
-     "market": "h2h",
-     "point": 0.0,
-     "rows": [
-      {
-       "sel": "1",
-       "label": "Cercle Brugge",
-       "odds": 2.6,
-       "fair_p": 0.37329151221366785,
-       "model_p": 0.43416207977838744,
-       "edge": -0.029442068244463604,
-       "model_edge": 0.12882140742380743,
-       "signal": null,
-       "stake": 0
-      },
-      {
-       "sel": "X",
-       "label": "Oavgjort",
-       "odds": 3.6,
-       "fair_p": 0.26590628267274974,
-       "model_p": 0.21167835474990526,
-       "edge": -0.042737382378100874,
-       "model_edge": -0.237957922900341,
-       "signal": null,
-       "stake": 0
-      },
-      {
-       "sel": "2",
-       "label": "Waregem",
-       "odds": 2.75,
-       "fair_p": 0.36080220511358235,
-       "model_p": 0.35415956547170735,
-       "edge": -0.007793935937648544,
-       "model_edge": -0.02606119495280479,
-       "signal": null,
-       "stake": 0
-      }
-     ]
-    },
-    {
-     "market": "totals",
-     "point": 2.5,
-     "rows": [
-      {
-       "sel": "Over",
-       "label": "Över 2,5 mål",
-       "odds": 1.68,
-       "fair_p": 0.5573416235626374,
-       "model_p": 0.6843932885223629,
-       "edge": -0.06366607241476918,
-       "model_edge": 0.14978072471756976,
-       "signal": null,
-       "stake": 0
-      },
-      {
-       "sel": "Under",
-       "label": "Under 2,5 mål",
-       "odds": 2.12,
-       "fair_p": 0.4426583764373626,
-       "model_p": 0.3156067114776371,
-       "edge": -0.0615642419527912,
-       "model_edge": -0.3309137716674093,
-       "signal": null,
-       "stake": 0
-      }
-     ]
-    }
-   ],
-   "pick": [
-    "h2h",
-    "1",
-    0.0
-   ],
-   "fetched": "2026-12-19T16:50:01.568841+00:00"
-  },
   {
    "id": "f0f30a5f5ac0b01b1d2fdea1c2ab38b7",
    "comp": "NL",
@@ -92,7 +8,7 @@
    "home": "For Sittard",
    "away": "Sparta Rotterdam",
    "atg": "https://www.atg.se/sport#event/1027976563",
-   "started": false,
+   "started": true,
    "markets": [
     {
      "market": "h2h",
@@ -1180,6 +1096,20 @@
  ],
  "history": [
   {
+   "id": "4637f4f5a05e4894dfe3abf3f9fdfdff",
+   "kickoff": "2026-12-19T17:15:00Z",
+   "comp": "BE",
+   "home": "Cercle Brugge",
+   "away": "Waregem",
+   "label": "Cercle Brugge",
+   "odds": 2.2,
+   "signal": "svag",
+   "score": "3-3",
+   "won": false,
+   "profit": -1.0,
+   "clv": -0.17875867312993066
+  },
+  {
    "id": "4803af2228ffc2b4511612e2caea5f11",
    "kickoff": "2026-12-19T15:30:00Z",
    "comp": "NL",
@@ -1741,11 +1671,11 @@
   }
  ],
  "duel": {
-  "n": 27,
+  "n": 28,
   "model_wins": 8,
-  "model": 0.9303382754310301,
-  "pin": 0.8915003007346461,
-  "blend": 0.8953118774285413
+  "model": 0.9525650281296073,
+  "pin": 0.9069685526033774,
+  "blend": 0.9117535762003625
  },
  "improve": {
   "last": {
