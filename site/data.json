@@ -1,170 +1,6 @@
 {
- "generated": "2026-12-20T15:20:01.240935+00:00",
+ "generated": "2026-12-20T15:36:00.681220+00:00",
  "matches": [
-  {
-   "id": "9900b61fc793825ddc8148f9efeb34ea",
-   "comp": "NL",
-   "kickoff": "2026-12-20T13:31:00Z",
-   "home": "Feyenoord",
-   "away": "Twente",
-   "atg": "https://www.atg.se/sport#event/1027976571",
-   "started": true,
-   "markets": [
-    {
-     "market": "h2h",
-     "point": 0.0,
-     "rows": [
-      {
-       "sel": "1",
-       "label": "Feyenoord",
-       "odds": 2.08,
-       "fair_p": 0.4620255400945562,
-       "model_p": 0.42369906389137074,
-       "edge": -0.038986876603323006,
-       "model_edge": -0.11870594710594884,
-       "signal": null,
-       "stake": 0
-      },
-      {
-       "sel": "X",
-       "label": "Oavgjort",
-       "odds": 4.1,
-       "fair_p": 0.25006536963880627,
-       "model_p": 0.20667217337728497,
-       "edge": 0.025268015519105624,
-       "model_edge": -0.15264408915313166,
-       "signal": "svag",
-       "stake": 0.0010188715935123237
-      },
-      {
-       "sel": "2",
-       "label": "Twente",
-       "odds": 3.35,
-       "fair_p": 0.2879090902666374,
-       "model_p": 0.3696287627313442,
-       "edge": -0.03550454760676469,
-       "model_edge": 0.2382563551500032,
-       "signal": null,
-       "stake": 0
-      }
-     ]
-    },
-    {
-     "market": "totals",
-     "point": 3.5,
-     "rows": [
-      {
-       "sel": "Over",
-       "label": "Över 3,5 mål",
-       "odds": 2.08,
-       "fair_p": 0.4769230769230769,
-       "model_p": 0.5093525069302512,
-       "edge": -0.008000000000000007,
-       "model_edge": 0.059453214414922684,
-       "signal": null,
-       "stake": 0
-      },
-      {
-       "sel": "Under",
-       "label": "Under 3,5 mål",
-       "odds": 1.77,
-       "fair_p": 0.523076923076923,
-       "model_p": 0.49064749306974875,
-       "edge": -0.07415384615384624,
-       "model_edge": -0.13155393726654474,
-       "signal": null,
-       "stake": 0
-      }
-     ]
-    }
-   ],
-   "pick": [
-    "h2h",
-    "2",
-    0.0
-   ],
-   "fetched": "2026-12-20T13:05:01.362347+00:00"
-  },
-  {
-   "id": "f899fb2ee707e3a74b06585d50c49aab",
-   "comp": "NL",
-   "kickoff": "2026-12-20T13:31:00Z",
-   "home": "Cambuur",
-   "away": "Groningen",
-   "atg": "https://www.atg.se/sport#event/1027976549",
-   "started": true,
-   "markets": [
-    {
-     "market": "h2h",
-     "point": 0.0,
-     "rows": [
-      {
-       "sel": "1",
-       "label": "Cambuur",
-       "odds": 51.0,
-       "fair_p": 0.1865109818054652,
-       "model_p": 0.3432101405692732,
-       "edge": 8.512060072078725,
-       "model_edge": 16.50371716903293,
-       "signal": "stark",
-       "stake": 0.03
-      },
-      {
-       "sel": "X",
-       "label": "Oavgjort",
-       "odds": 6.25,
-       "fair_p": 0.6291637119571024,
-       "model_p": 0.20777519817863152,
-       "edge": 2.93227319973189,
-       "model_edge": 0.29859498861644695,
-       "signal": "stark",
-       "stake": 0.03
-      },
-      {
-       "sel": "2",
-       "label": "Groningen",
-       "odds": 1.13,
-       "fair_p": 0.18432530623743235,
-       "model_p": 0.4490146612520952,
-       "edge": -0.7917124039517015,
-       "model_edge": -0.4926134327851325,
-       "signal": null,
-       "stake": 0
-      }
-     ]
-    },
-    {
-     "market": "totals",
-     "point": 3.5,
-     "rows": [
-      {
-       "sel": "Over",
-       "label": "Över 3,5 mål",
-       "odds": 2.12,
-       "fair_p": 0.4608814223797888,
-       "model_p": 0.49201929918431864,
-       "edge": -0.022931384554847667,
-       "model_edge": 0.043080914270755555,
-       "signal": null,
-       "stake": 0
-      },
-      {
-       "sel": "Under",
-       "label": "Under 3,5 mål",
-       "odds": 1.74,
-       "fair_p": 0.5391185776202112,
-       "model_p": 0.5079807008156814,
-       "edge": -0.06193367494083246,
-       "model_edge": -0.11611358058071442,
-       "signal": null,
-       "stake": 0
-      }
-     ]
-    }
-   ],
-   "pick": null,
-   "fetched": "2026-12-20T15:20:01.037567+00:00"
-  },
   {
    "id": "2ed4587d76b92c0a250224bcc074fdc9",
    "comp": "BE",
@@ -659,6 +495,20 @@
   }
  ],
  "history": [
+  {
+   "id": "9900b61fc793825ddc8148f9efeb34ea",
+   "kickoff": "2026-12-20T13:30:00Z",
+   "comp": "NL",
+   "home": "Feyenoord",
+   "away": "Twente",
+   "label": "Twente",
+   "odds": 3.1,
+   "signal": "stark",
+   "score": "1-4",
+   "won": true,
+   "profit": 2.1,
+   "clv": -0.107481820173424
+  },
   {
    "id": "b66543da02810bcf145615b084e14172",
    "kickoff": "2026-12-20T12:30:00Z",
@@ -1291,11 +1141,11 @@
   }
  ],
  "duel": {
-  "n": 34,
-  "model_wins": 9,
-  "model": 0.9833123311803904,
-  "pin": 0.9169127959271665,
-  "blend": 0.9246950729576957
+  "n": 36,
+  "model_wins": 11,
+  "model": 0.9785715311050907,
+  "pin": 0.9267278281578807,
+  "blend": 0.9322940301093288
  },
  "improve": {
   "last": {
