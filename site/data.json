@@ -1,90 +1,6 @@
 {
- "generated": "2026-12-20T13:22:00.591782+00:00",
+ "generated": "2026-12-20T14:35:01.150885+00:00",
  "matches": [
-  {
-   "id": "b66543da02810bcf145615b084e14172",
-   "comp": "BE",
-   "kickoff": "2026-12-20T12:30:00Z",
-   "home": "Standard",
-   "away": "Anderlecht",
-   "atg": "https://www.atg.se/sport#event/1028157169",
-   "started": true,
-   "markets": [
-    {
-     "market": "h2h",
-     "point": 0.0,
-     "rows": [
-      {
-       "sel": "1",
-       "label": "Standard",
-       "odds": 3.45,
-       "fair_p": 0.2562644723784321,
-       "model_p": 0.41570506779794564,
-       "edge": -0.11588757029440921,
-       "model_edge": 0.4341824839029125,
-       "signal": null,
-       "stake": 0
-      },
-      {
-       "sel": "X",
-       "label": "Oavgjort",
-       "odds": 3.7,
-       "fair_p": 0.26180532583526295,
-       "model_p": 0.2512219974831728,
-       "edge": -0.031320294409526994,
-       "model_edge": -0.07047860931226058,
-       "signal": null,
-       "stake": 0
-      },
-      {
-       "sel": "2",
-       "label": "Anderlecht",
-       "odds": 2.12,
-       "fair_p": 0.4819302017863051,
-       "model_p": 0.3330729347188816,
-       "edge": 0.021692027786966772,
-       "model_edge": -0.29388537839597095,
-       "signal": "svag",
-       "stake": 0.0024209852440811126
-      }
-     ]
-    },
-    {
-     "market": "totals",
-     "point": 2.5,
-     "rows": [
-      {
-       "sel": "Over",
-       "label": "Över 2,5 mål",
-       "odds": 1.67,
-       "fair_p": 0.5709307154064096,
-       "model_p": 0.4770045867020092,
-       "edge": -0.04654570527129598,
-       "model_edge": -0.2034023402076447,
-       "signal": null,
-       "stake": 0
-      },
-      {
-       "sel": "Under",
-       "label": "Under 2,5 mål",
-       "odds": 2.16,
-       "fair_p": 0.4290692845935904,
-       "model_p": 0.5229954132979908,
-       "edge": -0.07321034527784465,
-       "model_edge": 0.12967009272366026,
-       "signal": null,
-       "stake": 0
-      }
-     ]
-    }
-   ],
-   "pick": [
-    "h2h",
-    "2",
-    0.0
-   ],
-   "fetched": "2026-12-20T12:05:01.338832+00:00"
-  },
   {
    "id": "9900b61fc793825ddc8148f9efeb34ea",
    "comp": "NL",
@@ -92,7 +8,7 @@
    "home": "Feyenoord",
    "away": "Twente",
    "atg": "https://www.atg.se/sport#event/1027976571",
-   "started": false,
+   "started": true,
    "markets": [
     {
      "market": "h2h",
@@ -176,7 +92,7 @@
    "home": "Cambuur",
    "away": "Groningen",
    "atg": "https://www.atg.se/sport#event/1027976549",
-   "started": false,
+   "started": true,
    "markets": [
     {
      "market": "h2h",
@@ -743,6 +659,20 @@
   }
  ],
  "history": [
+  {
+   "id": "b66543da02810bcf145615b084e14172",
+   "kickoff": "2026-12-20T12:30:00Z",
+   "comp": "BE",
+   "home": "Standard",
+   "away": "Anderlecht",
+   "label": "Anderlecht",
+   "odds": 2.12,
+   "signal": "svag",
+   "score": "0-2",
+   "won": true,
+   "profit": 1.12,
+   "clv": 0.021692027786966772
+  },
   {
    "id": "cfd920b2d2ab74a4aca0d260556fd330",
    "kickoff": "2026-12-20T11:15:00Z",
@@ -1361,11 +1291,11 @@
   }
  ],
  "duel": {
-  "n": 33,
+  "n": 34,
   "model_wins": 9,
-  "model": 0.9797947112221009,
-  "pin": 0.9225781538343704,
-  "blend": 0.9291587046772714
+  "model": 0.9833123311803904,
+  "pin": 0.9169127959271665,
+  "blend": 0.9246950729576957
  },
  "improve": {
   "last": {
