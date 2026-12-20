@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-20T17:05:01.153627+00:00",
+ "generated": "2026-12-20T17:05:07.448824+00:00",
  "matches": [
   {
    "id": "bfcd460f28a448ec83a6fc205ec7164d",
@@ -101,33 +101,33 @@
       {
        "sel": "1",
        "label": "St. Gilloise",
-       "odds": 2.28,
-       "fair_p": 0.44123758947125374,
+       "odds": 2.2,
+       "fair_p": 0.43882192611645554,
        "model_p": 0.4710165540424098,
-       "edge": 0.00602170399445856,
-       "model_edge": 0.0739177432166942,
+       "edge": -0.0345917625437977,
+       "model_edge": 0.036236418893301536,
        "signal": null,
        "stake": 0
       },
       {
        "sel": "X",
        "label": "Oavgjort",
-       "odds": 3.85,
-       "fair_p": 0.2476333410297853,
+       "odds": 3.9,
+       "fair_p": 0.2599990500582753,
        "model_p": 0.21354767760730978,
-       "edge": -0.04661163703532656,
-       "model_edge": -0.1778414412118573,
+       "edge": 0.013996295227273636,
+       "model_edge": -0.16716405733149187,
        "signal": null,
        "stake": 0
       },
       {
        "sel": "2",
        "label": "Club Brugge",
-       "odds": 3.0,
-       "fair_p": 0.31112906949896096,
+       "odds": 3.1,
+       "fair_p": 0.3011790238252691,
        "model_p": 0.31543576835028037,
-       "edge": -0.06661279150311716,
-       "model_edge": -0.05369269494915896,
+       "edge": -0.06634502614166571,
+       "model_edge": -0.022149118114130784,
        "signal": null,
        "stake": 0
       }
@@ -163,7 +163,7 @@
     }
    ],
    "pick": null,
-   "fetched": "2026-12-20T14:35:06.911814+00:00"
+   "fetched": "2026-12-20T17:05:07.065341+00:00"
   },
   {
    "id": "ee7b5dfe96f21f199ef99fdf31d4ebf8",
@@ -182,9 +182,9 @@
        "sel": "1",
        "label": "Westerlo",
        "odds": 3.05,
-       "fair_p": 0.3222536103704095,
+       "fair_p": 0.32426314138539625,
        "model_p": 0.3479138999326242,
-       "edge": -0.017126488370251103,
+       "edge": -0.010997418774541523,
        "model_edge": 0.06113739479450375,
        "signal": null,
        "stake": 0
@@ -193,9 +193,9 @@
        "sel": "X",
        "label": "Oavgjort",
        "odds": 3.7,
-       "fair_p": 0.2701903529846609,
+       "fair_p": 0.2700687444964721,
        "model_p": 0.21606751653235243,
-       "edge": -0.00029569395675466126,
+       "edge": -0.0007456453630531046,
        "model_edge": -0.20055018883029596,
        "signal": null,
        "stake": 0
@@ -204,9 +204,9 @@
        "sel": "2",
        "label": "Gent",
        "odds": 2.28,
-       "fair_p": 0.4075560366449296,
+       "fair_p": 0.4056681141181317,
        "model_p": 0.4360185835350233,
-       "edge": -0.07077223644956054,
+       "edge": -0.07507669981065979,
        "model_edge": -0.0058776295401469225,
        "signal": null,
        "stake": 0
@@ -243,7 +243,7 @@
     }
    ],
    "pick": null,
-   "fetched": "2026-12-20T14:35:06.911814+00:00"
+   "fetched": "2026-12-20T17:05:07.065341+00:00"
   },
   {
    "id": "64ebd69afb820c20cacf734c23e4325e",
@@ -330,6 +330,58 @@
    "fetched": "2026-12-20T15:20:01.037567+00:00"
   },
   {
+   "id": "dd34bd63af924d4ede1e47384bd8183d",
+   "comp": "BE",
+   "kickoff": "2026-12-26T15:00:00Z",
+   "home": "Kortrijk",
+   "away": "Cercle Brugge",
+   "atg": "https://www.atg.se/sport#event/1028157144",
+   "started": false,
+   "markets": [
+    {
+     "market": "h2h",
+     "point": 0.0,
+     "rows": [
+      {
+       "sel": "1",
+       "label": "Kortrijk",
+       "odds": 2.55,
+       "fair_p": 0.38345876407434454,
+       "model_p": 0.3574419041212718,
+       "edge": -0.022180151610421528,
+       "model_edge": -0.08852314449075693,
+       "signal": null,
+       "stake": 0
+      },
+      {
+       "sel": "X",
+       "label": "Oavgjort",
+       "odds": 3.6,
+       "fair_p": 0.26159241713564874,
+       "model_p": 0.23315891806853228,
+       "edge": -0.05826729831166455,
+       "model_edge": -0.16062789495328378,
+       "signal": null,
+       "stake": 0
+      },
+      {
+       "sel": "2",
+       "label": "Cercle Brugge",
+       "odds": 2.75,
+       "fair_p": 0.3549488187900067,
+       "model_p": 0.40939917781019597,
+       "edge": -0.023890748327481504,
+       "model_edge": 0.12584773897803903,
+       "signal": null,
+       "stake": 0
+      }
+     ]
+    }
+   ],
+   "pick": null,
+   "fetched": "2026-12-20T17:05:07.065341+00:00"
+  },
+  {
    "id": "4366dcf13c80682ab065f489f284e0a0",
    "comp": "BE",
    "kickoff": "2026-12-26T19:45:00Z",
@@ -411,7 +463,115 @@
     "2",
     0.0
    ],
-   "fetched": "2026-12-20T14:35:06.911814+00:00"
+   "fetched": "2026-12-20T17:05:07.065341+00:00"
+  },
+  {
+   "id": "006f403d9c9e9fa3b26adeff75ad3051",
+   "comp": "BE",
+   "kickoff": "2026-12-27T12:30:00Z",
+   "home": "Anderlecht",
+   "away": "St Truiden",
+   "atg": "https://www.atg.se/sport#event/1028157155",
+   "started": false,
+   "markets": [
+    {
+     "market": "h2h",
+     "point": 0.0,
+     "rows": [
+      {
+       "sel": "1",
+       "label": "Anderlecht",
+       "odds": 1.87,
+       "fair_p": 0.5147079436913033,
+       "model_p": 0.40817140705513594,
+       "edge": -0.03749614529726264,
+       "model_edge": -0.23671946880689576,
+       "signal": null,
+       "stake": 0
+      },
+      {
+       "sel": "X",
+       "label": "Oavgjort",
+       "odds": 4.0,
+       "fair_p": 0.2333847293698312,
+       "model_p": 0.22669975230083556,
+       "edge": -0.06646108252067517,
+       "model_edge": -0.09320099079665778,
+       "signal": null,
+       "stake": 0
+      },
+      {
+       "sel": "2",
+       "label": "St Truiden",
+       "odds": 4.0,
+       "fair_p": 0.2519073269388655,
+       "model_p": 0.36512884064402834,
+       "edge": 0.007629307755461889,
+       "model_edge": 0.46051536257611336,
+       "signal": null,
+       "stake": 0
+      }
+     ]
+    }
+   ],
+   "pick": null,
+   "fetched": "2026-12-20T17:05:07.065341+00:00"
+  },
+  {
+   "id": "ef33d9bf7ff5f3c06cca2b6781dd096d",
+   "comp": "BE",
+   "kickoff": "2026-12-27T15:00:00Z",
+   "home": "Genk",
+   "away": "Lommel SK",
+   "atg": "https://www.atg.se/sport#event/1028157156",
+   "started": false,
+   "markets": [
+    {
+     "market": "h2h",
+     "point": 0.0,
+     "rows": [
+      {
+       "sel": "1",
+       "label": "Genk",
+       "odds": 1.35,
+       "fair_p": 0.6990458270814807,
+       "model_p": 0.5601751012451133,
+       "edge": -0.056288133440001054,
+       "model_edge": -0.24376361331909702,
+       "signal": null,
+       "stake": 0
+      },
+      {
+       "sel": "X",
+       "label": "Oavgjort",
+       "odds": 5.8,
+       "fair_p": 0.17160691783949708,
+       "model_p": 0.21649113167829645,
+       "edge": -0.004679876530916949,
+       "model_edge": 0.2556485637341195,
+       "signal": null,
+       "stake": 0
+      },
+      {
+       "sel": "2",
+       "label": "Lommel SK",
+       "odds": 8.5,
+       "fair_p": 0.1293472550790223,
+       "model_p": 0.2233337670765903,
+       "edge": 0.09945166817168971,
+       "model_edge": 0.8983370201510177,
+       "signal": "stark",
+       "stake": 0.0033150556057229903
+      }
+     ]
+    }
+   ],
+   "pick": [
+    "h2h",
+    "2",
+    0.0
+   ],
+   "fetched": "2026-12-20T17:05:07.065341+00:00"
   }
  ],
  "history": [
