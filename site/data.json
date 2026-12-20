@@ -1,90 +1,6 @@
 {
- "generated": "2026-12-20T20:20:00.537025+00:00",
+ "generated": "2026-12-20T21:05:00.414636+00:00",
  "matches": [
-  {
-   "id": "64ebd69afb820c20cacf734c23e4325e",
-   "comp": "NL",
-   "kickoff": "2026-12-20T19:00:00Z",
-   "home": "PSV Eindhoven",
-   "away": "Zwolle",
-   "atg": "https://www.atg.se/sport#event/1027976546",
-   "started": true,
-   "markets": [
-    {
-     "market": "h2h",
-     "point": 0.0,
-     "rows": [
-      {
-       "sel": "1",
-       "label": "PSV Eindhoven",
-       "odds": 1.11,
-       "fair_p": 0.8822336703032668,
-       "model_p": 0.7108104685237171,
-       "edge": -0.020720625963373762,
-       "model_edge": -0.21100037993867393,
-       "signal": null,
-       "stake": 0
-      },
-      {
-       "sel": "X",
-       "label": "Oavgjort",
-       "odds": 12.5,
-       "fair_p": 0.0744299303893623,
-       "model_p": 0.14575466647500152,
-       "edge": -0.06962587013297128,
-       "model_edge": 0.821933330937519,
-       "signal": null,
-       "stake": 0
-      },
-      {
-       "sel": "2",
-       "label": "Zwolle",
-       "odds": 23.0,
-       "fair_p": 0.043336399307370925,
-       "model_p": 0.14343486500128141,
-       "edge": -0.003262815930468732,
-       "model_edge": 2.2990018950294724,
-       "signal": null,
-       "stake": 0
-      }
-     ]
-    },
-    {
-     "market": "totals",
-     "point": 4.5,
-     "rows": [
-      {
-       "sel": "Over",
-       "label": "Över 4,5 mål",
-       "odds": 2.06,
-       "fair_p": 0.44097316868289593,
-       "model_p": 0.41252136606955053,
-       "edge": -0.0915952725132344,
-       "model_edge": -0.15020598589672585,
-       "signal": null,
-       "stake": 0
-      },
-      {
-       "sel": "Under",
-       "label": "Under 4,5 mål",
-       "odds": 1.78,
-       "fair_p": 0.5590268313171041,
-       "model_p": 0.5874786339304494,
-       "edge": -0.004932240255554721,
-       "model_edge": 0.04571196839619995,
-       "signal": null,
-       "stake": 0
-      }
-     ]
-    }
-   ],
-   "pick": [
-    "h2h",
-    "2",
-    0.0
-   ],
-   "fetched": "2026-12-20T18:35:00.998059+00:00"
-  },
   {
    "id": "dd34bd63af924d4ede1e47384bd8183d",
    "comp": "BE",
@@ -331,6 +247,20 @@
   }
  ],
  "history": [
+  {
+   "id": "64ebd69afb820c20cacf734c23e4325e",
+   "kickoff": "2026-12-20T19:00:00Z",
+   "comp": "NL",
+   "home": "PSV Eindhoven",
+   "away": "Zwolle",
+   "label": "Zwolle",
+   "odds": 20.0,
+   "signal": "stark",
+   "score": "1-0",
+   "won": false,
+   "profit": -1.0,
+   "clv": -0.13327201385258147
+  },
   {
    "id": "bfcd460f28a448ec83a6fc205ec7164d",
    "kickoff": "2026-12-20T15:45:00Z",
@@ -991,11 +921,11 @@
   }
  ],
  "duel": {
-  "n": 40,
+  "n": 41,
   "model_wins": 12,
-  "model": 0.9984565350373458,
-  "pin": 0.9435511816440039,
-  "blend": 0.9496689489368022
+  "model": 0.9824295330853424,
+  "pin": 0.9235937949148112,
+  "blend": 0.9302837889328284
  },
  "improve": {
   "last": {
