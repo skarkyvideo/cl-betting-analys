@@ -1,86 +1,6 @@
 {
- "generated": "2026-12-20T19:37:00.669386+00:00",
+ "generated": "2026-12-20T20:20:00.537025+00:00",
  "matches": [
-  {
-   "id": "ee7b5dfe96f21f199ef99fdf31d4ebf8",
-   "comp": "BE",
-   "kickoff": "2026-12-20T18:15:00Z",
-   "home": "Westerlo",
-   "away": "Gent",
-   "atg": "https://www.atg.se/sport#event/1028157178",
-   "started": true,
-   "markets": [
-    {
-     "market": "h2h",
-     "point": 0.0,
-     "rows": [
-      {
-       "sel": "1",
-       "label": "Westerlo",
-       "odds": 2.95,
-       "fair_p": 0.32342131640494487,
-       "model_p": 0.3479138999326242,
-       "edge": -0.04590711660541258,
-       "model_edge": 0.026346004801241607,
-       "signal": null,
-       "stake": 0
-      },
-      {
-       "sel": "X",
-       "label": "Oavgjort",
-       "odds": 3.65,
-       "fair_p": 0.27564316739057804,
-       "model_p": 0.21606751653235243,
-       "edge": 0.0060975609756097615,
-       "model_edge": -0.21135356465691368,
-       "signal": null,
-       "stake": 0
-      },
-      {
-       "sel": "2",
-       "label": "Gent",
-       "odds": 2.38,
-       "fair_p": 0.40093551620447715,
-       "model_p": 0.4360185835350233,
-       "edge": -0.045773471433344426,
-       "model_edge": 0.037724228813355465,
-       "signal": null,
-       "stake": 0
-      }
-     ]
-    },
-    {
-     "market": "totals",
-     "point": 2.5,
-     "rows": [
-      {
-       "sel": "Over",
-       "label": "Över 2,5 mål",
-       "odds": 1.63,
-       "fair_p": 0.5777531380998213,
-       "model_p": 0.6573814221974577,
-       "edge": -0.0582623848972913,
-       "model_edge": 0.071531718181856,
-       "signal": null,
-       "stake": 0
-      },
-      {
-       "sel": "Under",
-       "label": "Under 2,5 mål",
-       "odds": 2.23,
-       "fair_p": 0.4222468619001787,
-       "model_p": 0.34261857780254235,
-       "edge": -0.05838949796260151,
-       "model_edge": -0.23596057150033056,
-       "signal": null,
-       "stake": 0
-      }
-     ]
-    }
-   ],
-   "pick": null,
-   "fetched": "2026-12-20T17:50:06.688220+00:00"
-  },
   {
    "id": "64ebd69afb820c20cacf734c23e4325e",
    "comp": "NL",
@@ -1071,11 +991,11 @@
   }
  ],
  "duel": {
-  "n": 39,
-  "model_wins": 11,
-  "model": 0.9969861835304504,
-  "pin": 0.9388012267995907,
-  "blend": 0.9453654859113462
+  "n": 40,
+  "model_wins": 12,
+  "model": 0.9984565350373458,
+  "pin": 0.9435511816440039,
+  "blend": 0.9496689489368022
  },
  "improve": {
   "last": {
