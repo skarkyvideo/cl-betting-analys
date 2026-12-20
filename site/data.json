@@ -1,90 +1,6 @@
 {
- "generated": "2026-12-20T13:05:01.609045+00:00",
+ "generated": "2026-12-20T13:22:00.591782+00:00",
  "matches": [
-  {
-   "id": "cfd920b2d2ab74a4aca0d260556fd330",
-   "comp": "NL",
-   "kickoff": "2026-12-20T11:17:00Z",
-   "home": "Nijmegen",
-   "away": "Den Haag",
-   "atg": "https://www.atg.se/sport#event/1027976554",
-   "started": true,
-   "markets": [
-    {
-     "market": "h2h",
-     "point": 0.0,
-     "rows": [
-      {
-       "sel": "1",
-       "label": "Nijmegen",
-       "odds": 1.49,
-       "fair_p": 0.619726792149815,
-       "model_p": 0.6434557187680492,
-       "edge": -0.07660707969677572,
-       "model_edge": -0.041250979035606705,
-       "signal": null,
-       "stake": 0
-      },
-      {
-       "sel": "X",
-       "label": "Oavgjort",
-       "odds": 5.1,
-       "fair_p": 0.20057547629745048,
-       "model_p": 0.1812664223649714,
-       "edge": 0.02293492911699735,
-       "model_edge": -0.07554124593864597,
-       "signal": "svag",
-       "stake": 0.0006992356438108949
-      },
-      {
-       "sel": "2",
-       "label": "Den Haag",
-       "odds": 6.4,
-       "fair_p": 0.17969773155273447,
-       "model_p": 0.1752778588669794,
-       "edge": 0.1500654819375007,
-       "model_edge": 0.12177829674866825,
-       "signal": "stark",
-       "stake": 0.006947476015625032
-      }
-     ]
-    },
-    {
-     "market": "totals",
-     "point": 3.5,
-     "rows": [
-      {
-       "sel": "Over",
-       "label": "Över 3,5 mål",
-       "odds": 1.91,
-       "fair_p": 0.47814910025706947,
-       "model_p": 0.44204533384439354,
-       "edge": -0.08673521850899735,
-       "model_edge": -0.15569341235720835,
-       "signal": null,
-       "stake": 0
-      },
-      {
-       "sel": "Under",
-       "label": "Under 3,5 mål",
-       "odds": 1.91,
-       "fair_p": 0.5218508997429305,
-       "model_p": 0.5579546661556065,
-       "edge": -0.003264781491002733,
-       "model_edge": 0.06569341235720838,
-       "signal": null,
-       "stake": 0
-      }
-     ]
-    }
-   ],
-   "pick": [
-    "h2h",
-    "2",
-    0.0
-   ],
-   "fetched": "2026-12-20T10:50:01.341378+00:00"
-  },
   {
    "id": "b66543da02810bcf145615b084e14172",
    "comp": "BE",
@@ -828,6 +744,20 @@
  ],
  "history": [
   {
+   "id": "cfd920b2d2ab74a4aca0d260556fd330",
+   "kickoff": "2026-12-20T11:15:00Z",
+   "comp": "NL",
+   "home": "Nijmegen",
+   "away": "Den Haag",
+   "label": "Den Haag",
+   "odds": 6.5,
+   "signal": "stark",
+   "score": "3-0",
+   "won": false,
+   "profit": -1.0,
+   "clv": 0.16803525509277395
+  },
+  {
    "id": "17eac1300540c6ee370a04dc0f45d6e0",
    "kickoff": "2026-12-19T20:00:00Z",
    "comp": "NL",
@@ -1431,11 +1361,11 @@
   }
  ],
  "duel": {
-  "n": 32,
-  "model_wins": 8,
-  "model": 0.9966351063410118,
-  "pin": 0.9364563287703173,
-  "blend": 0.9434214896325395
+  "n": 33,
+  "model_wins": 9,
+  "model": 0.9797947112221009,
+  "pin": 0.9225781538343704,
+  "blend": 0.9291587046772714
  },
  "improve": {
   "last": {
