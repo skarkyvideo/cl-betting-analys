@@ -1,86 +1,6 @@
 {
- "generated": "2026-12-20T18:35:01.368952+00:00",
+ "generated": "2026-12-20T19:37:00.669386+00:00",
  "matches": [
-  {
-   "id": "14ae68bd710391eadfb3b79640bfd3c5",
-   "comp": "BE",
-   "kickoff": "2026-12-20T17:32:00Z",
-   "home": "St. Gilloise",
-   "away": "Club Brugge",
-   "atg": "https://www.atg.se/sport#event/1028157192",
-   "started": true,
-   "markets": [
-    {
-     "market": "h2h",
-     "point": 0.0,
-     "rows": [
-      {
-       "sel": "1",
-       "label": "St. Gilloise",
-       "odds": 1.53,
-       "fair_p": 0.6687256581560367,
-       "model_p": 0.4710165540424098,
-       "edge": 0.023150256978736072,
-       "model_edge": -0.27934467231511306,
-       "signal": "svag",
-       "stake": 0.005459966268569828
-      },
-      {
-       "sel": "X",
-       "label": "Oavgjort",
-       "odds": 4.2,
-       "fair_p": 0.1997676224576296,
-       "model_p": 0.21354767760730978,
-       "edge": -0.16097598567795557,
-       "model_edge": -0.10309975404929894,
-       "signal": null,
-       "stake": 0
-      },
-      {
-       "sel": "2",
-       "label": "Club Brugge",
-       "odds": 5.4,
-       "fair_p": 0.13150671938633357,
-       "model_p": 0.31543576835028037,
-       "edge": -0.2898637153137986,
-       "model_edge": 0.7033531490915141,
-       "signal": null,
-       "stake": 0
-      }
-     ]
-    },
-    {
-     "market": "totals",
-     "point": 2.5,
-     "rows": [
-      {
-       "sel": "Over",
-       "label": "Över 2,5 mål",
-       "odds": 1.53,
-       "fair_p": 0.6340187991502728,
-       "model_p": 0.6569978748937074,
-       "edge": -0.029951237300082534,
-       "model_edge": 0.005206748587372356,
-       "signal": null,
-       "stake": 0
-      },
-      {
-       "sel": "Under",
-       "label": "Under 2,5 mål",
-       "odds": 2.43,
-       "fair_p": 0.3659812008497272,
-       "model_p": 0.3430021251062926,
-       "edge": -0.11066568193516291,
-       "model_edge": -0.16650483599170895,
-       "signal": null,
-       "stake": 0
-      }
-     ]
-    }
-   ],
-   "pick": null,
-   "fetched": "2026-12-20T17:50:06.688220+00:00"
-  },
   {
    "id": "ee7b5dfe96f21f199ef99fdf31d4ebf8",
    "comp": "BE",
@@ -168,7 +88,7 @@
    "home": "PSV Eindhoven",
    "away": "Zwolle",
    "atg": "https://www.atg.se/sport#event/1027976546",
-   "started": false,
+   "started": true,
    "markets": [
     {
      "market": "h2h",
@@ -1151,11 +1071,11 @@
   }
  ],
  "duel": {
-  "n": 38,
+  "n": 39,
   "model_wins": 11,
-  "model": 0.982593842125346,
-  "pin": 0.9280571195681248,
-  "blend": 0.9340792642814656
+  "model": 0.9969861835304504,
+  "pin": 0.9388012267995907,
+  "blend": 0.9453654859113462
  },
  "improve": {
   "last": {
