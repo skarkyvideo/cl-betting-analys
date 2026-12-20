@@ -1,86 +1,6 @@
 {
- "generated": "2026-12-20T15:36:00.681220+00:00",
+ "generated": "2026-12-20T17:05:01.153627+00:00",
  "matches": [
-  {
-   "id": "2ed4587d76b92c0a250224bcc074fdc9",
-   "comp": "BE",
-   "kickoff": "2026-12-20T15:00:00Z",
-   "home": "St Truiden",
-   "away": "Kortrijk",
-   "atg": "https://www.atg.se/sport#event/1028157197",
-   "started": true,
-   "markets": [
-    {
-     "market": "h2h",
-     "point": 0.0,
-     "rows": [
-      {
-       "sel": "1",
-       "label": "St Truiden",
-       "odds": 1.42,
-       "fair_p": 0.7051345950130051,
-       "model_p": 0.5770731126731853,
-       "edge": 0.001291124918467279,
-       "model_edge": -0.18055618000407692,
-       "signal": null,
-       "stake": 0
-      },
-      {
-       "sel": "X",
-       "label": "Oavgjort",
-       "odds": 5.1,
-       "fair_p": 0.17037643653753387,
-       "model_p": 0.2085458415752692,
-       "edge": -0.13108017365857727,
-       "model_edge": 0.06358379203387288,
-       "signal": null,
-       "stake": 0
-      },
-      {
-       "sel": "2",
-       "label": "Kortrijk",
-       "odds": 7.5,
-       "fair_p": 0.12448896844946097,
-       "model_p": 0.21438104575154548,
-       "edge": -0.06633273662904271,
-       "model_edge": 0.6078578431365911,
-       "signal": null,
-       "stake": 0
-      }
-     ]
-    },
-    {
-     "market": "totals",
-     "point": 3.5,
-     "rows": [
-      {
-       "sel": "Over",
-       "label": "Över 3,5 mål",
-       "odds": 2.18,
-       "fair_p": 0.4514332788090021,
-       "model_p": 0.36041321890943134,
-       "edge": -0.015875452196375428,
-       "model_edge": -0.21429918277743965,
-       "signal": null,
-       "stake": 0
-      },
-      {
-       "sel": "Under",
-       "label": "Under 3,5 mål",
-       "odds": 1.66,
-       "fair_p": 0.5485667211909979,
-       "model_p": 0.6395867810905687,
-       "edge": -0.08937924282294352,
-       "model_edge": 0.061714056610344015,
-       "signal": null,
-       "stake": 0
-      }
-     ]
-    }
-   ],
-   "pick": null,
-   "fetched": "2026-12-20T14:35:06.911814+00:00"
-  },
   {
    "id": "bfcd460f28a448ec83a6fc205ec7164d",
    "comp": "NL",
@@ -88,7 +8,7 @@
    "home": "Go Ahead Eagles",
    "away": "Ajax",
    "atg": "https://www.atg.se/sport#event/1027976565",
-   "started": false,
+   "started": true,
    "markets": [
     {
      "market": "h2h",
@@ -1141,11 +1061,11 @@
   }
  ],
  "duel": {
-  "n": 36,
+  "n": 37,
   "model_wins": 11,
-  "model": 0.9785715311050907,
-  "pin": 0.9267278281578807,
-  "blend": 0.9322940301093288
+  "model": 0.9669827413120519,
+  "pin": 0.9111234700854983,
+  "blend": 0.9172857169545049
  },
  "improve": {
   "last": {
