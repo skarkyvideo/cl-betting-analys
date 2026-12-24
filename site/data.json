@@ -1,6 +1,23 @@
 {
- "generated": "2026-12-23T05:04:59.311622+00:00",
+ "generated": "2026-12-24T05:04:18.815473+00:00",
  "matches": [
+  {
+   "id": "e5f81612089ea2b792405e98633bc293",
+   "comp": "BE",
+   "kickoff": "2026-12-26T12:30:00Z",
+   "home": "Club Brugge",
+   "away": "Charleroi",
+   "atg": "https://www.atg.se/sport#event/1028157148",
+   "started": false,
+   "markets": [],
+   "preview": [
+    0.5916201269846025,
+    0.19171944865567,
+    0.2166604243597274
+   ],
+   "pick": null,
+   "fetched": null
+  },
   {
    "id": "dd34bd63af924d4ede1e47384bd8183d",
    "comp": "BE",
@@ -52,6 +69,23 @@
    ],
    "pick": null,
    "fetched": "2026-12-20T17:50:06.688220+00:00"
+  },
+  {
+   "id": "7293a091d976ef1067669bffde13cd7a",
+   "comp": "BE",
+   "kickoff": "2026-12-26T17:15:00Z",
+   "home": "Oud-Heverlee Leuven",
+   "away": "Westerlo",
+   "atg": "https://www.atg.se/sport#event/1028157172",
+   "started": false,
+   "markets": [],
+   "preview": [
+    0.41793746541247084,
+    0.22136168704010345,
+    0.36070084754742576
+   ],
+   "pick": null,
+   "fetched": null
   },
   {
    "id": "4366dcf13c80682ab065f489f284e0a0",
@@ -136,6 +170,23 @@
     0.0
    ],
    "fetched": "2026-12-20T17:50:06.688220+00:00"
+  },
+  {
+   "id": "569dbddc1d73b986d8446260d3da387e",
+   "comp": "BE",
+   "kickoff": "2026-12-26T19:45:00Z",
+   "home": "Standard",
+   "away": "St. Gilloise",
+   "atg": "https://www.atg.se/sport#event/1028157149",
+   "started": false,
+   "markets": [],
+   "preview": [
+    0.17653068029866795,
+    0.22462124926941152,
+    0.5988480704319206
+   ],
+   "pick": null,
+   "fetched": null
   },
   {
    "id": "006f403d9c9e9fa3b26adeff75ad3051",
