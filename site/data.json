@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-24T05:04:18.815473+00:00",
+ "generated": "2026-12-25T05:04:18.908824+00:00",
  "matches": [
   {
    "id": "e5f81612089ea2b792405e98633bc293",
@@ -295,6 +295,39 @@
     0.0
    ],
    "fetched": "2026-12-20T17:50:06.688220+00:00"
+  },
+  {
+   "id": "8e03f0fcdadeb3b84faedaf069b4bad5",
+   "comp": "BE",
+   "kickoff": "2026-12-27T17:30:00Z",
+   "home": "Gent",
+   "away": "Antwerp",
+   "atg": "https://www.atg.se/sport#event/1028157145",
+   "started": false,
+   "markets": [],
+   "preview": [
+    0.5310145734459164,
+    0.22476362735294828,
+    0.2442217992011353
+   ],
+   "pick": null,
+   "fetched": null
+  },
+  {
+   "id": "2ee851b5ebd78b657ea5a33c4b05dfdc",
+   "comp": "BE",
+   "kickoff": "2026-12-27T18:15:00Z",
+   "home": "Mechelen",
+   "away": "Waregem",
+   "started": false,
+   "markets": [],
+   "preview": [
+    0.3989989341536855,
+    0.20870673245818525,
+    0.39229433338812925
+   ],
+   "pick": null,
+   "fetched": null
   }
  ],
  "history": [
