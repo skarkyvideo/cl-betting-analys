@@ -1,86 +1,6 @@
 {
- "generated": "2026-12-26T16:50:01.609911+00:00",
+ "generated": "2026-12-26T17:07:00.800522+00:00",
  "matches": [
-  {
-   "id": "dd34bd63af924d4ede1e47384bd8183d",
-   "comp": "BE",
-   "kickoff": "2026-12-26T15:02:00Z",
-   "home": "Kortrijk",
-   "away": "Cercle Brugge",
-   "atg": "https://www.atg.se/sport#event/1028157144",
-   "started": true,
-   "markets": [
-    {
-     "market": "h2h",
-     "point": 0.0,
-     "rows": [
-      {
-       "sel": "1",
-       "label": "Kortrijk",
-       "odds": 61.0,
-       "fair_p": 0.0383848708130565,
-       "model_p": 0.3586806314083534,
-       "edge": 1.3414771195964463,
-       "model_edge": 20.879518515909556,
-       "signal": "stark",
-       "stake": 0.0055894879983185266
-      },
-      {
-       "sel": "X",
-       "label": "Oavgjort",
-       "odds": 7.0,
-       "fair_p": 0.19515593456494432,
-       "model_p": 0.22771642464345696,
-       "edge": 0.36609154195461024,
-       "model_edge": 0.5940149725041988,
-       "signal": "stark",
-       "stake": 0.01525381424810876
-      },
-      {
-       "sel": "2",
-       "label": "Cercle Brugge",
-       "odds": 1.1,
-       "fair_p": 0.7664591946219991,
-       "model_p": 0.4136029439481897,
-       "edge": -0.15689488591580092,
-       "model_edge": -0.5450367616569913,
-       "signal": null,
-       "stake": 0
-      }
-     ]
-    },
-    {
-     "market": "totals",
-     "point": 2.5,
-     "rows": [
-      {
-       "sel": "Over",
-       "label": "Över 2,5 mål",
-       "odds": 1.7,
-       "fair_p": 0.5256410256410255,
-       "model_p": 0.5960436018859551,
-       "edge": -0.10641025641025659,
-       "model_edge": 0.013274123206123534,
-       "signal": null,
-       "stake": 0
-      },
-      {
-       "sel": "Under",
-       "label": "Under 2,5 mål",
-       "odds": 2.1,
-       "fair_p": 0.4743589743589744,
-       "model_p": 0.40395639811404493,
-       "edge": -0.0038461538461537215,
-       "model_edge": -0.15169156396050565,
-       "signal": null,
-       "stake": 0
-      }
-     ]
-    }
-   ],
-   "pick": null,
-   "fetched": "2026-12-26T16:50:01.376084+00:00"
-  },
   {
    "id": "7293a091d976ef1067669bffde13cd7a",
    "comp": "BE",
@@ -1351,11 +1271,11 @@
   }
  ],
  "duel": {
-  "n": 42,
-  "model_wins": 13,
-  "model": 0.9983650723088757,
-  "pin": 0.9445980107722255,
-  "blend": 0.9505412144850647
+  "n": 43,
+  "model_wins": 14,
+  "model": 0.995678648254021,
+  "pin": 0.9437735898629004,
+  "blend": 0.949485806876579
  },
  "improve": {
   "last": {
