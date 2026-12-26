@@ -1,90 +1,6 @@
 {
- "generated": "2026-12-26T12:05:01.648977+00:00",
+ "generated": "2026-12-26T14:35:00.865472+00:00",
  "matches": [
-  {
-   "id": "e5f81612089ea2b792405e98633bc293",
-   "comp": "BE",
-   "kickoff": "2026-12-26T12:30:00Z",
-   "home": "Club Brugge",
-   "away": "Charleroi",
-   "atg": "https://www.atg.se/sport#event/1028157148",
-   "started": false,
-   "markets": [
-    {
-     "market": "h2h",
-     "point": 0.0,
-     "rows": [
-      {
-       "sel": "1",
-       "label": "Club Brugge",
-       "odds": 1.35,
-       "fair_p": 0.714608227849068,
-       "model_p": 0.5916201269846025,
-       "edge": -0.035278892403758144,
-       "model_edge": -0.20131282857078647,
-       "signal": null,
-       "stake": 0
-      },
-      {
-       "sel": "X",
-       "label": "Oavgjort",
-       "odds": 5.75,
-       "fair_p": 0.16434771850021154,
-       "model_p": 0.19171944865567,
-       "edge": -0.05500061862378358,
-       "model_edge": 0.1023868297701025,
-       "signal": null,
-       "stake": 0
-      },
-      {
-       "sel": "2",
-       "label": "Charleroi",
-       "odds": 8.5,
-       "fair_p": 0.12104405365072043,
-       "model_p": 0.2166604243597274,
-       "edge": 0.028874456031123596,
-       "model_edge": 0.841613607057683,
-       "signal": "svag",
-       "stake": 0.00048124093385205994
-      }
-     ]
-    },
-    {
-     "market": "totals",
-     "point": 3.5,
-     "rows": [
-      {
-       "sel": "Over",
-       "label": "Över 3,5 mål",
-       "odds": 1.89,
-       "fair_p": 0.4910025706940874,
-       "model_p": 0.46054320101163115,
-       "edge": -0.07200514138817482,
-       "model_edge": -0.12957335008801718,
-       "signal": null,
-       "stake": 0
-      },
-      {
-       "sel": "Under",
-       "label": "Under 3,5 mål",
-       "odds": 1.87,
-       "fair_p": 0.5089974293059126,
-       "model_p": 0.5394567989883688,
-       "edge": -0.048174807197943315,
-       "model_edge": 0.0087842141082497,
-       "signal": null,
-       "stake": 0
-      }
-     ]
-    }
-   ],
-   "pick": [
-    "h2h",
-    "2",
-    0.0
-   ],
-   "fetched": "2026-12-26T12:05:01.392457+00:00"
-  },
   {
    "id": "dd34bd63af924d4ede1e47384bd8183d",
    "comp": "BE",
@@ -743,6 +659,20 @@
   }
  ],
  "history": [
+  {
+   "id": "e5f81612089ea2b792405e98633bc293",
+   "kickoff": "2026-12-26T12:30:00Z",
+   "comp": "BE",
+   "home": "Club Brugge",
+   "away": "Charleroi",
+   "label": "Charleroi",
+   "odds": 9.0,
+   "signal": "stark",
+   "score": "2-2",
+   "won": false,
+   "profit": -1.0,
+   "clv": 0.08939648285648394
+  },
   {
    "id": "64ebd69afb820c20cacf734c23e4325e",
    "kickoff": "2026-12-20T19:00:00Z",
@@ -1417,11 +1347,11 @@
   }
  ],
  "duel": {
-  "n": 41,
-  "model_wins": 12,
-  "model": 0.9824295330853424,
-  "pin": 0.9235937949148112,
-  "blend": 0.9302837889328284
+  "n": 42,
+  "model_wins": 13,
+  "model": 0.9983650723088757,
+  "pin": 0.9445980107722255,
+  "blend": 0.9505412144850647
  },
  "improve": {
   "last": {
