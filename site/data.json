@@ -1,174 +1,6 @@
 {
- "generated": "2026-12-26T19:20:07.762774+00:00",
+ "generated": "2026-12-26T21:50:01.307792+00:00",
  "matches": [
-  {
-   "id": "4366dcf13c80682ab065f489f284e0a0",
-   "comp": "BE",
-   "kickoff": "2026-12-26T19:45:00Z",
-   "home": "RAAL La Louviere",
-   "away": "Beveren",
-   "atg": "https://www.atg.se/sport#event/1028157157",
-   "started": false,
-   "markets": [
-    {
-     "market": "h2h",
-     "point": 0.0,
-     "rows": [
-      {
-       "sel": "1",
-       "label": "RAAL La Louviere",
-       "odds": 2.95,
-       "fair_p": 0.33587645923338544,
-       "model_p": 0.4045796416614985,
-       "edge": -0.009164445261512943,
-       "model_edge": 0.19350994290142065,
-       "signal": null,
-       "stake": 0
-      },
-      {
-       "sel": "X",
-       "label": "Oavgjort",
-       "odds": 3.45,
-       "fair_p": 0.27893188712197814,
-       "model_p": 0.2318749521485407,
-       "edge": -0.03768498942917542,
-       "model_edge": -0.20003141508753453,
-       "signal": null,
-       "stake": 0
-      },
-      {
-       "sel": "2",
-       "label": "Beveren",
-       "odds": 2.48,
-       "fair_p": 0.3851916536446365,
-       "model_p": 0.3635454061899609,
-       "edge": -0.04472469896130149,
-       "model_edge": -0.09840739264889697,
-       "signal": null,
-       "stake": 0
-      }
-     ]
-    },
-    {
-     "market": "totals",
-     "point": 2.5,
-     "rows": [
-      {
-       "sel": "Over",
-       "label": "Över 2,5 mål",
-       "odds": 1.85,
-       "fair_p": 0.5272727272727271,
-       "model_p": 0.5749565827815911,
-       "edge": -0.02454545454545476,
-       "model_edge": 0.0636696781459436,
-       "signal": null,
-       "stake": 0
-      },
-      {
-       "sel": "Under",
-       "label": "Under 2,5 mål",
-       "odds": 1.91,
-       "fair_p": 0.4727272727272727,
-       "model_p": 0.4250434172184089,
-       "edge": -0.09709090909090912,
-       "model_edge": -0.1881670731128391,
-       "signal": null,
-       "stake": 0
-      }
-     ]
-    }
-   ],
-   "pick": [
-    "h2h",
-    "2",
-    0.0
-   ],
-   "fetched": "2026-12-26T19:20:07.480590+00:00"
-  },
-  {
-   "id": "569dbddc1d73b986d8446260d3da387e",
-   "comp": "BE",
-   "kickoff": "2026-12-26T19:45:00Z",
-   "home": "Standard",
-   "away": "St. Gilloise",
-   "atg": "https://www.atg.se/sport#event/1028157149",
-   "started": false,
-   "markets": [
-    {
-     "market": "h2h",
-     "point": 0.0,
-     "rows": [
-      {
-       "sel": "1",
-       "label": "Standard",
-       "odds": 6.75,
-       "fair_p": 0.1446535300333121,
-       "model_p": 0.17653068029866795,
-       "edge": -0.023588672275143274,
-       "model_edge": 0.19158209201600873,
-       "signal": null,
-       "stake": 0
-      },
-      {
-       "sel": "X",
-       "label": "Oavgjort",
-       "odds": 4.8,
-       "fair_p": 0.198009340291501,
-       "model_p": 0.22462124926941152,
-       "edge": -0.049555166600795286,
-       "model_edge": 0.07818199649317514,
-       "signal": null,
-       "stake": 0
-      },
-      {
-       "sel": "2",
-       "label": "St. Gilloise",
-       "odds": 1.47,
-       "fair_p": 0.657337129675187,
-       "model_p": 0.5988480704319206,
-       "edge": -0.0337144193774751,
-       "model_edge": -0.11969333646507674,
-       "signal": null,
-       "stake": 0
-      }
-     ]
-    },
-    {
-     "market": "totals",
-     "point": 2.5,
-     "rows": [
-      {
-       "sel": "Over",
-       "label": "Över 2,5 mål",
-       "odds": 1.57,
-       "fair_p": 0.5754949414672492,
-       "model_p": 0.4602337800944685,
-       "edge": -0.09647294189641864,
-       "model_edge": -0.27743296525168437,
-       "signal": null,
-       "stake": 0
-      },
-      {
-       "sel": "Under",
-       "label": "Under 2,5 mål",
-       "odds": 2.3,
-       "fair_p": 0.4245050585327508,
-       "model_p": 0.5397662199055315,
-       "edge": -0.02363836537467323,
-       "model_edge": 0.24146230578272232,
-       "signal": null,
-       "stake": 0
-      }
-     ]
-    }
-   ],
-   "pick": [
-    "h2h",
-    "1",
-    0.0
-   ],
-   "fetched": "2026-12-26T19:20:07.480590+00:00"
-  },
   {
    "id": "006f403d9c9e9fa3b26adeff75ad3051",
    "comp": "BE",
@@ -503,6 +335,34 @@
   }
  ],
  "history": [
+  {
+   "id": "4366dcf13c80682ab065f489f284e0a0",
+   "kickoff": "2026-12-26T19:45:00Z",
+   "comp": "BE",
+   "home": "RAAL La Louviere",
+   "away": "Beveren",
+   "label": "Beveren",
+   "odds": 2.75,
+   "signal": "svag",
+   "score": "0-1",
+   "won": true,
+   "profit": 1.75,
+   "clv": 0.059277047522750426
+  },
+  {
+   "id": "569dbddc1d73b986d8446260d3da387e",
+   "kickoff": "2026-12-26T19:45:00Z",
+   "comp": "BE",
+   "home": "Standard",
+   "away": "St. Gilloise",
+   "label": "Standard",
+   "odds": 6.5,
+   "signal": "stark",
+   "score": "0-3",
+   "won": false,
+   "profit": -1.0,
+   "clv": -0.05975205478347134
+  },
   {
    "id": "e5f81612089ea2b792405e98633bc293",
    "kickoff": "2026-12-26T12:30:00Z",
@@ -1191,11 +1051,11 @@
   }
  ],
  "duel": {
-  "n": 44,
+  "n": 46,
   "model_wins": 14,
-  "model": 1.0073213453910113,
-  "pin": 0.9535691113870062,
-  "blend": 0.9595806213378755
+  "model": 0.9966682092362042,
+  "pin": 0.9419698570662348,
+  "blend": 0.9481961235886074
  },
  "improve": {
   "last": {
