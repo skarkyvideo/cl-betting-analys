@@ -1,86 +1,6 @@
 {
- "generated": "2026-12-26T17:11:36.219465+00:00",
+ "generated": "2026-12-26T19:20:01.357956+00:00",
  "matches": [
-  {
-   "id": "7293a091d976ef1067669bffde13cd7a",
-   "comp": "BE",
-   "kickoff": "2026-12-26T17:15:00Z",
-   "home": "Oud-Heverlee Leuven",
-   "away": "Westerlo",
-   "atg": "https://www.atg.se/sport#event/1028157172",
-   "started": false,
-   "markets": [
-    {
-     "market": "h2h",
-     "point": 0.0,
-     "rows": [
-      {
-       "sel": "1",
-       "label": "Oud-Heverlee Leuven",
-       "odds": 1.94,
-       "fair_p": 0.48672968458019755,
-       "model_p": 0.41793746541247084,
-       "edge": -0.055744411914416814,
-       "model_edge": -0.1892013170998066,
-       "signal": null,
-       "stake": 0
-      },
-      {
-       "sel": "X",
-       "label": "Oavgjort",
-       "odds": 4.0,
-       "fair_p": 0.2528961024320086,
-       "model_p": 0.22136168704010345,
-       "edge": 0.011584409728034428,
-       "model_edge": -0.1145532518395862,
-       "signal": null,
-       "stake": 0
-      },
-      {
-       "sel": "2",
-       "label": "Westerlo",
-       "odds": 3.75,
-       "fair_p": 0.26037421298779384,
-       "model_p": 0.36070084754742576,
-       "edge": -0.02359670129577307,
-       "model_edge": 0.35262817830284665,
-       "signal": null,
-       "stake": 0
-      }
-     ]
-    },
-    {
-     "market": "totals",
-     "point": 3.5,
-     "rows": [
-      {
-       "sel": "Over",
-       "label": "Över 3,5 mål",
-       "odds": 2.28,
-       "fair_p": 0.3956659956163776,
-       "model_p": 0.40927458180658294,
-       "edge": -0.09788152999465916,
-       "model_edge": -0.06685395348099099,
-       "signal": null,
-       "stake": 0
-      },
-      {
-       "sel": "Under",
-       "label": "Under 3,5 mål",
-       "odds": 1.6,
-       "fair_p": 0.6043340043836224,
-       "model_p": 0.5907254181934171,
-       "edge": -0.03306559298620415,
-       "model_edge": -0.05483933089053261,
-       "signal": null,
-       "stake": 0
-      }
-     ]
-    }
-   ],
-   "pick": null,
-   "fetched": "2026-12-26T16:50:01.376084+00:00"
-  },
   {
    "id": "4366dcf13c80682ab065f489f284e0a0",
    "comp": "BE",
@@ -1271,11 +1191,11 @@
   }
  ],
  "duel": {
-  "n": 43,
+  "n": 44,
   "model_wins": 14,
-  "model": 0.995678648254021,
-  "pin": 0.9437735898629004,
-  "blend": 0.949485806876579
+  "model": 1.0073213453910113,
+  "pin": 0.9535691113870062,
+  "blend": 0.9595806213378755
  },
  "improve": {
   "last": {
