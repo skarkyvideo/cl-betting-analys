@@ -1,90 +1,6 @@
 {
- "generated": "2026-12-27T17:50:01.115752+00:00",
+ "generated": "2026-12-27T19:37:00.624415+00:00",
  "matches": [
-  {
-   "id": "8e03f0fcdadeb3b84faedaf069b4bad5",
-   "comp": "BE",
-   "kickoff": "2026-12-27T17:32:00Z",
-   "home": "Gent",
-   "away": "Antwerp",
-   "atg": "https://www.atg.se/sport#event/1028157145",
-   "started": true,
-   "markets": [
-    {
-     "market": "h2h",
-     "point": 0.0,
-     "rows": [
-      {
-       "sel": "1",
-       "label": "Gent",
-       "odds": 1.18,
-       "fair_p": 0.7862979679115403,
-       "model_p": 0.5310145734459164,
-       "edge": -0.07216839786438256,
-       "model_edge": -0.3734028033338187,
-       "signal": null,
-       "stake": 0
-      },
-      {
-       "sel": "X",
-       "label": "Oavgjort",
-       "odds": 6.5,
-       "fair_p": 0.15420106015769267,
-       "model_p": 0.22476362735294828,
-       "edge": 0.0023068910250023666,
-       "model_edge": 0.46096357779416386,
-       "signal": null,
-       "stake": 0
-      },
-      {
-       "sel": "2",
-       "label": "Antwerp",
-       "odds": 14.0,
-       "fair_p": 0.059500971930766956,
-       "model_p": 0.2442217992011353,
-       "edge": -0.16698639296926265,
-       "model_edge": 2.419105188815894,
-       "signal": null,
-       "stake": 0
-      }
-     ]
-    },
-    {
-     "market": "totals",
-     "point": 2.5,
-     "rows": [
-      {
-       "sel": "Over",
-       "label": "Över 2,5 mål",
-       "odds": 1.67,
-       "fair_p": 0.5754949414672492,
-       "model_p": 0.5419298062297304,
-       "edge": -0.03892344774969381,
-       "model_edge": -0.09497722359635019,
-       "signal": null,
-       "stake": 0
-      },
-      {
-       "sel": "Under",
-       "label": "Under 2,5 mål",
-       "odds": 2.15,
-       "fair_p": 0.4245050585327508,
-       "model_p": 0.4580701937702696,
-       "edge": -0.08731412415458584,
-       "model_edge": -0.015149083393920404,
-       "signal": null,
-       "stake": 0
-      }
-     ]
-    }
-   ],
-   "pick": [
-    "h2h",
-    "2",
-    0.0
-   ],
-   "fetched": "2026-12-27T17:50:00.966661+00:00"
-  },
   {
    "id": "2ee851b5ebd78b657ea5a33c4b05dfdc",
    "comp": "BE",
@@ -92,7 +8,7 @@
    "home": "Mechelen",
    "away": "Waregem",
    "atg": "https://www.atg.se/sport#event/1028157158",
-   "started": false,
+   "started": true,
    "markets": [
     {
      "market": "h2h",
@@ -171,6 +87,20 @@
   }
  ],
  "history": [
+  {
+   "id": "8e03f0fcdadeb3b84faedaf069b4bad5",
+   "kickoff": "2026-12-27T17:30:00Z",
+   "comp": "BE",
+   "home": "Gent",
+   "away": "Antwerp",
+   "label": "Antwerp",
+   "odds": 5.8,
+   "signal": "stark",
+   "score": "3-0",
+   "won": false,
+   "profit": -1.0,
+   "clv": -0.008951664679446192
+  },
   {
    "id": "ef33d9bf7ff5f3c06cca2b6781dd096d",
    "kickoff": "2026-12-27T15:00:00Z",
@@ -915,11 +845,11 @@
   }
  ],
  "duel": {
-  "n": 48,
+  "n": 49,
   "model_wins": 15,
-  "model": 1.0177791190309875,
-  "pin": 0.9779101944053222,
-  "blend": 0.9811796144883407
+  "model": 1.0099257862514286,
+  "pin": 0.9685165270335959,
+  "blend": 0.9720554738923572
  },
  "improve": {
   "last": {
