@@ -1,90 +1,6 @@
 {
- "generated": "2026-12-27T14:35:06.987367+00:00",
+ "generated": "2026-12-27T17:05:00.518775+00:00",
  "matches": [
-  {
-   "id": "ef33d9bf7ff5f3c06cca2b6781dd096d",
-   "comp": "BE",
-   "kickoff": "2026-12-27T15:00:00Z",
-   "home": "Genk",
-   "away": "Lommel SK",
-   "atg": "https://www.atg.se/sport#event/1028157156",
-   "started": false,
-   "markets": [
-    {
-     "market": "h2h",
-     "point": 0.0,
-     "rows": [
-      {
-       "sel": "1",
-       "label": "Genk",
-       "odds": 1.36,
-       "fair_p": 0.7328342098986527,
-       "model_p": 0.5682997490949939,
-       "edge": -0.0033454745378322936,
-       "model_edge": -0.22711234123080826,
-       "signal": null,
-       "stake": 0
-      },
-      {
-       "sel": "X",
-       "label": "Oavgjort",
-       "odds": 5.75,
-       "fair_p": 0.15884091249034835,
-       "model_p": 0.2101475131151317,
-       "edge": -0.08666475318049705,
-       "model_edge": 0.2083482004120072,
-       "signal": null,
-       "stake": 0
-      },
-      {
-       "sel": "2",
-       "label": "Lommel SK",
-       "odds": 8.5,
-       "fair_p": 0.10832487761099906,
-       "model_p": 0.22155273778987433,
-       "edge": -0.07923854030650801,
-       "model_edge": 0.8831982712139319,
-       "signal": null,
-       "stake": 0
-      }
-     ]
-    },
-    {
-     "market": "totals",
-     "point": 3.5,
-     "rows": [
-      {
-       "sel": "Over",
-       "label": "Över 3,5 mål",
-       "odds": 1.89,
-       "fair_p": 0.45964294383979043,
-       "model_p": 0.3621913563351803,
-       "edge": -0.13127483614279611,
-       "model_edge": -0.31545833652650923,
-       "signal": null,
-       "stake": 0
-      },
-      {
-       "sel": "Under",
-       "label": "Under 3,5 mål",
-       "odds": 1.87,
-       "fair_p": 0.5403570561602096,
-       "model_p": 0.6378086436648197,
-       "edge": 0.010467695019591883,
-       "model_edge": 0.1927021636532129,
-       "signal": null,
-       "stake": 0
-      }
-     ]
-    }
-   ],
-   "pick": [
-    "h2h",
-    "2",
-    0.0
-   ],
-   "fetched": "2026-12-27T14:35:06.814081+00:00"
-  },
   {
    "id": "8e03f0fcdadeb3b84faedaf069b4bad5",
    "comp": "BE",
@@ -255,6 +171,20 @@
   }
  ],
  "history": [
+  {
+   "id": "ef33d9bf7ff5f3c06cca2b6781dd096d",
+   "kickoff": "2026-12-27T15:00:00Z",
+   "comp": "BE",
+   "home": "Genk",
+   "away": "Lommel SK",
+   "label": "Lommel SK",
+   "odds": 8.5,
+   "signal": "stark",
+   "score": "0-1",
+   "won": true,
+   "profit": 7.5,
+   "clv": -0.07923854030650801
+  },
   {
    "id": "006f403d9c9e9fa3b26adeff75ad3051",
    "kickoff": "2026-12-27T12:30:00Z",
@@ -985,11 +915,11 @@
   }
  ],
  "duel": {
-  "n": 47,
-  "model_wins": 14,
-  "model": 1.0073681508406402,
-  "pin": 0.9514269976652582,
-  "blend": 0.9578648799016961
+  "n": 48,
+  "model_wins": 15,
+  "model": 1.0177791190309875,
+  "pin": 0.9779101944053222,
+  "blend": 0.9811796144883407
  },
  "improve": {
   "last": {
