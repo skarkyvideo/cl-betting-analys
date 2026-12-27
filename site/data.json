@@ -1,92 +1,21 @@
 {
- "generated": "2026-12-27T19:37:00.624415+00:00",
- "matches": [
+ "generated": "2026-12-27T20:20:00.639907+00:00",
+ "matches": [],
+ "history": [
   {
    "id": "2ee851b5ebd78b657ea5a33c4b05dfdc",
-   "comp": "BE",
    "kickoff": "2026-12-27T18:15:00Z",
+   "comp": "BE",
    "home": "Mechelen",
    "away": "Waregem",
-   "atg": "https://www.atg.se/sport#event/1028157158",
-   "started": true,
-   "markets": [
-    {
-     "market": "h2h",
-     "point": 0.0,
-     "rows": [
-      {
-       "sel": "1",
-       "label": "Mechelen",
-       "odds": 3.0,
-       "fair_p": 0.31324509527832534,
-       "model_p": 0.3989989341536855,
-       "edge": -0.06026471416502399,
-       "model_edge": 0.19699680246105644,
-       "signal": null,
-       "stake": 0
-      },
-      {
-       "sel": "X",
-       "label": "Oavgjort",
-       "odds": 3.6,
-       "fair_p": 0.27353797052473483,
-       "model_p": 0.20870673245818525,
-       "edge": -0.015263306110954611,
-       "model_edge": -0.24865576315053306,
-       "signal": null,
-       "stake": 0
-      },
-      {
-       "sel": "2",
-       "label": "Waregem",
-       "odds": 2.35,
-       "fair_p": 0.41321693419693983,
-       "model_p": 0.39229433338812925,
-       "edge": -0.02894020463719138,
-       "model_edge": -0.07810831653789618,
-       "signal": null,
-       "stake": 0
-      }
-     ]
-    },
-    {
-     "market": "totals",
-     "point": 2.5,
-     "rows": [
-      {
-       "sel": "Over",
-       "label": "Över 2,5 mål",
-       "odds": 1.75,
-       "fair_p": 0.5064599483204134,
-       "model_p": 0.707853663634905,
-       "edge": -0.1136950904392765,
-       "model_edge": 0.23874391136108364,
-       "signal": null,
-       "stake": 0
-      },
-      {
-       "sel": "Under",
-       "label": "Under 2,5 mål",
-       "odds": 2.05,
-       "fair_p": 0.4935400516795866,
-       "model_p": 0.292146336365095,
-       "edge": 0.01175710594315249,
-       "model_edge": -0.4011000104515553,
-       "signal": null,
-       "stake": 0
-      }
-     ]
-    }
-   ],
-   "pick": [
-    "h2h",
-    "X",
-    0.0
-   ],
-   "fetched": "2026-12-27T17:50:00.966661+00:00"
-  }
- ],
- "history": [
+   "label": "Oavgjort",
+   "odds": 3.65,
+   "signal": "svag",
+   "score": "2-1",
+   "won": false,
+   "profit": -1.0,
+   "clv": -0.0015864075847178416
+  },
   {
    "id": "8e03f0fcdadeb3b84faedaf069b4bad5",
    "kickoff": "2026-12-27T17:30:00Z",
@@ -845,11 +774,11 @@
   }
  ],
  "duel": {
-  "n": 49,
-  "model_wins": 15,
-  "model": 1.0099257862514286,
-  "pin": 0.9685165270335959,
-  "blend": 0.9720554738923572
+  "n": 50,
+  "model_wins": 16,
+  "model": 1.0081032011941975,
+  "pin": 0.9723615833501205,
+  "blend": 0.9750248872031808
  },
  "improve": {
   "last": {
