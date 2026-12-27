@@ -1,90 +1,6 @@
 {
- "generated": "2026-12-27T12:05:02.181749+00:00",
+ "generated": "2026-12-27T14:35:01.024820+00:00",
  "matches": [
-  {
-   "id": "006f403d9c9e9fa3b26adeff75ad3051",
-   "comp": "BE",
-   "kickoff": "2026-12-27T12:30:00Z",
-   "home": "Anderlecht",
-   "away": "St Truiden",
-   "atg": "https://www.atg.se/sport#event/1028157155",
-   "started": false,
-   "markets": [
-    {
-     "market": "h2h",
-     "point": 0.0,
-     "rows": [
-      {
-       "sel": "1",
-       "label": "Anderlecht",
-       "odds": 1.89,
-       "fair_p": 0.49481823551522314,
-       "model_p": 0.41909220272790104,
-       "edge": -0.0647935348762283,
-       "model_edge": -0.20791573684426712,
-       "signal": null,
-       "stake": 0
-      },
-      {
-       "sel": "X",
-       "label": "Oavgjort",
-       "odds": 3.95,
-       "fair_p": 0.24995972721903026,
-       "model_p": 0.22322713916072942,
-       "edge": -0.012659077484830417,
-       "model_edge": -0.11825280031511876,
-       "signal": null,
-       "stake": 0
-      },
-      {
-       "sel": "2",
-       "label": "St Truiden",
-       "odds": 3.95,
-       "fair_p": 0.25522203726574666,
-       "model_p": 0.35768065811136956,
-       "edge": 0.008127047199699255,
-       "model_edge": 0.41283859953990976,
-       "signal": null,
-       "stake": 0
-      }
-     ]
-    },
-    {
-     "market": "totals",
-     "point": 3.5,
-     "rows": [
-      {
-       "sel": "Over",
-       "label": "Över 3,5 mål",
-       "odds": 2.38,
-       "fair_p": 0.4080620996873954,
-       "model_p": 0.39750751985703753,
-       "edge": -0.028812202743999094,
-       "model_edge": -0.05393210274025073,
-       "signal": null,
-       "stake": 0
-      },
-      {
-       "sel": "Under",
-       "label": "Under 3,5 mål",
-       "odds": 1.56,
-       "fair_p": 0.5919379003126046,
-       "model_p": 0.6024924801429625,
-       "edge": -0.07657687551233672,
-       "model_edge": -0.06011173097697842,
-       "signal": null,
-       "stake": 0
-      }
-     ]
-    }
-   ],
-   "pick": [
-    "h2h",
-    "2",
-    0.0
-   ],
-   "fetched": "2026-12-27T12:05:01.999400+00:00"
-  },
   {
    "id": "ef33d9bf7ff5f3c06cca2b6781dd096d",
    "comp": "BE",
@@ -339,6 +255,20 @@
   }
  ],
  "history": [
+  {
+   "id": "006f403d9c9e9fa3b26adeff75ad3051",
+   "kickoff": "2026-12-27T12:30:00Z",
+   "comp": "BE",
+   "home": "Anderlecht",
+   "away": "St Truiden",
+   "label": "St Truiden",
+   "odds": 4.3,
+   "signal": "stark",
+   "score": "2-2",
+   "won": false,
+   "profit": -1.0,
+   "clv": 0.09745476024271049
+  },
   {
    "id": "4366dcf13c80682ab065f489f284e0a0",
    "kickoff": "2026-12-26T19:45:00Z",
@@ -1055,11 +985,11 @@
   }
  ],
  "duel": {
-  "n": 46,
+  "n": 47,
   "model_wins": 14,
-  "model": 0.9966682092362042,
-  "pin": 0.9419698570662348,
-  "blend": 0.9481961235886074
+  "model": 1.0073681508406402,
+  "pin": 0.9514269976652582,
+  "blend": 0.9578648799016961
  },
  "improve": {
   "last": {
