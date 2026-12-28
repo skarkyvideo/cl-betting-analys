@@ -1,0 +1,19 @@
+{
+ "params": {
+  "k": 12.9013,
+  "k_cl": 45.0,
+  "k_league": 2.8658,
+  "home": 70.3107,
+  "home_cl": 80.0,
+  "spread": 1.4,
+  "lr_mkt": 0.3111,
+  "k_sot": 12.3209,
+  "lr_home": 0.9647,
+  "k_el_mult": 1.1357,
+  "lr_tempo": 0.021,
+  "compress": 0.0
+ },
+ "since": "2026-12-28",
+ "tune_ll": 0.9185,
+ "test_ll": 0.9144
+}
